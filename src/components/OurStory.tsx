@@ -15,7 +15,7 @@ export function OurStory({ story }: Props) {
   return (
     <div className="story">
       <section className="owner" aria-labelledby="story-owner">
-        <h2 id="story-owner">{story.owner.heading}</h2>
+        <h2 id="story-owner" className="paper-label">{story.owner.heading}</h2>
         <div className="owner-layout">
           <div className="polaroid solo">
             <Photo src={story.owner.photo} alt={story.owner.photoAlt} />
@@ -32,7 +32,7 @@ export function OurStory({ story }: Props) {
       </section>
 
       <section className="hobbies" aria-labelledby="story-hobbies">
-        <h2 id="story-hobbies">Hobbies</h2>
+        <h2 id="story-hobbies" className="paper-label">Hobbies</h2>
         <ul className="polaroids">
           {story.hobbies.map((hobby) => (
             <li key={hobby.id} className="polaroid">
@@ -47,7 +47,7 @@ export function OurStory({ story }: Props) {
       </section>
 
       <section className="culture" aria-labelledby="story-culture">
-        <h2 id="story-culture">{story.culture.heading}</h2>
+        <h2 id="story-culture" className="paper-label">{story.culture.heading}</h2>
         <div className="paper-wide">
           {story.culture.paragraphs.map((p) => (
             <p key={p}>{p}</p>
@@ -56,7 +56,7 @@ export function OurStory({ story }: Props) {
       </section>
 
       <section className="photos" aria-labelledby="story-photos">
-        <h2 id="story-photos">Photos</h2>
+        <h2 id="story-photos" className="paper-label">Photos</h2>
         <ul className="polaroids">
           {story.photos.map((photo) => (
             <li key={photo.id} className="polaroid">

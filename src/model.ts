@@ -6,6 +6,8 @@ import type { MenuItem } from "./menu";
 
 /** A project (a bread on the tray). */
 export interface Project extends MenuItem {
+  /** Short name shown under the bread on the tray. */
+  name: string;
   website?: string;
   code?: string;
 }

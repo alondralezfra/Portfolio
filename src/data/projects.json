@@ -1,6 +1,7 @@
 [
   {
     "id": "formism",
+    "name": "Formism",
     "title": "Formism – Workspace for Dance Directors",
     "summary": "A web workspace that links a dance's formations, cast, parts, music and resources in one place.",
     "description": "Built a web workspace for dance directors that links formations, cast, parts, music, and resources in one place. Implemented a canvas-based formation editor with timing in counts, a roster and part-assignment grid linked to dot colors, and an audio Song tab with waveform, tempo-map estimation, metronome playback, and tap-to-snap. Backed by versioned local persistence, a playback engine, and a full verification gate of unit, coverage, accessibility, and browser tests.",
@@ -17,6 +18,7 @@
   },
   {
     "id": "orion-trading",
+    "name": "OrionTrading",
     "title": "OrionTrading.pro Stock Trading Platform",
     "summary": "A simulated stock trading platform built by a 30-developer team; I built the ledger interface.",
     "description": "Collaborated on a 30-developer project to build a simulated stock trading platform. Implemented the ledger interface for account activity and financial summaries, created a mock backend to enable parallel frontend development, defined REST API contracts with the infrastructure team, and added pagination and filtering in React for scalable transaction history retrieval.",
@@ -33,6 +35,7 @@
   },
   {
     "id": "react-portfolio",
+    "name": "React Portfolio",
     "title": "Minimalist React Portfolio",
     "summary": "My first portfolio: accessible, responsive and typed, with end-to-end tests.",
     "description": "Built a clean, minimalist developer portfolio focused on accessibility, responsive design, and fast performance. Implemented reusable React components, route-based navigation, and typed props with TypeScript. Added Cypress E2E tests to validate navigation, links, and form interactions.",
@@ -49,6 +52,7 @@
   },
   {
     "id": "m3ssag1n8",
+    "name": "M3ssag1n8",
     "title": "M3ssag1n8 – Real-Time Messaging App with Custom MVC Architecture",
     "summary": "A real-time messaging app on a custom MVC architecture of Web Components and strict TypeScript.",
     "description": "Designed a custom MVC architecture using Web Components and strictly typed TypeScript to enable modularity, testability, and low coupling. Implemented real-time messaging with SSE, safe teardown of subscriptions, and concurrency control with AbortController. Added full post-editing functionality via PUT overwrite while preserving data integrity. Enforced JSON Schema validation at API boundaries to prevent malformed data from entering the system.",
@@ -63,6 +67,7 @@
   },
   {
     "id": "owldb",
+    "name": "OwlDB",
     "title": "OwlDB – Custom NoSQL Document Database and RESTful Service",
     "summary": "A NoSQL document database in Go with hierarchical JSON, auth and real-time subscriptions.",
     "description": "Developed a production-grade NoSQL database in Go supporting hierarchical JSON storage, authentication, and real-time subscriptions. Implemented a concurrent skip list index with O(log n) operations, achieving 1000+ ops/sec. Built atomic JSON patching and transaction semantics to guarantee all-or-nothing updates. Designed modular architecture emphasizing extensibility, schema validation, and fault tolerance.",
@@ -76,21 +81,8 @@
     "tech": ["Go"]
   },
   {
-    "id": "iloc-compiler",
-    "title": "ILOC Compiler",
-    "summary": "A four-stage compiler for ILOC with cost-aware register allocation.",
-    "description": "Built a four-stage compiler (scanner, parser, renamer, allocator) for ILOC achieving O(n) performance across multiple instruction classes. Implemented single-pass renaming with next-use analysis and cost-aware register allocation using spill heuristics. Improved scanning performance 3× through O(1) token classification and lightweight data structures.",
-    "details": [
-      "Pipeline: scanner, parser, renamer and register allocator, each as its own stage.",
-      "Renaming: single-pass renaming with next-use analysis.",
-      "Allocation: cost-aware register allocation that uses spill heuristics to decide what leaves a register.",
-      "Speed: O(n) performance across multiple instruction classes, and a 3× faster scanner thanks to O(1) token classification and lightweight data structures."
-    ],
-    "duration": "Aug 2025 - Dec 2025",
-    "tech": ["Java"]
-  },
-  {
     "id": "powerpuff",
+    "name": "Powerpuff",
     "title": "Powerpuff – Women’s Community Platform",
     "summary": "A full-stack platform where women share app, product and travel recommendations.",
     "description": "Developed a full-stack platform for women to share app, product, and travel recommendations. Built recommendation submission workflows and admin approval features. Deployed using MongoDB Atlas and Render with secure environment configuration. Optimized article rendering by caching React state updates, improving load speed by ~40%.",
@@ -104,60 +96,8 @@
     "code": "https://github.com/haianhng31/Powerpuff-girls"
   },
   {
-    "id": "depression-analysis",
-    "title": "AIML Depression Analysis",
-    "summary": "Predictive models for depression risk, with about 20% better accuracy after feature selection.",
-    "description": "Built predictive models for depression risk using Random Forest, Logistic Regression, and XGBoost. Performed data cleaning, encoding, SMOTE oversampling, and feature selection. Improved Random Forest accuracy by ~20% through targeted feature selection and identified key predictors including alcohol use, income, and substance abuse.",
-    "details": [
-      "Models: Random Forest, Logistic Regression and XGBoost, compared for predicting depression risk.",
-      "Data work: cleaning, encoding, SMOTE oversampling for class imbalance, and feature selection.",
-      "Result: targeted feature selection improved Random Forest accuracy by about 20%, and the key predictors included alcohol use, income and substance abuse."
-    ],
-    "duration": "Dec 2024 - Mar 2025",
-    "tech": ["Python", "NumPy", "Matplotlib", "Scikit-learn"],
-    "code": "https://github.com/alondralezfra/AIML-Depression-Analysis"
-  },
-  {
-    "id": "feat",
-    "title": "FEAT – Feedback and Evaluation via Automated Tests",
-    "summary": "An automated black-box testing framework with 95% coverage from 12% of the training programs.",
-    "description": "Engineered an automated black-box testing framework that achieved 95% coverage using only 12% of available training programs. Built JUnit and Python integration tests and accelerated execution by 40% via minimal hitting-set reduction. Integrated Python and Java through process I/O for real-time feedback and reporting.",
-    "details": [
-      "Result: 95% coverage using only 12% of the available training programs.",
-      "Speed: a minimal hitting-set reduction cut execution time by 40%.",
-      "Integration: Python and Java talk through process I/O to give real-time feedback and reporting, backed by JUnit and Python integration tests."
-    ],
-    "duration": "Sep 2024 - Nov 2024",
-    "tech": ["Java", "Python"]
-  },
-  {
-    "id": "vct-hackathon",
-    "title": "VCT Hackathon – Esports Manager Challenge",
-    "summary": "An LLM-powered esports analyst assistant on Amazon Bedrock with Lambda ETL pipelines.",
-    "description": "Built an LLM-powered esports analyst assistant using Amazon Bedrock. Connected multiple esports datasets stored in S3 and automated ingestion through Lambda-based ETL pipelines. Reduced knowledge-base configuration effort by ~20% and improved model performance by ~30% via structured data enrichment.",
-    "details": [
-      "Assistant: an LLM-powered esports analyst built on Amazon Bedrock.",
-      "Data: several esports datasets in S3, ingested automatically by Lambda-based ETL pipelines.",
-      "Results: about 20% less knowledge-base configuration effort, and about 30% better model performance from structured data enrichment."
-    ],
-    "duration": "Sep 2024 - Oct 2024",
-    "tech": ["Python", "boto3", "AWS", "S3", "AWS CLI"]
-  },
-  {
-    "id": "rotten-tomatoes",
-    "title": "Rotten Tomatoes Movie Review Analysis",
-    "summary": "Cleaned 15k+ review records and reached 87% model accuracy with K-Means clustering.",
-    "description": "Cleaned and processed 15k+ Rotten Tomatoes records, resolving 3k+ duplicates and standardizing critic ratings. Achieved 87% model accuracy using K-Means clustering and evaluation metrics. Analyzed critic-ranking stability and found 20% variance between mean and KNN imputation strategies.",
-    "details": [
-      "Cleaning: 15k+ records processed, 3k+ duplicates resolved and critic ratings standardized.",
-      "Modeling: 87% accuracy using K-Means clustering and evaluation metrics.",
-      "Analysis: critic-ranking stability showed 20% variance between mean imputation and KNN imputation."
-    ],
-    "duration": "Sep 2024",
-    "tech": ["Python", "Scikit-learn", "NumPy", "Matplotlib"]
-  },
-  {
     "id": "active",
+    "name": "Active",
     "title": "Active – Social Fitness App",
     "summary": "A social fitness app in React Native; I built reusable components, navigation and the Goals screen.",
     "description": "Designed reusable TypeScript UI components and improved navigation efficiency by 10% using Expo Router. Built a bottom-tab navigation system and implemented responsive layouts with Flexbox. Led the design of the Goals screen ensuring consistency across device sizes.",
@@ -169,17 +109,5 @@
     "duration": "Jul 2024 - Aug 2024",
     "tech": ["React Native", "Expo Go", "JavaScript", "TypeScript"],
     "code": "https://github.com/alondralezfra/Active"
-  },
-  {
-    "id": "directed-mst",
-    "title": "Transmission of Bacterial Infection via Directed MST",
-    "summary": "Modeled pathogen transmission among 18 patients with rooted directed minimum spanning trees.",
-    "description": "Computed rooted directed minimum spanning trees on weighted digraphs to model pathogen transmission. Analyzed spread of Klebsiella pneumoniae among 18 patients using genetic distance graphs to infer likely transmission pathways.",
-    "details": [
-      "Method: rooted directed minimum spanning trees on weighted digraphs.",
-      "Application: genetic distance graphs for Klebsiella pneumoniae among 18 patients were used to infer the most likely transmission pathways."
-    ],
-    "duration": "Mar 2024",
-    "tech": ["Python"]
   }
 ]

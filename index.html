@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Alondra's Portfolio Website">
     <title>Alondra Franco - Portfolio</title>
+    <!-- Sets the saved theme before the first paint so dark mode does not flash. Light is the default. Keep the key in sync with ThemeToggle. -->
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") === "dark" ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
     <link rel="stylesheet" href="styles/styles.css">
     <script type="module" src="src/main.tsx"></script>
   </head>
