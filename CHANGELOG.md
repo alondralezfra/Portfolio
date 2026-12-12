@@ -10,3 +10,7 @@
 - Synced details with the resume: job title "Full-Stack Engineer", OwlDB dates Aug-Oct 2025, OrionTrading pagination and filtering.
 - Added the real Our Story photos (owner, dancing, euphonium, guitar and four loose photos) under `public/images/story/`, resized to at most 1200px.
 - Renamed the Dance 360 project to Formism and linked its live site, https://formism.app/, and its renamed code repository.
+- Our Story is now a drawn corkboard: the board art sits behind the content, notes are pinned with tacks and photos with tape or tacks (decorative CSS layers, dimmed in dark mode). Art lives in `src/assets/art/`.
+- Our Story now uses drawn papers: hobby and photo cards are vertical papers (photo and text alternate top and bottom, captions in a handwriting font), and the owner text and Valley note sit on a wide paper beside the owner's photo.
+- Our Story section headings now sit on a slim drawn paper.
+- Our Story polish: paragraphs and section headings are handwritten, photos have a near-black outline (`--color-ink`), and on screens 72rem and wider the corkboard is a horizontal rectangle with smaller papers (stacked on narrower screens).

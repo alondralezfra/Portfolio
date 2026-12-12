@@ -99,6 +99,15 @@ describe("Portfolio cafe", () => {
     });
   });
 
+  it("keeps the Our Story corkboard inside a 390px phone screen", () => {
+    cy.viewport(390, 800);
+    cy.visit("/#our-story");
+    cy.get("#panel-our-story").should("be.visible");
+    cy.document().then((doc) => {
+      expect(doc.documentElement.scrollWidth).to.be.at.most(390);
+    });
+  });
+
   it("has no console errors on load", () => {
     cy.window().then((win) => {
       cy.spy(win.console, "error").as("consoleError");
