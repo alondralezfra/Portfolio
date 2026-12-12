@@ -1,5 +1,6 @@
-import { useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
+import { useState } from "react";
 import type { Contact } from "../model";
+import { Dialog } from "./Dialog";
 
 interface Props {
   contact: Contact;
@@ -7,32 +8,20 @@ interface Props {
 
 type CopyStatus = "idle" | "copied" | "failed";
 
-/** Header button that opens the cafe company card in a modal dialog. The native <dialog> traps focus and restores it on close. */
+/** Header button that opens the cafe company card in a modal dialog. */
 export function BusinessCard({ contact }: Props) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [isOpen, setIsOpen] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const [copy, setCopy] = useState<CopyStatus>("idle");
 
   function open() {
     setFlipped(false);
     setCopy("idle");
-    dialogRef.current?.showModal();
+    setIsOpen(true);
   }
 
   function close() {
-    dialogRef.current?.close();
-  }
-
-  function onKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      close();
-    }
-  }
-
-  // A click on the dialog element itself (not its contents) is a click on the backdrop.
-  function onClick(event: MouseEvent<HTMLDialogElement>) {
-    if (event.target === event.currentTarget) close();
+    setIsOpen(false);
   }
 
   async function copyEmail() {
@@ -46,16 +35,10 @@ export function BusinessCard({ contact }: Props) {
 
   return (
     <>
-      <button type="button" className="btn card-button" onClick={open}>
+      <button type="button" className="btn" onClick={open}>
         Get my card
       </button>
-      <dialog
-        ref={dialogRef}
-        className="card-dialog"
-        aria-label="Cafe company card"
-        onKeyDown={onKeyDown}
-        onClick={onClick}
-      >
+      <Dialog open={isOpen} onClose={close} className="card-dialog" label="Cafe company card">
         <div className="card">
           <div hidden={flipped} className="card-face">
             <p className="eyebrow">Cafe company card</p>
@@ -97,7 +80,7 @@ export function BusinessCard({ contact }: Props) {
             Close
           </button>
         </div>
-      </dialog>
+      </Dialog>
     </>
   );
 }

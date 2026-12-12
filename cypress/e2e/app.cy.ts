@@ -11,9 +11,10 @@ function logViolations(violations: Result[]) {
 
 const tab = (name: string) => cy.contains('[role="tab"]', name);
 
+// The plain list is still a first-class view; these tests exercise it directly. The tray has its own tests below.
 describe("Portfolio cafe", () => {
   beforeEach(() => {
-    cy.visit("/");
+    cy.visit("/", { onBeforeLoad: (win) => win.localStorage.setItem("portfolio-view", "list") });
   });
 
   it("shows the title and starts on the bread tray", () => {
@@ -44,23 +45,6 @@ describe("Portfolio cafe", () => {
     tab("Drinks").should("have.attr", "aria-selected", "true").and("have.focus");
     tab("Drinks").type("{leftarrow}");
     tab("Bread Tray").should("have.attr", "aria-selected", "true");
-  });
-
-  it("filters dishes with Brew your stack and announces the result", () => {
-    cy.get("#panel-bread-tray .menu-item").its("length").then((all) => {
-      cy.contains("button.chip", /^Go$/).click();
-      cy.get("#panel-bread-tray .menu-item").should("have.length.lessThan", all);
-      cy.get('[data-testid="match-status"]').should("contain.text", "all of: Go");
-
-      cy.contains("button", "Clear ingredients").click();
-      cy.get("#panel-bread-tray .menu-item").should("have.length", all);
-    });
-  });
-
-  it("shows a message when no dish uses every selected ingredient", () => {
-    cy.contains("button.chip", /^Go$/).click();
-    cy.contains("button.chip", "Spring Boot").click();
-    cy.get("#panel-bread-tray .empty").should("be.visible");
   });
 
   it("changes the level of detail with the sweetness picker", () => {
@@ -172,4 +156,125 @@ describe("Portfolio cafe", () => {
       });
     }
   });
+});
+
+describe("Bread tray", () => {
+  const bread = (name: string) => cy.contains("#panel-bread-tray .bread", name);
+
+  beforeEach(() => {
+    cy.visit("/");
+  });
+
+  it("shows the illustrated tray first, with a bread button for every project", () => {
+    cy.get("#panel-bread-tray .tray").should("be.visible");
+    cy.get("#panel-bread-tray .menu-list").should("not.exist");
+    cy.get("#panel-bread-tray .bread:visible").its("length").should("be.greaterThan", 1);
+    bread("Formism").should("be.visible");
+  });
+
+  it("switches to the plain list and back, and remembers the choice", () => {
+    cy.contains("button", "View as list").click();
+    cy.get("#panel-bread-tray .menu-list").should("be.visible");
+    cy.get("#panel-bread-tray .tray").should("not.exist");
+
+    cy.reload();
+    cy.get("#panel-bread-tray .menu-list").should("be.visible");
+
+    cy.contains("button", "View as tray").click();
+    cy.get("#panel-bread-tray .tray").should("be.visible");
+  });
+
+  it("opens a bread in a dialog with the same details and links, and returns focus on close", () => {
+    bread("Formism").click();
+    cy.get("dialog.item-dialog[open]")
+      .should("be.visible")
+      .within(() => {
+        cy.contains("h3", "Formism");
+        cy.get(".tech-list").should("exist");
+        cy.contains("a", "Visit website").should("have.attr", "href", "https://formism.app/");
+        cy.contains("a", "View code").should("have.attr", "rel", "noopener noreferrer");
+        cy.contains("button", "Close").click();
+      });
+    cy.get("dialog[open]").should("not.exist");
+    bread("Formism").should("have.focus");
+  });
+
+  it("closes the dialog with Escape", () => {
+    bread("OwlDB").click();
+    cy.get("dialog.item-dialog[open]").should("be.visible");
+    cy.contains("dialog.item-dialog button", "Close").focus().type("{esc}");
+    cy.get("dialog[open]").should("not.exist");
+  });
+
+  it("lets the visitor pause and resume the sway", () => {
+    cy.get(".tray").should("not.have.class", "is-still");
+    cy.contains("button", "Pause sway").click();
+    cy.get(".tray").should("have.class", "is-still");
+    cy.contains("button", "Resume sway").click();
+    cy.get(".tray").should("not.have.class", "is-still");
+  });
+
+  it("has no detectable accessibility violations on the tray or with a bread open", () => {
+    cy.injectAxe();
+    cy.checkA11y(undefined, undefined, logViolations);
+    bread("Formism").click();
+    cy.get("dialog.item-dialog[open]").should("be.visible");
+    cy.checkA11y(undefined, undefined, logViolations);
+  });
+});
+
+describe("Theme", () => {
+  const LIGHT_BG = "rgb(255, 246, 233)";
+  const DARK_BG = "rgb(36, 21, 16)";
+
+  /** Makes the browser report the given system colour scheme, as a visitor's OS setting would. */
+  const emulateSystemScheme = (value: "light" | "dark") =>
+    cy.then(() =>
+      Cypress.automation("remote:debugger:protocol", {
+        command: "Emulation.setEmulatedMedia",
+        params: { features: [{ name: "prefers-color-scheme", value }] },
+      }),
+    );
+
+  afterEach(() => {
+    emulateSystemScheme("light");
+  });
+
+  it("is light by default, even when the visitor's system prefers dark", () => {
+    emulateSystemScheme("dark");
+    cy.visit("/");
+    cy.get("html").should("have.attr", "data-theme", "light");
+    cy.get("body").should("have.css", "background-color", LIGHT_BG);
+    cy.contains("button", "Dark mode").should("be.visible");
+  });
+
+  it("switches to dark with the header button, and back", () => {
+    cy.visit("/");
+    cy.contains("button", "Dark mode").click();
+    cy.get("html").should("have.attr", "data-theme", "dark");
+    cy.get("body").should("have.css", "background-color", DARK_BG);
+
+    cy.contains("button", "Light mode").click();
+    cy.get("html").should("have.attr", "data-theme", "light");
+    cy.get("body").should("have.css", "background-color", LIGHT_BG);
+  });
+
+  it("remembers the choice on the next visit", () => {
+    cy.visit("/");
+    cy.contains("button", "Dark mode").click();
+    cy.reload();
+    cy.get("html").should("have.attr", "data-theme", "dark");
+    cy.get("body").should("have.css", "background-color", DARK_BG);
+    cy.contains("button", "Light mode").should("be.visible");
+  });
+
+  for (const name of ["Bread Tray", "Drinks", "Our Story"]) {
+    it(`has no detectable accessibility violations in dark mode on ${name}`, () => {
+      cy.visit("/");
+      cy.contains("button", "Dark mode").click();
+      tab(name).click();
+      cy.injectAxe();
+      cy.checkA11y(undefined, undefined, logViolations);
+    });
+  }
 });

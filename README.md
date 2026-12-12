@@ -6,9 +6,9 @@ Website: https://alondralezfra.github.io/Portfolio/
 
 ## What it is
 - **Bread Tray** (projects), **Drinks** (job experience) and **Our Story** (about me), as an accessible tab bar.
-- **Brew your stack:** pick technologies to see the dishes made with all of them.
 - **Sweetness:** switch each dish between a light summary, a full description and a deep technical write-up.
-- Plain, readable menu lists with links to code and websites. An illustrated tray is planned on top of the same data.
+- Light by default, with a Dark mode / Light mode button that remembers the choice.
+- A drawn bread tray of projects: click a bread for its details and links, with a View as list button for the plain, fully readable menu (the drinks board is still a plain list).
 
 Design and decisions: [docs/design-spec.md](docs/design-spec.md). How changes are made here: [CLAUDE.md](CLAUDE.md).
 
@@ -18,8 +18,8 @@ src/
 ├── main.tsx          entry point
 ├── view.tsx          page: tabs, controls, panels
 ├── model.ts          typed content (state)
-├── menu.ts           pure logic: filtering, levels (unit tested)
-├── components/       Tabs, BrewFilter, SweetnessPicker, MenuList, OurStory
+├── menu.ts           pure logic: levels, tray layout, view and theme (unit tested)
+├── components/       Tabs, SweetnessPicker, MenuList, MenuItemCard, BreadTray, Dialog, BusinessCard, OurStory
 └── data/             projects.json, experiences.json, story.json
 ```
 

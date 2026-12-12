@@ -14,3 +14,8 @@
 - Our Story now uses drawn papers: hobby and photo cards are vertical papers (photo and text alternate top and bottom, captions in a handwriting font), and the owner text and Valley note sit on a wide paper beside the owner's photo.
 - Our Story section headings now sit on a slim drawn paper.
 - Our Story polish: paragraphs and section headings are handwritten, photos have a near-black outline (`--color-ink`), and on screens 72rem and wider the corkboard is a horizontal rectangle with smaller papers (stacked on narrower screens).
+- Added the illustrated bread tray: a drawn tray with a drawn bread per project, each opening a dialog with the same details and links as the list. Includes a View as list button (the choice is saved), breads that gently sway (reduced-motion safe, with a Pause sway button) and a short `name` per project for the labels.
+- Extracted a shared `Dialog` (now used by the business card too) and `MenuItemCard` (used by the list and the tray's dialog), and a reusable `paper-label` style.
+- Light mode is now the default even when the visitor's system is in dark mode, and a header button switches between light and dark (saved, no flash on load). Dark mode now follows a `data-theme` attribute instead of `prefers-color-scheme` (decision 0002).
+- Trimmed the project list to the seven featured projects.
+- Removed the "Brew your stack" ingredient filter (component, logic, styles and its unit and e2e tests) because it was too much on the page; dishes still list their ingredients (decision 0003). Sweetness stays.

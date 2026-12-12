@@ -17,32 +17,48 @@ export function isLevel(value: string): value is Level {
   return (LEVELS as readonly string[]).includes(value);
 }
 
-/** Every technology used by the items, most-used first, then alphabetical. */
-export function collectTech(items: readonly MenuItem[]): string[] {
-  const counts = new Map<string, number>();
-  for (const item of items) {
-    for (const tech of new Set(item.tech)) {
-      counts.set(tech, (counts.get(tech) ?? 0) + 1);
+/** The colour theme. Light is the default, whatever the visitor's system prefers. */
+export const THEMES = ["light", "dark"] as const;
+export type Theme = (typeof THEMES)[number];
+
+/** Reads a saved theme; anything unknown or missing means light. */
+export function parseTheme(value: string | null | undefined): Theme {
+  return value === "dark" ? "dark" : "light";
+}
+
+/** How the bread tray is shown: the illustrated tray or the plain list. */
+export const VIEWS = ["tray", "list"] as const;
+export type View = (typeof VIEWS)[number];
+
+/** Reads a saved view preference; anything unknown or missing means the illustrated tray. */
+export function parseView(value: string | null | undefined): View {
+  return (VIEWS as readonly (string | null | undefined)[]).includes(value) ? (value as View) : "tray";
+}
+
+/** A spot on the tray as percentages of its width and height (centre of the bread). */
+export interface TrayPoint {
+  x: number;
+  y: number;
+}
+
+const TRAY_SPACING = 20;
+const TRAY_ROW_WIDTH = 80; // a row never spreads wider than this share of the tray
+const TRAY_ROW_Y = { one: [50], two: [32, 67] } as const;
+
+/**
+ * Where each bread sits on the tray: one row for up to three breads, otherwise two staggered rows (top row gets the
+ * extra bread). Positions depend only on how many breads there are, so a bread never moves when others are filtered out.
+ */
+export function trayLayout(count: number): TrayPoint[] {
+  if (count <= 0) return [];
+  const rowSizes = count <= 3 ? [count] : [Math.ceil(count / 2), Math.floor(count / 2)];
+  const ys = rowSizes.length === 1 ? TRAY_ROW_Y.one : TRAY_ROW_Y.two;
+  const points: TrayPoint[] = [];
+  rowSizes.forEach((size, row) => {
+    const spacing = Math.min(TRAY_SPACING, TRAY_ROW_WIDTH / size);
+    for (let i = 0; i < size; i++) {
+      points.push({ x: Math.round((50 + (i - (size - 1) / 2) * spacing) * 10) / 10, y: ys[row] ?? 50 });
     }
-  }
-  return [...counts.entries()]
-    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-    .map(([tech]) => tech);
-}
-
-/** Items whose tech includes every selected ingredient (all items when none are selected). */
-export function filterByStack<T extends MenuItem>(
-  items: readonly T[],
-  selected: ReadonlySet<string>,
-): T[] {
-  if (selected.size === 0) return [...items];
-  return items.filter((item) => [...selected].every((tech) => item.tech.includes(tech)));
-}
-
-/** Screen-reader text announcing how many dishes match. */
-export function describeMatches(count: number, selected: ReadonlySet<string>): string {
-  if (selected.size === 0) return `Showing all ${count} dishes.`;
-  const list = [...selected].join(", ");
-  if (count === 0) return `No dishes use all of: ${list}.`;
-  return `${count} ${count === 1 ? "dish uses" : "dishes use"} all of: ${list}.`;
+  });
+  return points;
 }
