@@ -14,38 +14,48 @@ function Photo({ src, alt }: { src: string | null; alt: string }) {
 export function OurStory({ story }: Props) {
   return (
     <div className="story">
-      <section className="note owner" aria-labelledby="story-owner">
+      <section className="owner" aria-labelledby="story-owner">
         <h2 id="story-owner">{story.owner.heading}</h2>
-        <Photo src={story.owner.photo} alt={story.owner.photoAlt} />
-        {story.owner.paragraphs.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
-        <p>
-          <strong>{story.origin.heading}:</strong> {story.origin.text}
-        </p>
+        <div className="owner-layout">
+          <div className="polaroid solo">
+            <Photo src={story.owner.photo} alt={story.owner.photoAlt} />
+          </div>
+          <div className="paper-wide">
+            {story.owner.paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <p>
+              <strong>{story.origin.heading}:</strong> {story.origin.text}
+            </p>
+          </div>
+        </div>
       </section>
 
-      <section aria-labelledby="story-hobbies">
+      <section className="hobbies" aria-labelledby="story-hobbies">
         <h2 id="story-hobbies">Hobbies</h2>
         <ul className="polaroids">
           {story.hobbies.map((hobby) => (
             <li key={hobby.id} className="polaroid">
               <Photo src={hobby.photo} alt={hobby.photoAlt} />
-              <h3>{hobby.title}</h3>
-              <p>{hobby.description}</p>
+              <div>
+                <h3>{hobby.title}</h3>
+                <p>{hobby.description}</p>
+              </div>
             </li>
           ))}
         </ul>
       </section>
 
-      <section className="note culture" aria-labelledby="story-culture">
+      <section className="culture" aria-labelledby="story-culture">
         <h2 id="story-culture">{story.culture.heading}</h2>
-        {story.culture.paragraphs.map((p) => (
-          <p key={p}>{p}</p>
-        ))}
+        <div className="paper-wide">
+          {story.culture.paragraphs.map((p) => (
+            <p key={p}>{p}</p>
+          ))}
+        </div>
       </section>
 
-      <section aria-labelledby="story-photos">
+      <section className="photos" aria-labelledby="story-photos">
         <h2 id="story-photos">Photos</h2>
         <ul className="polaroids">
           {story.photos.map((photo) => (

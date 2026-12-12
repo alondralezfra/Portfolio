@@ -2,7 +2,7 @@
   "owner": {
     "heading": "Meet the owner",
     "paragraphs": [
-      "I'm Alondra Franco, a senior at Rice University studying computer science, with a strong interest in backend systems and cloud architecture. I communicate clearly, motivate teams with energy and optimism, and naturally take initiative in group projects, either as a leader or as a facilitator who keeps collaboration flowing smoothly.",
+      "I'm Alondra Franco, a full-stack engineer and passionate coffee lover. I work in tech because I love the constant changes we undergo with ever-evolving technologies.",
       "What drives me most is the opportunity to help others and to keep learning every day. I value openness, mentorship, diversity and impact, and I believe great work happens when people feel happy and supported throughout the process."
     ],
     "photo": "images/story/cat_selfie.jpeg",
@@ -10,7 +10,7 @@
   },
   "origin": {
     "heading": "Where I'm from",
-    "text": "I was born in Reynosa, Tamaulipas, and moved across the border to McAllen, Texas, where I lived most of my life."
+    "text": "I was born in Reynosa, Tamaulipas, and moved across the border to McAllen, Texas, where I lived most of my life. I attended school in Houston, and currently am located in Dallas."
   },
   "hobbies": [
     {
@@ -38,8 +38,8 @@
   "culture": {
     "heading": "A note on the Valley",
     "paragraphs": [
-      "TODO (draft for Alondra to edit): Northern Mexico has its own flavor: norteño and cumbia music, flour tortillas and cabrito, carne asada on weekends, and a culture built around family gatherings and long meals.",
-      "TODO (draft for Alondra to edit): The Rio Grande Valley, where I grew up, is unlike the rest of the US. It is primarily Mexican, so it feels like being in Mexico while living in the United States. Spanish and English mix in the same sentence, the food and music of both sides of the border are everyday, and the border is part of daily life rather than a line on a map."
+      "Northern Mexico has its own flavor: norteño and cumbia music, flour tortillas with every meal, carne asada on weekends, and a culture built around family gatherings and long meals.",
+      "The Rio Grande Valley, where I grew up, is unlike the rest of the US. It is primarily Mexican, so it feels like being in Mexico while living in the United States. Spanish and English mix in the same sentence, the food and music of both sides of the border are everyday, and going to Mexico is an easy one day trip."
     ]
   },
   "photos": [

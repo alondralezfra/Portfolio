@@ -22,6 +22,14 @@ Tabs follow the WAI-ARIA tabs pattern (arrow keys, Home/End, roving tabindex). O
 - **Business card:** a header button opens a native `<dialog>` (focus trapped and restored by the browser, Escape and backdrop click close it) with a flippable cafe company card. Front: name, role, tagline. Back: email (mailto link plus Copy email button with a status message), LinkedIn and GitHub. Flipping is an instant swap, so it is already reduced-motion safe. Phone number and resume are deliberately not on the card. Content in `src/data/contact.json`.
 
 ## Our Story (corkboard)
+The board is `corkboard-empty.png` drawn as a decorative `::before` layer behind the content, using `border-image` so the outline stays crisp at any height (dimmed with a CSS filter in dark mode). Everything pinned to it is a drawn paper with real HTML on top:
+- **Vertical paper** (`basic-paper.png`) for each hobby and loose photo: photo on top and text below, flipping to text on top and photo below on every other one. Captions are in a handwriting font (Caveat).
+- **Wide paper** (`horizontal-paper.png`) for the owner's text (the owner photo sits on its own vertical paper beside it) and for the Valley note. Long paragraphs stay in the body font for readability.
+- Tape or a tack pins each paper (alternating on the vertical ones). Pins and paper art are CSS pseudo-elements, so they are invisible to assistive tech and the tab order. The paper art is dimmed darker than the cork in dark mode so text keeps AA contrast.
+- Section headings sit on a slim drawn paper (`section-header-paper.png`), dimmed in dark mode like the other papers.
+- **Handwriting:** all paper text, including the owner and Valley paragraphs and the section headings, uses Caveat. Photos have a near-black outline (`--color-ink`) to match the hand-drawn art.
+- **Shape:** at 72rem (1152px) wide and up, the board is a horizontal rectangle (about 1.4:1, like the drawing): owner and hobbies across the top, the Valley note and photos below, in two equal halves, with the page area widened while Our Story is open. Below that width everything stacks in one column, because a landscape board would be unreadably small on a phone.
+
 Pinned items in logical DOM order: owner's note with origin (born in Reynosa, Tamaulipas; raised in McAllen, Texas), hobby cards with a photo and short description (dancing, euphonium, guitar), the Valley note (northern Mexico and the Rio Grande Valley), and loose photos. Photos live in `public/images/story/`; `story.json` stores the path (e.g. `images/story/cat_selfie.jpeg`) and the Photo component adds the site base path. Each photo needs alt text. Present: owner, the three hobbies and four loose photos, resized to at most 1200px on the long side. The culture note text is a draft marked `TODO` for me to edit.
 
 ## Content model
@@ -40,11 +48,22 @@ Pinned items in logical DOM order: owner's note with origin (born in Reynosa, Ta
 Dark values follow the system setting (`prefers-color-scheme`). Dark contrast has not been measured yet.
 
 ## Art
-Placeholders first (dashed boxes). Real art (hand-drawn or commissioned) comes later; deliver transparent PNG or SVG, confirm usage rights in writing, and add alt text for every non-decorative image.
+Real art is hand-drawn digitally by me as transparent PNG (about 2x display size; I optimise before committing). Confirm usage rights in writing for anything not mine, and add alt text for every non-decorative image. Files go in `src/assets/art/` (referenced from the stylesheet so the build hashes them and handles the site base path), lowercase-hyphen names, with a little transparent padding so shadows are not clipped.
+
+**Pieces, drawn separately so text, photos and links stay real HTML on top of the art:**
+- Background in layers, each as wide as the whole scene: `bg-far` (wall, windows, shelves; blurred and lightened in CSS so the active section stays the focus) and `bg-near` (counter, plants, hanging lights).
+- Empty furniture: `tray-empty`, `menu-board-empty`, `corkboard-empty`.
+- Items, one file per data id: a bread per project and a drink per job (for example `formism.png`), wired to the data by id.
+- Corkboard parts: tacks, tape and paper drawings (vertical, wide and a slim header paper). The text and photos stay real HTML on top of the paper art.
+
+**Dark mode:** same art, dimmed and warmed in CSS (no separate night art).
+
+**Section slide (planned):** the tabs stay the control. Changing tab slides the scene sideways, with the layers moving at different speeds. Under `prefers-reduced-motion` it is an instant swap. Only the active panel is focusable, the URL hash and tab keyboard behaviour do not change, and the plain list view stays the real content. Swipe and previous/next arrows are a possible later step, not part of the first version.
 
 ## Build order
 - [x] Data model, plain list view, tab bar, Brew your stack, sweetness, Our Story layout (placeholders)
 - [x] Business card dialog
+- [x] Corkboard art (board, tacks, tape) on Our Story
 - [ ] Illustrated tray and drinks board over the same data, plus the View as list toggle
 - [ ] Our Story copy, art (photos are in)
 - [ ] Measure dark-theme contrast; visual pass at phone and desktop widths
