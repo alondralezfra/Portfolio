@@ -1,0 +1,73 @@
+/*
+  Our Story
+*/
+/* The corkboard art is a decorative layer behind the content; the content itself stays plain HTML. */
+.story {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 2.5rem;
+  padding: 2.5rem 1.25rem;
+}
+
+.story::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 12px solid transparent;
+  border-image: var(--art-corkboard) 24 fill / 12px stretch;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .story::before {
+  filter: brightness(0.55);
+}
+
+/* A label on a slim drawn paper (section headings, bread names); the paper is dimmed in dark mode so text contrast stays AA. */
+.paper-label {
+  display: inline-block;
+  padding: 0.4rem 1.75rem 0.5rem;
+  font-family: var(--font-hand);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.paper-label::after {
+  background-image: var(--art-heading);
+}
+
+.story > section > h2 {
+  margin: 0 0 1.25rem;
+}
+
+/* Pins: purely decorative pseudo-elements, so they are invisible to assistive tech and the tab order. */
+.paper-wide::before,
+.polaroid::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.paper-wide::before {
+  top: -1.4rem;
+  width: 2.75rem;
+  height: 3rem;
+  transform: translateX(-50%);
+}
+
+.paper-wide::before {
+  background-image: var(--art-tack-pink);
+}
+
+.culture .paper-wide::before {
+  background-image: var(--art-tack-green);
+}

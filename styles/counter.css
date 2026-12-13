@@ -1,0 +1,155 @@
+/*
+  The counter along the bottom is the one thing that is not part of the wall: the section tabs stand on it with Get my card
+  and Dark mode, so all of them are reachable from every section (and easy to reach on a phone).
+*/
+.counter {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  padding: 0.6rem 1rem calc(0.4rem + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 4px solid var(--color-ink);
+  box-shadow: 0 -6px 14px color-mix(in srgb, var(--color-ink) 30%, transparent);
+  display: grid;
+  grid-template-areas:
+    "settings settings"
+    "card theme"
+    "tabs tabs";
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1rem;
+  align-items: center;
+}
+
+/*
+  The settings for the section in front (sweetness, the view, pausing the sway) share one paper, so it is clear they are a
+  group. TODO(art): the drawn settings sign or chalkboard replaces the wide paper.
+*/
+.counter-settings {
+  grid-area: settings;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  padding: 0.6rem 2.5rem 0.75rem;
+  transition: opacity 0.2s ease;
+}
+
+/* Where the settings do not apply (Our Story) they stay put, so the counter keeps its size, but lighter and not clickable. */
+.counter-settings.is-off {
+  opacity: 0.45;
+}
+
+.counter-settings::after {
+  background-image: var(--art-settings);
+}
+
+.counter-settings-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+}
+
+.counter-card {
+  grid-area: card;
+  justify-self: start;
+}
+
+.counter-theme {
+  grid-area: theme;
+  justify-self: end;
+}
+
+.counter-tabs {
+  grid-area: tabs;
+}
+
+/* Wide enough for the card, the tabs and the light switch on one shelf, with the settings paper above. */
+@media (min-width: 52rem) {
+  .counter {
+    grid-template-areas:
+      "settings settings settings"
+      "card tabs theme";
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+
+/* Wide enough for one shelf: card, tabs, then the settings paper to the right of the tabs, then the light switch. */
+@media (min-width: 72rem) {
+  .counter {
+    grid-template-areas: "card tabs settings theme";
+    grid-template-columns: auto 1fr auto auto;
+    column-gap: 1.5rem;
+  }
+
+  .counter-tabs {
+    justify-self: center;
+  }
+
+  .counter-settings {
+    flex-wrap: nowrap;
+    gap: 0 1.25rem;
+  }
+
+  .counter-settings-buttons {
+    flex-direction: column;
+  }
+
+  /* Sweetness: the label on the left, Light, Medium and Deep in three rows to its right. */
+  .sweetness-options {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .counter-settings .sweetness legend {
+    padding-top: 1.25rem; /* half a row, so the label sits beside the middle option */
+  }
+}
+
+.tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.35rem 1.5rem 0.45rem;
+  font: inherit;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.tab::after {
+  background-image: var(--art-tab);
+}
+
+/* The tab for the section in front is raised and underlined, so it never depends on colour alone. */
+.tab[aria-selected="true"] {
+  transform: translateY(-0.35rem);
+}
+
+.tab[aria-selected="true"] .tab-label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.tab-label {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.tab-hint {
+  font-size: 0.8125rem;
+}

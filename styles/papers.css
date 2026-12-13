@@ -1,0 +1,137 @@
+/*
+  Papers: drawn paper art sits behind real text and photos. The art is stretched to fit,
+  and dimmed in dark mode darker than the cork so text keeps AA contrast on it.
+*/
+.polaroid,
+.paper-wide,
+.paper-label,
+.sign,
+.tab,
+.btn.tag,
+.card-face,
+.counter-settings {
+  position: relative;
+  isolation: isolate;
+}
+
+.polaroid::after,
+.paper-wide::after,
+.paper-label::after,
+.sign::after,
+.tab::after,
+.btn.tag::after,
+.card-face::after,
+.counter-settings::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .polaroid::after,
+[data-theme="dark"] .paper-wide::after,
+[data-theme="dark"] .paper-label::after,
+[data-theme="dark"] .card-face::after,
+[data-theme="dark"] .counter-settings::after {
+  filter: brightness(0.4);
+}
+
+.polaroids {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Vertical paper: photo on top and text below, or text on top and photo below on every other one. */
+.polaroid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 2rem 1.75rem 2.25rem;
+}
+
+.polaroid::after {
+  background-image: var(--art-photo-card);
+}
+
+.polaroid:nth-child(even) {
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+
+.polaroid .photo {
+  aspect-ratio: 5 / 4;
+}
+
+.polaroid::before {
+  top: -1rem;
+  width: 5.5rem;
+  height: 2.4rem;
+  transform: translateX(-50%) rotate(-4deg);
+  background-image: var(--art-tape);
+}
+
+.polaroid:nth-child(even)::before {
+  top: -1.4rem;
+  width: 2.5rem;
+  height: 3.2rem;
+  transform: translateX(-50%);
+  background-image: var(--art-tack-blue);
+}
+
+/* Handwritten text on the papers. */
+.polaroid h3,
+.polaroid p {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.polaroid h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1.6rem;
+}
+
+/* Meet the owner: the photo on a vertical paper beside the text on a wide paper. */
+.owner-layout {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 40rem) {
+  .owner-layout {
+    grid-template-columns: 16rem 1fr;
+  }
+}
+
+.polaroid.solo .photo {
+  aspect-ratio: 4 / 5;
+}
+
+.paper-wide {
+  padding: 2.5rem 3.5rem 2.5rem 4rem;
+}
+
+.paper-wide::after {
+  background-image: var(--art-note);
+}
+
+.paper-wide p {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.paper-wide p:last-child {
+  margin-bottom: 0;
+}

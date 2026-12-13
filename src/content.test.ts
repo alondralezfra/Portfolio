@@ -87,7 +87,11 @@ describe("the drawings the styles, the page and the components refer to", () => 
     .filter((name) => /\.tsx?$/.test(name) && !name.endsWith(".test.ts"))
     .map((name) => read(`src/${name}`))
     .join("\n");
-  const sources = read("styles/styles.css") + read("index.html") + code;
+  const styles = files("styles")
+    .filter((name) => name.endsWith(".css"))
+    .map((name) => read(`styles/${name}`))
+    .join("\n");
+  const sources = styles + read("index.html") + code;
   const referenced = [...sources.matchAll(/assets\/art\/([\w./-]+\.(?:png|webp))/g)].map((m) => m[1]!);
 
   it("all exist (a missing one only logs a warning in the build, and then vanishes for visitors)", () => {
@@ -135,5 +139,30 @@ describe("the page text (src/data/ui.json)", () => {
 describe("the script that runs before the app", () => {
   it("reads the same theme key the app saves it under (it sets the theme before the first paint, to avoid a flash)", () => {
     expect(read("index.html")).toContain(`localStorage.getItem("${STORAGE_KEYS.theme}")`);
+  });
+});
+
+describe("the art map (styles/art.css)", () => {
+  const sheets = files("styles").filter((name) => name.endsWith(".css"));
+  const map = read("styles/art.css");
+  const rest = sheets.filter((name) => name !== "art.css").map((name) => read(`styles/${name}`)).join("\n");
+  const defined = [...map.matchAll(/--(art-[\w-]+):/g)].map((m) => m[1]!);
+  const used = [...rest.matchAll(/var\(--(art-[\w-]+)\)/g)].map((m) => m[1]!);
+
+  it("defines every drawing name the styles use (a typo would only make a picture silently disappear)", () => {
+    expect(used.length).toBeGreaterThan(0);
+    expect([...new Set(used)].filter((name) => !defined.includes(name))).toEqual([]);
+  });
+
+  it("is not carrying names nothing uses", () => {
+    expect(defined.filter((name) => !used.includes(name))).toEqual([]);
+  });
+
+  it("defines each name once", () => {
+    expect(duplicates(defined)).toEqual([]);
+  });
+
+  it("keeps the drawing paths here and nowhere else in the styles", () => {
+    expect(rest).not.toContain("assets/art/");
   });
 });

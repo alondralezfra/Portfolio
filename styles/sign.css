@@ -1,0 +1,42 @@
+/*
+  The cafe's own furniture. Everything here is a stand-in made from existing drawings until the real pieces are drawn
+  (see the TODO(art) notes in the view): the sign, the counter and the tabs, and the tags on it (card stack, light switch).
+*/
+.site-header {
+  padding: 1.25rem 0 0.25rem;
+  text-align: center;
+}
+
+/* The sign hangs on the wall in the first screen, so it slides away with it (--scroll is set by the strip). */
+.sign {
+  width: min(100% - 2rem, 30rem);
+  margin: 0 auto;
+  padding: 1.25rem 2.5rem 1.5rem;
+  transform: translateX(calc(var(--scroll, 0px) * -1));
+  will-change: transform;
+}
+
+.sign::after {
+  background-image: var(--art-sign);
+}
+
+/* The furniture papers are warmed up a little so the room feels lively and cozy; the drawings themselves are untouched. */
+.sign::after,
+.tab::after,
+.btn.tag::after {
+  filter: var(--paper-warmth);
+}
+
+[data-theme="dark"] .sign::after,
+[data-theme="dark"] .tab::after,
+[data-theme="dark"] .btn.tag::after {
+  filter: var(--paper-warmth) brightness(0.4);
+}
+
+.sign h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6.5vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.25;
+}

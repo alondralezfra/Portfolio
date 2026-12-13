@@ -1,0 +1,86 @@
+/*
+  Wide screens: the corkboard becomes a horizontal rectangle like the drawn board.
+  Owner and hobbies across the top, the Valley note and photos below, in two equal halves, everything smaller.
+  Below this width the papers stack in a single column (a landscape board would be unreadably small on a phone).
+*/
+@media (min-width: 72rem) {
+  .story {
+    grid-template-columns: repeat(12, 1fr);
+    align-items: start;
+    gap: 1rem 1.5rem;
+    padding: 1.75rem 2rem 2rem;
+  }
+
+  .story > .owner {
+    grid-column: span 6;
+  }
+
+  .story > .culture {
+    grid-column: span 6;
+  }
+
+  .story > .hobbies {
+    grid-column: span 6;
+  }
+
+  .story > .photos {
+    grid-column: span 6;
+  }
+
+  .story > section > h2 {
+    margin-bottom: 0.75rem;
+    font-size: 1.7rem;
+  }
+
+  .owner-layout {
+    grid-template-columns: 9.5rem 1fr;
+    gap: 1rem;
+  }
+
+  .polaroids {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    grid-template-columns: none;
+    gap: 0.75rem;
+  }
+
+  .polaroid {
+    gap: 0.5rem;
+    padding: 1.6rem 1rem 1.6rem;
+  }
+
+  .polaroid h3 {
+    font-size: 1.35rem;
+  }
+
+  .polaroid p {
+    font-size: 1.15rem;
+  }
+
+  .paper-wide {
+    padding: 1.75rem 2rem 1.75rem 2.5rem;
+  }
+
+  .paper-wide p {
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+  }
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 3px solid var(--color-ink);
+  border-radius: 6px;
+}
+
+.photo.placeholder {
+  display: grid;
+  place-items: center;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 2px dashed var(--color-border);
+}

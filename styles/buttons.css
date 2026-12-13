@@ -1,0 +1,62 @@
+/*
+  Buttons and links styled as buttons
+*/
+.btn {
+  display: inline-block;
+  min-height: 40px;
+  padding: 0.4rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-on-accent);
+  background: var(--color-marigold);
+  border: 2px solid var(--color-marigold);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+/* A button as a slim paper tag with handwriting, for the controls that belong to the cafe rather than to the page. */
+.btn.tag {
+  padding: 0.4rem 1.5rem 0.5rem;
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  transition: transform 0.15s ease;
+}
+
+.btn.tag::after {
+  background-image: var(--art-tag);
+}
+
+/* A smaller tag, for a button that has to fit beside text. */
+.btn.tag.small {
+  padding: 0.25rem 1rem 0.35rem;
+  font-size: 0.9rem;
+}
+
+.btn.tag:hover,
+.btn.tag:focus-visible {
+  transform: rotate(-2deg) scale(1.05);
+}
+
+.btn.secondary {
+  color: var(--color-text);
+  background: transparent;
+  border-color: var(--color-border);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+}

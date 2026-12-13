@@ -1,0 +1,34 @@
+/*
+  Business card dialog
+*/
+
+.dialog {
+  padding: 1.25rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 3px solid var(--color-rosa);
+  border-radius: var(--radius);
+}
+
+/* The business card is the card itself on the table, so its dialog has no frame of its own. */
+.card-dialog {
+  padding: 0.5rem;
+  overflow: visible; /* the card swings out a little while it turns; never show scrollbars for that */
+  background: none;
+  border: 0;
+}
+
+/* The backdrop cannot use theme tokens reliably, so it is a fixed translucent cocoa. */
+.dialog::backdrop {
+  background: rgba(36, 21, 16, 0.65);
+}
+
+.card-dialog {
+  width: min(92vw, 32rem);
+}
+
+.item-dialog {
+  width: min(92vw, 40rem);
+  max-height: 90vh;
+  overflow-y: auto;
+}

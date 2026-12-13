@@ -1,0 +1,46 @@
+/*
+  Background: a drawn scene fixed behind everything. It is as wide as the strip of sections and moves exactly as far as the
+  strip scrolls (--scroll, in pixels), so every section looks fixed to its own spot on the wall. The drawing sits at the
+  start and, until a long enough scene is drawn, is simply repeated side by side to preview the sliding. A wash of the page colour on top keeps
+  the section in front the focus. Moving the track is a transform, so it never repaints.
+*/
+.scene {
+  --scroll: 0px;
+  --band: 7%;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--color-wall);
+  pointer-events: none;
+}
+
+.scene-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--scene-width, 300%);
+  height: 100%;
+  background:
+    var(--art-background) 0 0 / auto 100% repeat-x,
+    linear-gradient(to bottom, transparent calc(var(--band) - 1px), var(--color-ink) calc(var(--band) - 1px), var(--color-ink) calc(var(--band) + 1px), transparent calc(var(--band) + 1px)),
+    linear-gradient(to bottom, var(--color-band) var(--band), transparent var(--band));
+  transform: translateX(calc(var(--scroll) * -1));
+  will-change: transform;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  opacity: 0.55;
+}
+
+[data-theme="dark"] .scene-track {
+  filter: brightness(0.6);
+}
+
+[data-theme="dark"] .scene::after {
+  opacity: 0.6;
+}

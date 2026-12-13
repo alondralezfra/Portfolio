@@ -1,0 +1,96 @@
+/*
+  Bread tray: the drawn tray with a drawn bread for each project, placed by percentages so it scales with the tray.
+  It is a presentation layer; the plain list holds the same content.
+*/
+
+.tray {
+  position: relative;
+  width: 100%;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.tray-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tray-breads {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tray-slot {
+  position: absolute;
+  width: 19%;
+  transform: translate(-50%, -55%);
+}
+
+.bread {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  color: var(--color-text);
+  font: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.bread:hover,
+.bread:focus-visible {
+  transform: scale(1.07);
+}
+
+/* The drawings have empty margins, so they are drawn larger than their button; the extra is only visual. */
+.bread-art {
+  display: block;
+  width: 135%;
+  max-width: none;
+  height: auto;
+  margin-block: -17.5%;
+  pointer-events: none;
+}
+
+.bread-label {
+  margin-top: -1.5rem;
+  padding: 0.15rem 0.8rem 0.25rem;
+  font-size: clamp(0.8rem, 1.9vw, 1.1rem);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .tray-art,
+[data-theme="dark"] .bread-art {
+  filter: brightness(0.75);
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+
+  to {
+    transform: rotate(2.5deg) translateY(-2px);
+  }
+}
+
+/* The sway only runs when motion is welcome, stops when the visitor pauses it, and holds still on hover and focus. */
+@media (prefers-reduced-motion: no-preference) {
+  .tray:not(.is-still) .bread-art {
+    animation: sway 4.5s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.9s);
+  }
+
+  .tray .bread:hover .bread-art,
+  .tray .bread:focus-visible .bread-art {
+    animation-play-state: paused;
+  }
+}

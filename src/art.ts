@@ -1,4 +1,4 @@
-import tray from "./assets/art/tray-empty.png";
+import tray from "./assets/art/tray-empty.webp";
 
 /*
   The drawings that are looked up in code. (The ones the stylesheet uses are referenced there; `src/content.test.ts` checks

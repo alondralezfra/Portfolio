@@ -27,9 +27,11 @@ src/
 │                     DrinksBoard, ItemDialog, Dialog, BusinessCard, ThemeToggle, OurStory
 ├── data/             projects.json, experiences.json, story.json, contact.json, ui.json (page text)
 ├── assets/art/       the drawings (breads/ and drinks/ are named after their project and job ids)
-└── content.test.ts   checks that data, drawings and photos stay in step
-styles/styles.css     all styling, colours only through the tokens at the top
+└── content.test.ts   checks that data, drawings, photos and the art map stay in step
+styles/               all styling, split by area (styles.css lists the files in order); colours only through tokens.css,
+                      and styles/art.css names every drawing the styles use
 public/images/story/  the Our Story photos
+cypress/e2e/          browser and accessibility tests, one file per feature (shared helpers in cypress/support/)
 docs/                 design spec, decisions, art checklist, structure review
 ```
 

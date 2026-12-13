@@ -1,0 +1,103 @@
+/*
+  Main content
+*/
+/* Room at the bottom so the counter never covers the end of a section. */
+main {
+  padding: 0.5rem 0 calc(var(--counter-height) + 1rem);
+}
+
+/*
+  The three sections sit side by side in a strip. Scroll snapping gives swiping and trackpad scrolling for free; the tabs
+  slide the strip too (see useSlide). Sections that are not showing are inert, so only the visible one is reachable.
+*/
+.strip {
+  --basis-main: max(64%, min(88%, 34rem)); /* Bread Tray and Drinks: leave room for a peek of the neighbours */
+  --basis-story: min(92%, 80rem); /* Our Story: wide enough for the landscape corkboard */
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.strip:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Spacers let the first and last section be centred like the others. */
+.strip::before {
+  content: "";
+  flex: 0 0 calc((100% - var(--basis-main)) / 2);
+}
+
+.strip::after {
+  content: "";
+  flex: 0 0 calc((100% - var(--basis-story)) / 2);
+}
+
+.panel {
+  flex: 0 0 var(--basis-main);
+  min-width: 0;
+  padding: 0 1rem 1rem;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#panel-our-story {
+  flex-basis: var(--basis-story);
+}
+
+/* The sections beside the one in front peek in, dimmed and a little smaller; they cannot be used until slid to. */
+.panel[inert] {
+  opacity: 0.55;
+  transform: scale(0.94);
+}
+
+/* The list, tray and board keep a readable width; Our Story gets the whole width for the corkboard. */
+.panel:where(:not(#panel-our-story)) > * {
+  max-width: 60rem;
+  margin-inline: auto;
+}
+
+/* TODO(art): the sweetness choice becomes one, two or three drawn sugar cubes. Until then it is plain radios on the counter. */
+.sweetness {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.sweetness legend {
+  float: left;
+  margin-right: 0.75rem;
+  padding: 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.sweetness-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.sweetness-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+}
+
+.sweetness-option input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--color-marigold);
+}
