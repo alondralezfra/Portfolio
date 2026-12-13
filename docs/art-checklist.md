@@ -8,7 +8,7 @@ Update this file as drawings arrive (tick the box, move it from "stand-in" to "d
 - **Transparent PNG** (or WebP) with the drawing only. Leave a little transparent padding so nothing is clipped.
 - **About 2x the size it is shown at** (sizes are suggested below). I shrink and compress them.
 - **Light-mode colours only.** Dark mode is the same drawing dimmed in CSS, so there is nothing to draw twice. Avoid pure white details that should stay bright at night.
-- **Name it as suggested and drop it in the repo root**; I move it to `src/assets/art/`. If a drawing **replaces** an existing one, say which, and keep the file name: then it is a swap with no code change.
+- **Name it as suggested and drop it in the repo root**; I move it to `src/assets/art/`. If a drawing **replaces** an existing one, say which, and keep the file name: then it is a swap with no code change. Every piece of the site has a name in `styles/art.css` that points at its drawing; for a new drawing I change that one line, and a stand-in becomes real.
 - **Papers that stretch** (anything holding text): draw a simple wavy outline with a flat inside. They are stretched to fit their text, so avoid corner decorations or patterns that would distort.
 - Anything that carries meaning (a bread, a drink) is described in words in the data, so the drawing itself stays decorative.
 - A test (`src/content.test.ts`) fails if a drawing is missing, misnamed or left unused, so mistakes show up straight away.
@@ -72,7 +72,7 @@ These are real drawings. Any of them can be replaced at any time by dropping in 
 |---|---|---|---|
 | Breads (7): Formism, OrionTrading, React Portfolio, M3ssag1n8, OwlDB, Powerpuff, Active | `breads/<project id>.png` | The bread tray, one per project (the file name is the project's id in `projects.json`) | 200 px |
 | Drinks (3): Texas Capital, Somos, TechWise (the latte with its handle) | `drinks/<job id>.png` | The menu board, one per job | 120 px |
-| Bread tray | `tray-empty.png` | Behind the breads | 900 px wide |
+| Bread tray | `tray-empty.webp` | Behind the breads (kept as WebP, a fifth of the size of the PNG; I convert a new PNG when it arrives) | 900 px wide |
 | Drinks menu board | `menu-board-empty.png` | Behind the drinks (the frame stretches) | 540 px wide |
 | Corkboard | `corkboard-empty.png` | Behind Our Story (the frame stretches) | 1200 px wide |
 | Vertical paper | `basic-paper.png` | Behind each hobby and photo card | 250 px wide |
