@@ -52,6 +52,8 @@ Light is the default for everyone, even when the visitor's system prefers dark. 
 Fredoka (rounded and friendly) for headings, tabs and buttons; Pacifico (a retro cafe-sign script) for the sign only; Caveat (handwriting) for the text on the papers; Nunito for body text. The paper art of the sign, tabs and tags is warmed up in CSS (`--paper-warmth`) so the room feels lively and cozy; the drawings are untouched.
 
 ## Art
+The full list of drawings still to make, the stand-ins in the site today and every drawing already in it is in [art-checklist.md](art-checklist.md). How the code is organised and what is proposed next is in [structure-review.md](structure-review.md).
+
 Real art is hand-drawn digitally by me as transparent PNG (about 2x display size; I optimise before committing). Confirm usage rights in writing for anything not mine, and add alt text for every non-decorative image. Files go in `src/assets/art/` (referenced from the stylesheet so the build hashes them and handles the site base path), lowercase-hyphen names, with a little transparent padding so shadows are not clipped.
 
 **Pieces, drawn separately so text, photos and links stay real HTML on top of the art:**
