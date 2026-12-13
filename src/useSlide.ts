@@ -4,6 +4,8 @@ import { nearestPanelIndex } from "./menu";
 export interface SlideProgress {
   scrollLeft: number;
   scrollWidth: number;
+  /** How much of the neighbouring sections shows at each side of the section in front, in pixels. */
+  peek: number;
 }
 
 /**
@@ -46,8 +48,11 @@ export function useSlide(
 
   const report = useCallback(() => {
     const strip = ref.current;
-    if (strip) onProgressRef.current({ scrollLeft: strip.scrollLeft, scrollWidth: strip.scrollWidth });
-  }, []);
+    if (!strip) return;
+    const front = panels()[indexRef.current];
+    const peek = front ? Math.max(0, (strip.clientWidth - front.offsetWidth) / 2) : 0;
+    onProgressRef.current({ scrollLeft: strip.scrollLeft, scrollWidth: strip.scrollWidth, peek });
+  }, [panels]);
 
   const align = useCallback(
     (smooth: boolean) => {

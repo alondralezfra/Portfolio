@@ -1,14 +1,26 @@
-import type { Story } from "../model";
+import type { CSSProperties } from "react";
+import type { Crop, Story } from "../model";
 import { ui } from "../ui";
 
 interface Props {
   story: Story;
 }
 
-function Photo({ src, alt }: { src: string | null; alt: string }) {
-  if (src) return <img src={`${import.meta.env.BASE_URL}${src}`} alt={alt} className="photo" loading="lazy" />;
-  // Placeholder until a real photo is added; hidden from assistive tech because it carries no information.
-  return <div className="photo placeholder" aria-hidden="true">photo coming soon</div>;
+/** A photo in its frame. `crop` chooses which part of the picture shows and how much it is magnified (see `Crop`). */
+function Photo({ src, alt, crop }: { src: string | null; alt: string; crop?: Crop | undefined }) {
+  if (!src) {
+    // Placeholder until a real photo is added; hidden from assistive tech because it carries no information.
+    return <div className="photo placeholder" aria-hidden="true">photo coming soon</div>;
+  }
+  const style: Record<string, string> = {};
+  if (crop?.x !== undefined) style["--photo-x"] = `${crop.x}%`;
+  if (crop?.y !== undefined) style["--photo-y"] = `${crop.y}%`;
+  if (crop?.zoom !== undefined) style["--photo-zoom"] = String(crop.zoom);
+  return (
+    <span className="photo" style={style as CSSProperties}>
+      <img src={`${import.meta.env.BASE_URL}${src}`} alt={alt} loading="lazy" />
+    </span>
+  );
 }
 
 /** "Our Story": the corkboard with the owner's note, hobbies, the Valley and photos. */
@@ -19,7 +31,7 @@ export function OurStory({ story }: Props) {
         <h2 id="story-owner" className="paper-label">{story.owner.heading}</h2>
         <div className="owner-layout">
           <div className="polaroid solo">
-            <Photo src={story.owner.photo} alt={story.owner.photoAlt} />
+            <Photo src={story.owner.photo} alt={story.owner.photoAlt} crop={story.owner.crop} />
           </div>
           <div className="paper-wide">
             {story.owner.paragraphs.map((p) => (
@@ -37,7 +49,7 @@ export function OurStory({ story }: Props) {
         <ul className="polaroids">
           {story.hobbies.map((hobby) => (
             <li key={hobby.id} className="polaroid">
-              <Photo src={hobby.photo} alt={hobby.photoAlt} />
+              <Photo src={hobby.photo} alt={hobby.photoAlt} crop={hobby.crop} />
               <div>
                 <h3>{hobby.title}</h3>
                 <p>{hobby.description}</p>
@@ -61,7 +73,7 @@ export function OurStory({ story }: Props) {
         <ul className="polaroids">
           {story.photos.map((photo) => (
             <li key={photo.id} className="polaroid">
-              <Photo src={photo.src} alt={photo.alt} />
+              <Photo src={photo.src} alt={photo.alt} crop={photo.crop} />
               <p>{photo.caption}</p>
             </li>
           ))}

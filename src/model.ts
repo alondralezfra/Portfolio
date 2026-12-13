@@ -19,20 +19,32 @@ export interface Experience extends MenuItem {
   company: string;
 }
 
+/**
+ * How a photo sits in its frame, when the default (centred, a little towards the top) is not the right part of the picture.
+ * `x` and `y` are the point of the photo to keep in view, as percentages (0 is the left or top edge, 100 the right or bottom
+ * edge); `zoom` magnifies the photo around that point (1 is not at all).
+ */
+export interface Crop {
+  x?: number;
+  y?: number;
+  zoom?: number;
+}
+
 export interface Hobby {
   id: string;
   title: string;
   description: string;
   photo: string | null;
   photoAlt: string;
+  crop?: Crop;
 }
 
 export interface Story {
-  owner: { heading: string; paragraphs: string[]; photo: string | null; photoAlt: string };
+  owner: { heading: string; paragraphs: string[]; photo: string | null; photoAlt: string; crop?: Crop };
   origin: { heading: string; text: string };
   hobbies: Hobby[];
   culture: { heading: string; paragraphs: string[] };
-  photos: { id: string; src: string | null; alt: string; caption: string }[];
+  photos: { id: string; src: string | null; alt: string; caption: string; crop?: Crop }[];
 }
 
 export interface Contact {

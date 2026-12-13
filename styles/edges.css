@@ -1,0 +1,68 @@
+/*
+  Clickable edges: over the part of the neighbouring sections that peeks in at each side there is a click target with a small
+  arrow, so it is clear that clicking there goes to that section. Only a pointer shortcut: the tabs do the same for keyboards
+  and screen readers (these are out of the tab order). TODO(art): drawn arrows.
+*/
+.slide-edge {
+  position: fixed;
+  top: 0;
+  bottom: var(--counter-height, 6rem);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max(var(--peek, 0px), 2.75rem);
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.slide-edge-left {
+  left: 0;
+}
+
+.slide-edge-right {
+  right: 0;
+}
+
+.slide-edge-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--color-surface);
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+}
+
+.slide-edge-arrow::before {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-top: 3px solid var(--color-text);
+  border-right: 3px solid var(--color-text);
+}
+
+.slide-edge-right .slide-edge-arrow::before {
+  transform: translateX(-2px) rotate(45deg);
+}
+
+.slide-edge-left .slide-edge-arrow::before {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.slide-edge:hover .slide-edge-arrow {
+  transform: scale(1.12);
+}
+
+/* If one ever shows focus, the ring goes round the arrow, not round the whole strip down the side of the screen. */
+.slide-edge:focus-visible {
+  outline: none;
+}
+
+.slide-edge:focus-visible .slide-edge-arrow {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}

@@ -15,6 +15,8 @@ import { BreadTray } from "./components/BreadTray";
 import { OurStory } from "./components/OurStory";
 import { BusinessCard } from "./components/BusinessCard";
 import { ThemeToggle } from "./components/ThemeToggle";
+import { CounterHandle } from "./components/CounterHandle";
+import { SlideEdges } from "./components/SlideEdges";
 
 const model = new Model();
 
@@ -31,9 +33,9 @@ export default function AppView() {
   const [activeId, setActiveId] = useState(tabFromHash);
   const [level, setLevel] = useState<Level>("medium");
   const [view, setView] = useStoredChoice(STORAGE_KEYS.view, parseView);
-  const [still, setStill] = useState(false);
   const [openProject, setOpenProject] = useState<Project | null>(null);
   const [openJob, setOpenJob] = useState<Experience | null>(null);
+  const [counterHidden, setCounterHidden] = useState(false);
 
   useEffect(() => {
     const onHashChange = () => setActiveId(tabFromHash());
@@ -41,37 +43,46 @@ export default function AppView() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  // Keep the sections clear of the counter whatever height it has (it has more on a phone, and no settings row on Our Story).
+  // Keep the sections clear of the counter whatever height it has (it has more on a phone). When it is tucked away only its
+  // handle is left on the screen.
   useEffect(() => {
     const counter = counterRef.current;
-    if (!counter) return;
-    const publish = () => document.documentElement.style.setProperty("--counter-height", `${counter.offsetHeight}px`);
+    const handle = counter?.querySelector<HTMLElement>(".counter-handle");
+    if (!counter || !handle) return;
+    const publish = () =>
+      document.documentElement.style.setProperty(
+        "--counter-height",
+        `${counterHidden ? handle.offsetHeight : counter.offsetHeight}px`,
+      );
     publish();
     const observer = new ResizeObserver(publish);
     observer.observe(counter);
     return () => observer.disconnect();
-  }, []);
+  }, [counterHidden]);
 
   function selectTab(id: string) {
     setActiveId(id);
     window.history.replaceState(null, "", `#${id}`);
   }
 
+  const activeIndex = Math.max(0, TABS.findIndex((tab) => tab.id === activeId));
   const sceneRef = useRef<HTMLDivElement>(null);
   const signRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLElement>(null);
+  const edgesRef = useRef<HTMLDivElement>(null);
   const slide = useSlide(
     TABS.length,
-    Math.max(0, TABS.findIndex((tab) => tab.id === activeId)),
+    activeIndex,
     (i) => {
       const tab = TABS[i];
       if (tab) selectTab(tab.id);
     },
-    ({ scrollLeft, scrollWidth }) => {
+    ({ scrollLeft, scrollWidth, peek }) => {
       // The background moves exactly as far as the sections: same distance, in pixels.
       sceneRef.current?.style.setProperty("--scroll", `${scrollLeft}px`);
       sceneRef.current?.style.setProperty("--scene-width", `${scrollWidth}px`);
       signRef.current?.style.setProperty("--scroll", `${scrollLeft}px`); // the sign is fixed to the first screen of the wall
+      edgesRef.current?.style.setProperty("--peek", `${peek}px`); // the clickable edges sit over the neighbours that peek in
     },
   );
 
@@ -124,7 +135,7 @@ export default function AppView() {
               <MenuList items={state.projects} level={level} actions={projectActions} />
             ) : (
               <>
-                <BreadTray items={state.projects} onOpen={setOpenProject} still={still} />
+                <BreadTray items={state.projects} onOpen={setOpenProject} />
                 <ItemDialog
                   item={openProject}
                   level={level}
@@ -154,24 +165,24 @@ export default function AppView() {
       </main>
 
       {/* TODO(art): replace the plain strip with the drawn counter, the tabs with table-tent cards, Get my card with a stack of cards, and Dark mode with a wall light switch. */}
-      <footer className="counter" ref={counterRef}>
-        <SectionSettings
-          sectionId={activeId}
-          level={level}
-          onLevel={setLevel}
-          view={view}
-          onToggleView={toggleView}
-          still={still}
-          onToggleStill={() => setStill((s) => !s)}
-        />
-        <div className="counter-card">
-          <BusinessCard contact={state.contact} />
-        </div>
-        <nav className="counter-tabs" aria-label={ui.tabs.navLabel}>
-          <Tabs tabs={TABS} activeId={activeId} onSelect={selectTab} />
-        </nav>
-        <div className="counter-theme">
-          <ThemeToggle />
+      <div className="slide-edges-layer" ref={edgesRef}>
+        <SlideEdges previous={TABS[activeIndex - 1]} next={TABS[activeIndex + 1]} onGo={selectTab} />
+      </div>
+
+      <footer className="counter" ref={counterRef} data-hidden={counterHidden}>
+        <CounterHandle hidden={counterHidden} onChange={setCounterHidden} />
+        {/* Tucked away, its controls are out of the tab order and the accessibility tree; the handle stays. */}
+        <div className="counter-body" id="counter-body" inert={counterHidden}>
+          <SectionSettings sectionId={activeId} level={level} onLevel={setLevel} view={view} onToggleView={toggleView} />
+          <div className="counter-card">
+            <BusinessCard contact={state.contact} />
+          </div>
+          <nav className="counter-tabs" aria-label={ui.tabs.navLabel}>
+            <Tabs tabs={TABS} activeId={activeId} onSelect={selectTab} />
+          </nav>
+          <div className="counter-theme">
+            <ThemeToggle />
+          </div>
         </div>
       </footer>
     </>

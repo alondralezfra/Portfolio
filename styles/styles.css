@@ -13,10 +13,12 @@
 @import "./scene.css";
 @import "./sign.css";
 @import "./counter.css";
+@import "./edges.css";
 @import "./strip.css";
 @import "./menu-list.css";
 @import "./buttons.css";
 @import "./story.css";
+@import "./photo.css";
 @import "./papers.css";
 @import "./story-landscape.css";
 @import "./dialogs.css";

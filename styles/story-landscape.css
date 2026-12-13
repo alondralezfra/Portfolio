@@ -66,21 +66,3 @@
     font-size: 1.2rem;
   }
 }
-
-.photo {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 30%;
-  border: 3px solid var(--color-ink);
-  border-radius: 6px;
-}
-
-.photo.placeholder {
-  display: grid;
-  place-items: center;
-  color: var(--color-text);
-  background: var(--color-bg);
-  border: 2px dashed var(--color-border);
-}

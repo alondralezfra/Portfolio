@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLevel, nearestPanelIndex, parseTheme, parseView, settingsFor, trayLayout } from "./menu";
+import { isLevel, nearestPanelIndex, parseTheme, parseView, settingsFor, swipeDirection, trayLayout } from "./menu";
 
 describe("isLevel", () => {
   it("accepts only known levels", () => {
@@ -102,17 +102,41 @@ describe("nearestPanelIndex", () => {
 });
 
 describe("settingsFor", () => {
-  it("gives the Bread Tray the tray view and a sway to pause", () => {
-    expect(settingsFor("bread-tray")).toEqual({ enabled: true, art: "tray", sway: true });
+  it("gives the Bread Tray the tray view", () => {
+    expect(settingsFor("bread-tray")).toEqual({ enabled: true, art: "tray" });
   });
 
-  it("gives Drinks the menu board view and nothing to pause", () => {
-    expect(settingsFor("drinks")).toEqual({ enabled: true, art: "menuBoard", sway: false });
+  it("gives Drinks the menu board view", () => {
+    expect(settingsFor("drinks")).toEqual({ enabled: true, art: "menuBoard" });
   });
 
-  it("shows the settings disabled, laid out like the Bread Tray's, for Our Story and anything unknown", () => {
+  it("shows the settings disabled for Our Story and anything unknown", () => {
     for (const id of ["our-story", "", "nope"]) {
-      expect(settingsFor(id)).toEqual({ enabled: false, art: "tray", sway: true });
+      expect(settingsFor(id)).toEqual({ enabled: false, art: "tray" });
     }
+  });
+});
+
+describe("swipeDirection", () => {
+  it("is down or up once the drag is long enough", () => {
+    expect(swipeDirection(60)).toBe("down");
+    expect(swipeDirection(-60)).toBe("up");
+  });
+
+  it("counts a drag of exactly the threshold", () => {
+    expect(swipeDirection(24)).toBe("down");
+    expect(swipeDirection(-24)).toBe("up");
+  });
+
+  it("is nothing for a tap or a small slip", () => {
+    expect(swipeDirection(0)).toBeNull();
+    expect(swipeDirection(23)).toBeNull();
+    expect(swipeDirection(-23)).toBeNull();
+  });
+
+  it("uses the threshold it is given, and ignores nonsense", () => {
+    expect(swipeDirection(10, 8)).toBe("down");
+    expect(swipeDirection(10, 40)).toBeNull();
+    expect(swipeDirection(Number.NaN)).toBeNull();
   });
 });

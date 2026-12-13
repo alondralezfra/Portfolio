@@ -16,7 +16,7 @@ export function SweetnessPicker({ value, onChange, disabled }: Props) {
     <fieldset className="sweetness" disabled={disabled}>
       <legend>
         {ui.sweetness.legend}
-        <span className="visually-hidden"> {ui.sweetness.legendHint}</span>
+        <small className="sweetness-hint"> {ui.sweetness.legendHint}</small>
       </legend>
       <div className="sweetness-options">
         {LEVELS.map((level) => (
