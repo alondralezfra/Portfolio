@@ -30,3 +30,9 @@
 - The TechWise drink is now the original latte drawing, with its handle (`src/assets/art/drinks/techwise.png`).
 - The bread tray drawing is a WebP with transparency (`tray-empty.webp`, 276 KB instead of 1.4 MB PNG), so the biggest image on the site loads about five times faster.
 - Structure round 2 (decision 0006): `styles.css` is split into one file per area in `styles/` (the built CSS is byte-for-byte identical, so nothing changed visually), every drawing the styles use now has a name in `styles/art.css` so a stand-in becomes real with a one-line change (tests catch a mistyped name or an unused one), and the 550-line browser test file is split into seven files by feature with shared helpers (same 45 tests).
+- Removed the Pause sway button and everything behind it (the button, its state, its translations and its tests). The breads now ripple once when the page loads and settle: each rocks twice and it is over in under five seconds, so motion that lasts longer, which would need a pause button, is gone. A test checks it stays at five seconds or less.
+- The Sweetness rows are tighter (2rem each instead of 40px).
+- Photo crops are now settings in `story.json` (`crop`: x, y, zoom) applied inside a frame that clips the picture: dancing is zoomed and shows the feet, euphonium and guitar are moved down, graduation is zoomed about its centre. The photo styles moved to their own file (`styles/photo.css`).
+- The counter can be tucked away with a small arrow tab on its top edge (click it, press Enter or Space, or slide it down and up) and brought back; its controls are inert while tucked away.
+- Clickable arrows at the left and right edges go to the neighbouring section; they sit over the part of it that peeks in, and only appear where there is a section to go to.
+- The short explanation "(level of detail)" is visible again next to "Sweetness" (under the label on a wide screen, so it adds no height; on the same line on a narrower one).
