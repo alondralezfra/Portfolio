@@ -34,21 +34,24 @@ export function nearestPanelIndex(centers: readonly number[], point: number): nu
   return best;
 }
 
+/** Which illustrated view a section has (the page text names it, see `ui.settings.viewAsArt`). */
+export type ArtKey = "tray" | "menuBoard";
+
 /** The settings shown on the counter for a section. They are always shown, so the counter keeps its size; `enabled` says whether they apply. */
 export interface SectionSettings {
   /** Whether the settings apply to this section (otherwise they are shown dimmed and disabled). */
   enabled: boolean;
-  /** What the illustrated view is called, for the "View as list" button. */
-  artName: string;
+  /** Which illustrated view the "View as list" button swaps. */
+  art: ArtKey;
   /** Whether the section has something that sways (and so a pause button). */
   sway: boolean;
 }
 
 /** Bread Tray and Drinks use the settings; Our Story and unknown sections show them disabled, laid out like the Bread Tray's. */
 export function settingsFor(sectionId: string): SectionSettings {
-  if (sectionId === "bread-tray") return { enabled: true, artName: "tray", sway: true };
-  if (sectionId === "drinks") return { enabled: true, artName: "menu board", sway: false };
-  return { enabled: false, artName: "tray", sway: true };
+  if (sectionId === "bread-tray") return { enabled: true, art: "tray", sway: true };
+  if (sectionId === "drinks") return { enabled: true, art: "menuBoard", sway: false };
+  return { enabled: false, art: "tray", sway: true };
 }
 
 /** The colour theme. Light is the default, whatever the visitor's system prefers. */

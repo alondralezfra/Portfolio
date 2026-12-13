@@ -1,11 +1,6 @@
 import type { Experience } from "../model";
-
-// One drawing per job, named after the job id. A job without a drawing still shows its entry.
-const drinkArt = import.meta.glob<string>("../assets/art/drinks/*.png", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
+import { art } from "../art";
+import { ui } from "../ui";
 
 interface Props {
   items: readonly Experience[];
@@ -16,14 +11,14 @@ interface Props {
 export function DrinksBoard({ items, onOpen }: Props) {
   return (
     <div className="menu-board">
-      <ul aria-label="Jobs on the menu">
+      <ul aria-label={ui.board.listLabel}>
         {items.map((item) => {
-          const art = drinkArt[`../assets/art/drinks/${item.id}.png`];
+          const drawing = art.drink(item.id);
           return (
             <li key={item.id}>
               <button type="button" className="drink" aria-haspopup="dialog" onClick={() => onOpen(item)}>
                 {/* Decorative: the entry text next to it carries the meaning. */}
-                {art ? <img className="drink-art" src={art} alt="" /> : <span aria-hidden="true" />}
+                {drawing ? <img className="drink-art" src={drawing} alt="" /> : <span aria-hidden="true" />}
                 <span className="drink-text">
                   <span className="drink-name">{item.name}</span>
                   <span className="drink-role">{item.title}</span>

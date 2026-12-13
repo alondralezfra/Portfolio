@@ -1,4 +1,5 @@
 import type { Story } from "../model";
+import { ui } from "../ui";
 
 interface Props {
   story: Story;
@@ -32,7 +33,7 @@ export function OurStory({ story }: Props) {
       </section>
 
       <section className="hobbies" aria-labelledby="story-hobbies">
-        <h2 id="story-hobbies" className="paper-label">Hobbies</h2>
+        <h2 id="story-hobbies" className="paper-label">{ui.story.hobbies}</h2>
         <ul className="polaroids">
           {story.hobbies.map((hobby) => (
             <li key={hobby.id} className="polaroid">
@@ -56,7 +57,7 @@ export function OurStory({ story }: Props) {
       </section>
 
       <section className="photos" aria-labelledby="story-photos">
-        <h2 id="story-photos" className="paper-label">Photos</h2>
+        <h2 id="story-photos" className="paper-label">{ui.story.photos}</h2>
         <ul className="polaroids">
           {story.photos.map((photo) => (
             <li key={photo.id} className="polaroid">

@@ -81,7 +81,7 @@ These are real drawings. Any of them can be replaced at any time by dropping in 
 | Tacks (pink, green, blue) | `tack-pink.png`, `tack-green.png`, `tack-blue.png` | Pinning papers | 40 px |
 | Tape | `tape.png` | Taping photo cards | 90 px |
 | Background | `background.webp` | The wall (repeated sideways until a long one exists) | the height of the screen |
-| Latte (browser tab icon) | `latte-icon.png` | The tab icon | 16 to 32 px |
+| Latte (browser tab icon) | `latte-icon.png` | The tab icon: the cup only, cropped tight so it fills the tiny square (the handle is left out) | 16 to 32 px |
 
 The 7 breads and 3 drinks are the only drawings tied to content: **a new project or job needs its own drawing**, named
 after its id, or the content test will fail.

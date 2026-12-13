@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Contact } from "../model";
+import { ui } from "../ui";
 import { Dialog } from "./Dialog";
 
 interface Props {
@@ -36,48 +37,51 @@ export function BusinessCard({ contact }: Props) {
   return (
     <>
       <button type="button" className="btn tag" onClick={open}>
-        Get my card
+        {ui.card.open}
       </button>
-      <Dialog open={isOpen} onClose={close} className="card-dialog" label="Cafe company card">
+      <Dialog open={isOpen} onClose={close} className="card-dialog" label={ui.card.label}>
         <div className="card" data-flipped={flipped}>
           <div inert={flipped} className="card-face card-front">
-            <p className="eyebrow">Cafe company card</p>
+            <p className="eyebrow">{ui.card.eyebrow}</p>
             <h2 id="card-title">{contact.name}</h2>
             <p className="card-role">{contact.role}</p>
             <p>{contact.tagline}</p>
           </div>
           <div inert={!flipped} className="card-face card-back">
-            <h2 className="card-back-title">Find me here</h2>
+            <h2 className="card-back-title">{ui.card.backTitle}</h2>
             <ul className="card-links">
               <li>
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>{" "}
                 <button type="button" className="btn tag small" onClick={copyEmail}>
-                  Copy email
+                  {ui.card.copyEmail}
                 </button>
               </li>
               <li>
                 <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
-                  LinkedIn<span className="visually-hidden"> (opens in a new tab)</span>
+                  {ui.card.linkedin}
+                  <span className="visually-hidden"> {ui.item.opensInNewTab}</span>
                 </a>
               </li>
               <li>
                 <a href={contact.github} target="_blank" rel="noopener noreferrer">
-                  GitHub<span className="visually-hidden"> (opens in a new tab)</span>
+                  {ui.card.github}
+                  <span className="visually-hidden"> {ui.item.opensInNewTab}</span>
                 </a>
               </li>
             </ul>
             <p role="status" className="card-status">
-              {copy === "copied" && "Email copied to the clipboard."}
-              {copy === "failed" && "Could not copy. Select the email above and copy it."}
+              {copy === "copied" && ui.card.copied}
+              {copy === "failed" && ui.card.copyFailed}
             </p>
           </div>
         </div>
         <div className="card-actions">
           <button type="button" className="btn tag" onClick={() => setFlipped((f) => !f)}>
-            Flip card<span className="visually-hidden"> to see {flipped ? "the front" : "the back with contact links"}</span>
+            {ui.card.flip}
+            <span className="visually-hidden"> {flipped ? ui.card.flipToFront : ui.card.flipToBack}</span>
           </button>
           <button type="button" className="btn tag" onClick={close}>
-            Close
+            {ui.card.close}
           </button>
         </div>
       </Dialog>

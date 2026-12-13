@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Level, MenuItem } from "../menu";
+import { ui } from "../ui";
 
 interface Props {
   item: MenuItem;
@@ -20,7 +21,7 @@ export function MenuItemCard({ item, level, eyebrow, actions }: Props) {
       {level === "light" && <p>{item.summary}</p>}
       {level === "medium" && <p>{item.description}</p>}
       {level === "deep" && item.details.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      <ul className="tech-list" aria-label="Ingredients">
+      <ul className="tech-list" aria-label={ui.item.ingredients}>
         {item.tech.map((tech) => (
           <li key={tech}>{tech}</li>
         ))}

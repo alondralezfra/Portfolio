@@ -1,4 +1,5 @@
 import { useRef, type KeyboardEvent } from "react";
+import { ui } from "../ui";
 
 export interface TabDef {
   id: string;
@@ -33,7 +34,7 @@ export function Tabs({ tabs, activeId, onSelect }: Props) {
   }
 
   return (
-    <div role="tablist" aria-label="Sections of the cafe" className="tab-bar">
+    <div role="tablist" aria-label={ui.tabs.listLabel} className="tab-bar">
       {tabs.map((tab, index) => (
         <button
           key={tab.id}

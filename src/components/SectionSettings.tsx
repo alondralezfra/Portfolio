@@ -1,5 +1,6 @@
 import { settingsFor, type Level, type View } from "../menu";
 import { SweetnessPicker } from "./SweetnessPicker";
+import { ui } from "../ui";
 import { ViewToggle } from "./ViewToggle";
 
 interface Props {
@@ -24,10 +25,10 @@ export function SectionSettings({ sectionId, level, onLevel, view, onToggleView,
     <div className={off ? "counter-settings is-off" : "counter-settings"}>
       <SweetnessPicker value={level} onChange={onLevel} disabled={off} />
       <div className="counter-settings-buttons">
-        <ViewToggle view={view} onToggle={onToggleView} artName={settings.artName} disabled={off} />
+        <ViewToggle view={view} onToggle={onToggleView} art={settings.art} disabled={off} />
         {settings.sway && view === "art" && (
           <button type="button" className="btn tag" onClick={onToggleStill} disabled={off}>
-            {still ? "Resume sway" : "Pause sway"}
+            {still ? ui.settings.resumeSway : ui.settings.pauseSway}
           </button>
         )}
       </div>

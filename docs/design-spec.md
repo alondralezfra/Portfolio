@@ -34,6 +34,8 @@ The board is `corkboard-empty.png` drawn as a decorative `::before` layer behind
 Pinned items in logical DOM order: owner's note with origin (born in Reynosa, Tamaulipas; raised in McAllen, Texas), hobby cards with a photo and short description (dancing, euphonium, guitar), the Valley note (northern Mexico and the Rio Grande Valley), and loose photos. Photos live in `public/images/story/`; `story.json` stores the path (e.g. `images/story/cat_selfie.jpeg`) and the Photo component adds the site base path. Each photo needs alt text. Present: owner, the three hobbies and four loose photos, resized to at most 1200px on the long side. The culture note text is a draft marked `TODO` for me to edit.
 
 ## Content model
+Page text (every label, button, heading and spoken-only phrase, plus the site title) is in `src/data/ui.json`, typed in `src/ui.ts`; components never hardcode a word (decision 0005). Content and page text are checked by `src/content.test.ts` (no empty text, every project and job has a drawing, story photos exist and have alt text).
+
 `src/data/projects.json`, `experiences.json`, `story.json`. Every project and job: `id`, `title` (projects and jobs also have a short `name` for the tray and the menu board), `summary`, `description`, `details[]`, `duration`, `tech[]`, plus `website`/`code` (projects) or `company` (jobs). Deep write-ups are drafted from the existing descriptions and my notes, for me to edit; they contain no figures that weren't already in the descriptions.
 
 ## Palette
@@ -72,7 +74,7 @@ Real art is hand-drawn digitally by me as transparent PNG (about 2x display size
 - **Sections:** no visible titles; the tabs name them (each section keeps a visually hidden heading for screen readers). They start just under the sign.
 - Every stand-in is marked `TODO(art)` in the code. All controls stay real buttons and radios with real text; the drawings are decoration.
 
-**Tab icon:** the latte drawing, cut out and squared tightly (about 1% margin, so it fills as much of the tiny tab square as possible) as `src/assets/art/latte-icon.png` and linked from `index.html`.
+**Tab icon:** the latte drawing, cut out and squared as `src/assets/art/latte-icon.png` and linked from `index.html`. Browsers fix the size of a tab icon (about 16 to 32 pixels), so the way to make it bigger is to make the drawing fill more of the square: it is cropped tightly (about 1% margin) and the cup's handle is left out of the icon, which makes the cup about 20% larger in each direction.
 
 **Section slide:** the three sections sit side by side in a strip (native scroll snapping, decision 0004), each snapping to the middle of the screen with its neighbours peeking in at the sides, dimmed and slightly smaller (the neighbour is about a third visible on a laptop-sized screen). Bread Tray and Drinks are about 64% of the screen wide (a little wider on phones, so the content stays readable); Our Story is about 92% so the corkboard keeps its landscape layout. The tabs slide the strip to a section, and swiping or trackpad scrolling slides it too; the tab, URL hash and section always agree. Under `prefers-reduced-motion` a tab click is an instant swap. Neighbouring sections are `inert`: visible but not usable, and out of the tab order and the accessibility tree, so only the one in front is reachable by keyboard and screen reader. Tab keyboard behaviour does not change (the strip itself is also a labelled tab stop, so its arrow keys scroll it), and the plain list view stays the real content.
 

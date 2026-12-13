@@ -1,0 +1,58 @@
+{
+  "title": "Café Alondra Franco",
+  "page": {
+    "skipLink": "Skip to content",
+    "strip": "Sections of the cafe, side by side"
+  },
+  "tabs": {
+    "listLabel": "Sections of the cafe",
+    "navLabel": "Cafe sections",
+    "sections": [
+      { "id": "bread-tray", "label": "Bread Tray", "hint": "Projects", "heading": "Bread Tray: projects" },
+      { "id": "drinks", "label": "Drinks", "hint": "Job Experience", "heading": "Drinks: job experience" },
+      { "id": "our-story", "label": "Our Story", "hint": "About me", "heading": "Our Story: about me" }
+    ]
+  },
+  "sweetness": {
+    "legend": "Sweetness",
+    "legendHint": "(level of detail)",
+    "levels": {
+      "light": { "name": "Light", "hint": "one-line summary" },
+      "medium": { "name": "Medium", "hint": "full description" },
+      "deep": { "name": "Deep", "hint": "technical write-up" }
+    }
+  },
+  "settings": {
+    "viewAsList": "View as list",
+    "viewAsArt": { "tray": "View as tray", "menuBoard": "View as menu board" },
+    "pauseSway": "Pause sway",
+    "resumeSway": "Resume sway"
+  },
+  "theme": { "toDark": "Dark mode", "toLight": "Light mode" },
+  "card": {
+    "open": "Get my card",
+    "label": "Cafe company card",
+    "eyebrow": "Cafe company card",
+    "backTitle": "Find me here",
+    "copyEmail": "Copy email",
+    "copied": "Email copied to the clipboard.",
+    "copyFailed": "Could not copy. Select the email above and copy it.",
+    "flip": "Flip card",
+    "flipToFront": "to see the front",
+    "flipToBack": "to see the back with contact links",
+    "close": "Close",
+    "linkedin": "LinkedIn",
+    "github": "GitHub"
+  },
+  "item": {
+    "ingredients": "Ingredients",
+    "close": "Close",
+    "visitWebsite": "Visit website",
+    "viewCode": "View code",
+    "for": "for",
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "tray": { "listLabel": "Projects on the tray" },
+  "board": { "listLabel": "Jobs on the menu" },
+  "story": { "hobbies": "Hobbies", "photos": "Photos" }
+}

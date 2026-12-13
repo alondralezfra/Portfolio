@@ -1,11 +1,6 @@
 import { useId } from "react";
 import { LEVELS, isLevel, type Level } from "../menu";
-
-const LABELS: Record<Level, { name: string; hint: string }> = {
-  light: { name: "Light", hint: "one-line summary" },
-  medium: { name: "Medium", hint: "full description" },
-  deep: { name: "Deep", hint: "technical write-up" },
-};
+import { ui } from "../ui";
 
 interface Props {
   value: Level;
@@ -20,7 +15,8 @@ export function SweetnessPicker({ value, onChange, disabled }: Props) {
   return (
     <fieldset className="sweetness" disabled={disabled}>
       <legend>
-        Sweetness<span className="visually-hidden"> (level of detail)</span>
+        {ui.sweetness.legend}
+        <span className="visually-hidden"> {ui.sweetness.legendHint}</span>
       </legend>
       <div className="sweetness-options">
         {LEVELS.map((level) => (
@@ -35,8 +31,8 @@ export function SweetnessPicker({ value, onChange, disabled }: Props) {
               }}
             />
             <span>
-              <strong>{LABELS[level].name}</strong>
-              <small className="visually-hidden"> {LABELS[level].hint}</small>
+              <strong>{ui.sweetness.levels[level].name}</strong>
+              <small className="visually-hidden"> {ui.sweetness.levels[level].hint}</small>
             </span>
           </label>
         ))}
