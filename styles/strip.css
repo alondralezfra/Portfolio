@@ -80,7 +80,29 @@ main {
   padding: 0;
   font-family: var(--font-title);
   font-weight: 600;
-  line-height: 40px;
+  line-height: var(--sweetness-row);
+}
+
+/* On a phone the label and its explanation take a line of their own, with the three options in one row under it (two lines in all). */
+@media (max-width: 36rem) {
+  .sweetness {
+    text-align: center;
+  }
+
+  .sweetness legend {
+    float: none;
+    margin-right: 0;
+  }
+
+  .sweetness-options {
+    justify-content: center;
+  }
+}
+
+/* The short explanation after the label: on the same line where there is room, under the label on a wide screen (see counter.css). */
+.sweetness-hint {
+  font-size: 0.8125rem;
+  font-weight: 400;
 }
 
 .sweetness-options {
@@ -89,11 +111,16 @@ main {
   gap: 0 1rem;
 }
 
+/* The rows are kept tight on purpose (2rem, not the 40px the other controls use): still well above the 24px WCAG minimum. */
+.sweetness {
+  --sweetness-row: 2rem;
+}
+
 .sweetness-option {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  min-height: 40px;
+  min-height: var(--sweetness-row);
 }
 
 .sweetness-option input {

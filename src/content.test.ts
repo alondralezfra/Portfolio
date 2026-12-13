@@ -7,6 +7,7 @@ import experiences from "./data/experiences.json";
 import projects from "./data/projects.json";
 import story from "./data/story.json";
 import { LEVELS, settingsFor } from "./menu";
+import type { Story } from "./model";
 import { STORAGE_KEYS } from "./storage";
 import { sectionHeading, ui } from "./ui";
 
@@ -72,6 +73,18 @@ describe("Our Story photos", () => {
       if (photo.src === null) continue; // a photo still to come shows a placeholder instead
       expect(existsSync(path(`public/${photo.src}`)), `${photo.where}: public/${photo.src}`).toBe(true);
       expect(text(photo.alt), `${photo.where}: alt text`).toBe(true);
+    }
+  });
+
+  it("have crops that stay inside the photo (a point to keep in view of 0 to 100%, and a zoom of 1 to 3)", () => {
+    const typed = story as Story;
+    const crops = [typed.owner.crop, ...typed.hobbies.map((h) => h.crop), ...typed.photos.map((p) => p.crop)];
+    for (const crop of crops) {
+      if (crop === undefined) continue;
+      for (const point of [crop.x, crop.y]) {
+        if (point !== undefined) expect(point >= 0 && point <= 100, `crop point ${point}`).toBe(true);
+      }
+      if (crop.zoom !== undefined) expect(crop.zoom >= 1 && crop.zoom <= 3, `zoom ${crop.zoom}`).toBe(true);
     }
   });
 

@@ -8,16 +8,14 @@ interface Props {
   /** Every project, in order. */
   items: readonly Project[];
   onOpen: (item: Project) => void;
-  /** True when the sway is paused by the visitor. */
-  still: boolean;
 }
 
 /** The illustrated tray: a presentation layer over the same project data as the plain list. */
-export function BreadTray({ items, onOpen, still }: Props) {
+export function BreadTray({ items, onOpen }: Props) {
   const layout = trayLayout(items.length);
 
   return (
-    <div className={`tray${still ? " is-still" : ""}`}>
+    <div className="tray">
       {/* Decorative: the breads below carry the meaning. */}
       <img className="tray-art" src={art.tray} alt="" aria-hidden="true" />
       <ul className="tray-breads" aria-label={ui.tray.listLabel}>

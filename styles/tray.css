@@ -72,25 +72,29 @@
   filter: brightness(0.75);
 }
 
+/*
+  A short ripple across the breads when the page loads: each bread rocks twice and settles, the last one a little after the
+  first, and it is over in under five seconds, so there is nothing to pause (motion that lasts longer would need a pause button).
+  It only runs when motion is welcome. The browser tests check the total stays at or under five seconds.
+*/
 @keyframes sway {
-  from {
-    transform: rotate(-2.5deg);
+  0%,
+  100% {
+    transform: rotate(0deg);
   }
 
-  to {
-    transform: rotate(2.5deg) translateY(-2px);
+  25% {
+    transform: rotate(-2.5deg) translateY(-1px);
+  }
+
+  75% {
+    transform: rotate(2.5deg) translateY(-1px);
   }
 }
 
-/* The sway only runs when motion is welcome, stops when the visitor pauses it, and holds still on hover and focus. */
 @media (prefers-reduced-motion: no-preference) {
-  .tray:not(.is-still) .bread-art {
-    animation: sway 4.5s ease-in-out infinite alternate;
-    animation-delay: calc(var(--i) * -0.9s);
-  }
-
-  .tray .bread:hover .bread-art,
-  .tray .bread:focus-visible .bread-art {
-    animation-play-state: paused;
+  .bread-art {
+    animation: sway 2.2s ease-in-out 2;
+    animation-delay: calc(var(--i) * 0.05s);
   }
 }

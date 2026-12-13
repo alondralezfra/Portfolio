@@ -18,21 +18,34 @@
       "title": "Dancing",
       "description": "I have danced since high school and have been on four different dance teams. I also directed dances, which is what inspired Formism.",
       "photo": "images/story/dance_performance.jpeg",
-      "photoAlt": "Alondra and three teammates posing at night in matching blue and white racing-style jackets and white pants"
+      "photoAlt": "Alondra and three teammates posing at night in matching blue and white racing-style jackets and white pants",
+      "crop": {
+        "x": 50,
+        "y": 100,
+        "zoom": 1.2
+      }
     },
     {
       "id": "euphonium",
       "title": "Euphonium",
       "description": "I have played euphonium since elementary school and made the Texas All-State band my senior year of high school.",
       "photo": "images/story/euphonium_selfie.jpeg",
-      "photoAlt": "Alondra smiling and holding a euphonium in front of a sign reading TMEA 5A All-State Symphonic Band"
+      "photoAlt": "Alondra smiling and holding a euphonium in front of a sign reading TMEA 5A All-State Symphonic Band",
+      "crop": {
+        "x": 50,
+        "y": 75
+      }
     },
     {
       "id": "guitar",
       "title": "Guitar",
       "description": "I have played guitar since elementary school too, and I love learning Disney songs on it for fun.",
       "photo": "images/story/guitar_selfie.jpeg",
-      "photoAlt": "Alondra smiling and playing an acoustic guitar beside a glowing lamp"
+      "photoAlt": "Alondra smiling and playing an acoustic guitar beside a glowing lamp",
+      "crop": {
+        "x": 50,
+        "y": 55
+      }
     }
   ],
   "culture": {
@@ -53,7 +66,12 @@
       "id": "graduation",
       "src": "images/story/graduation_family_selfie.jpeg",
       "alt": "Alondra in a graduation cap and gown holding flowers, surrounded by smiling family in a stadium",
-      "caption": "Graduation night with my family"
+      "caption": "Graduation night with my family",
+      "crop": {
+        "x": 46,
+        "y": 52,
+        "zoom": 1.3
+      }
     },
     {
       "id": "tree-redwood",

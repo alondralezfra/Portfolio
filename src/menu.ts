@@ -43,15 +43,24 @@ export interface SectionSettings {
   enabled: boolean;
   /** Which illustrated view the "View as list" button swaps. */
   art: ArtKey;
-  /** Whether the section has something that sways (and so a pause button). */
-  sway: boolean;
 }
 
 /** Bread Tray and Drinks use the settings; Our Story and unknown sections show them disabled, laid out like the Bread Tray's. */
 export function settingsFor(sectionId: string): SectionSettings {
-  if (sectionId === "bread-tray") return { enabled: true, art: "tray", sway: true };
-  if (sectionId === "drinks") return { enabled: true, art: "menuBoard", sway: false };
-  return { enabled: false, art: "tray", sway: true };
+  if (sectionId === "bread-tray") return { enabled: true, art: "tray" };
+  if (sectionId === "drinks") return { enabled: true, art: "menuBoard" };
+  return { enabled: false, art: "tray" };
+}
+
+/**
+ * Which way a vertical drag went, once it has gone far enough to mean it (so a tap, or a slip of the finger, is neither).
+ * Down is positive, as on the screen.
+ */
+export function swipeDirection(deltaY: number, threshold = 24): "down" | "up" | null {
+  if (Number.isNaN(deltaY)) return null;
+  if (deltaY >= threshold) return "down";
+  if (deltaY <= -threshold) return "up";
+  return null;
 }
 
 /** The colour theme. Light is the default, whatever the visitor's system prefers. */

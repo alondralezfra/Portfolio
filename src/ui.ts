@@ -14,8 +14,6 @@ export interface Ui {
   settings: {
     viewAsList: string;
     viewAsArt: { tray: string; menuBoard: string };
-    pauseSway: string;
-    resumeSway: string;
   };
   theme: { toDark: string; toLight: string };
   card: {
@@ -41,6 +39,8 @@ export interface Ui {
     for: string;
     opensInNewTab: string;
   };
+  counter: { hide: string; show: string };
+  slide: { goTo: string };
   tray: { listLabel: string };
   board: { listLabel: string };
   story: { hobbies: string; photos: string };

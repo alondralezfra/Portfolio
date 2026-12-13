@@ -103,8 +103,13 @@ describe("Sliding sections", () => {
     cy.visit("/");
     cy.get(".counter-settings").within(() => {
       cy.contains("legend", "Sweetness");
+      // The explanation is there to read, not only for screen readers: it takes real room on the screen.
+      cy.contains("legend", "(level of detail)").find(".sweetness-hint").should(($hint) => {
+        const box = $hint[0]!.getBoundingClientRect();
+        expect(box.width, "the hint is visible").to.be.greaterThan(40);
+        expect(parseFloat(getComputedStyle($hint[0]!).fontSize), "readable").to.be.at.least(12);
+      });
       cy.contains("button", "View as list");
-      cy.contains("button", "Pause sway");
     });
 
     tab("Drinks").click();
@@ -112,7 +117,6 @@ describe("Sliding sections", () => {
       cy.contains("legend", "Sweetness");
       cy.contains("button", "View as menu board").should("not.exist");
       cy.contains("button", "View as list");
-      cy.contains("button", "Pause sway").should("not.exist"); // nothing sways on the menu board
     });
 
     // Our Story has no use for them: they stay where they are (so the counter keeps its size) but are dimmed and disabled.
@@ -120,7 +124,6 @@ describe("Sliding sections", () => {
     cy.get(".counter-settings").should("have.class", "is-off");
     cy.get(".counter-settings input[type=radio]").each(($radio) => expect($radio).to.be.disabled);
     cy.contains(".counter-settings button", "View as list").should("be.disabled");
-    cy.contains(".counter-settings button", "Pause sway").should("be.disabled");
 
     tab("Bread Tray").click();
     cy.get(".counter-settings").should("not.have.class", "is-off");

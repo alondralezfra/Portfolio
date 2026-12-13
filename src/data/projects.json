@@ -38,7 +38,7 @@
     "name": "React Portfolio",
     "title": "Minimalist React Portfolio",
     "summary": "My first portfolio: accessible, responsive and typed, with end-to-end tests.",
-    "description": "Built a clean, minimalist developer portfolio focused on accessibility, responsive design, and fast performance. Implemented reusable React components, route-based navigation, and typed props with TypeScript. Added Cypress E2E tests to validate navigation, links, and form interactions.",
+    "description": "Built a clean, minimalist developer portfolio focused on accessibility, responsive design, and fast performance. Hand-drew everything (despite never having drawn before). Implemented reusable React components, route-based navigation, and typed props with TypeScript. Added Cypress E2E tests to validate navigation, links, and form interactions.",
     "details": [
       "Goal: a clean portfolio that is fast, responsive and accessible rather than flashy.",
       "Implementation: reusable React components with typed props in TypeScript, driven by JSON data for projects and experience.",

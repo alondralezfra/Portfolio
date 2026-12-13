@@ -24,9 +24,7 @@
   },
   "settings": {
     "viewAsList": "View as list",
-    "viewAsArt": { "tray": "View as tray", "menuBoard": "View as menu board" },
-    "pauseSway": "Pause sway",
-    "resumeSway": "Resume sway"
+    "viewAsArt": { "tray": "View as tray", "menuBoard": "View as menu board" }
   },
   "theme": { "toDark": "Dark mode", "toLight": "Light mode" },
   "card": {
@@ -52,6 +50,8 @@
     "for": "for",
     "opensInNewTab": "(opens in a new tab)"
   },
+  "counter": { "hide": "Hide the counter", "show": "Show the counter" },
+  "slide": { "goTo": "Go to" },
   "tray": { "listLabel": "Projects on the tray" },
   "board": { "listLabel": "Jobs on the menu" },
   "story": { "hobbies": "Hobbies", "photos": "Photos" }

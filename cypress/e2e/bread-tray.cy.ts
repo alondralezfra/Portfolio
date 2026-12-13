@@ -1,4 +1,5 @@
 import { logViolations } from "../support/helpers";
+import { emulateMedia } from "../support/media";
 
 describe("Bread tray", () => {
   const bread = (name: string) => cy.contains("#panel-bread-tray .bread", name);
@@ -48,12 +49,23 @@ describe("Bread tray", () => {
     cy.get("dialog[open]").should("not.exist");
   });
 
-  it("lets the visitor pause and resume the sway", () => {
-    cy.get(".tray").should("not.have.class", "is-still");
-    cy.contains("button", "Pause sway").click();
-    cy.get(".tray").should("have.class", "is-still");
-    cy.contains("button", "Resume sway").click();
-    cy.get(".tray").should("not.have.class", "is-still");
+  it("ripples for a few seconds and then holds still (motion that never stops would need a pause button)", () => {
+    emulateMedia({ motion: "no-preference" });
+    cy.visit("/");
+    cy.get(".bread-art").should("have.length.greaterThan", 1);
+    cy.get(".bread-art").each(($art) => {
+      const style = getComputedStyle($art[0]!);
+      const seconds = (value: string) => parseFloat(value.split(",")[0]!);
+      const repeats = Number(style.animationIterationCount.split(",")[0]);
+      expect(style.animationName, "the breads sway").to.contain("sway");
+      expect(Number.isFinite(repeats), "it repeats a fixed number of times, not forever").to.equal(true);
+      expect(seconds(style.animationDuration) * repeats + seconds(style.animationDelay), "total seconds").to.be.at.most(5);
+    });
+
+    emulateMedia({ motion: "reduce" });
+    cy.get(".bread-art").first().should(($art) => {
+      expect(getComputedStyle($art[0]!).animationName).to.equal("none");
+    });
   });
 
   it("has no detectable accessibility violations on the tray or with a bread open", () => {

@@ -52,6 +52,54 @@
   gap: 0.4rem 0.75rem;
 }
 
+/*
+  The counter can be tucked away with its handle (a little tab on its top edge): it slides down and only the handle is left
+  at the bottom of the screen. Its controls are inert while it is tucked away. TODO(art): a drawn arrow tab.
+*/
+.counter {
+  transition: transform 0.3s ease;
+}
+
+.counter[data-hidden="true"] {
+  transform: translateY(100%);
+}
+
+/* The wrapper takes no box of its own, so the controls stay items of the counter's grid. */
+.counter-body {
+  display: contents;
+}
+
+.counter-handle {
+  position: absolute;
+  bottom: calc(100% + 4px); /* sits on the counter's top edge (its 4px border), so it ends exactly where the counter starts */
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 2.5rem;
+  padding: 0;
+  background: var(--color-surface);
+  border: 4px solid var(--color-ink);
+  border-bottom: 0;
+  border-radius: 1.25rem 1.25rem 0 0;
+  transform: translateX(-50%);
+  cursor: pointer;
+  touch-action: none; /* a slide on the handle is for the handle, not for scrolling the page */
+}
+
+/* The arrow points the way the counter will go: down to tuck it away, up to bring it back. */
+.counter-handle-arrow {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-right: 4px solid var(--color-text);
+  border-bottom: 4px solid var(--color-text);
+  transform: translateY(-3px) rotate(45deg);
+}
+
+.counter[data-hidden="true"] .counter-handle-arrow {
+  transform: translateY(3px) rotate(-135deg);
+}
+
 .counter-card {
   grid-area: card;
   justify-self: start;
@@ -103,8 +151,14 @@
     gap: 0;
   }
 
+  /* The label and its explanation sit one above the other, centred beside the three rows. */
   .counter-settings .sweetness legend {
-    padding-top: 1.25rem; /* half a row, so the label sits beside the middle option */
+    padding-top: 1.4rem;
+    line-height: 1.2;
+  }
+
+  .counter-settings .sweetness-hint {
+    display: block;
   }
 }
 
