@@ -5,7 +5,7 @@ My personal portfolio, themed as a panadería-café, built with **React + TypeSc
 Website: https://alondralezfra.github.io/Portfolio/
 
 ## What it is
-- **Bread Tray** (projects), **Drinks** (job experience) and **Our Story** (about me), as an accessible tab bar.
+- **Bread Tray** (projects), **Drinks** (job experience) and **Our Story** (about me), side by side: use the accessible tab bar or swipe to slide between them over a drawn background.
 - **Sweetness:** switch each dish between a light summary, a full description and a deep technical write-up.
 - Light by default, with a Dark mode / Light mode button that remembers the choice.
 - A drawn bread tray of projects: click a bread for its details and links, with a View as list button for the plain, fully readable menu. The drinks are a drawn menu board with the same options.

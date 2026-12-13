@@ -1,12 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useSlide } from "./useSlide";
 import { Model } from "./model";
 import { parseView, type Level, type View } from "./menu";
 import type { Experience, Project } from "./model";
 import { Tabs, type TabDef } from "./components/Tabs";
-import { SweetnessPicker } from "./components/SweetnessPicker";
+import { SectionSettings } from "./components/SectionSettings";
 import { MenuList } from "./components/MenuList";
 import { ItemDialog } from "./components/ItemDialog";
-import { ViewToggle } from "./components/ViewToggle";
 import { DrinksBoard } from "./components/DrinksBoard";
 import { BreadTray } from "./components/BreadTray";
 import { OurStory } from "./components/OurStory";
@@ -52,10 +52,39 @@ export default function AppView() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
+  // Keep the sections clear of the counter whatever height it has (it has more on a phone, and no settings row on Our Story).
+  useEffect(() => {
+    const counter = counterRef.current;
+    if (!counter) return;
+    const publish = () => document.documentElement.style.setProperty("--counter-height", `${counter.offsetHeight}px`);
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(counter);
+    return () => observer.disconnect();
+  }, []);
+
   function selectTab(id: string) {
     setActiveId(id);
     window.history.replaceState(null, "", `#${id}`);
   }
+
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const signRef = useRef<HTMLDivElement>(null);
+  const counterRef = useRef<HTMLElement>(null);
+  const slide = useSlide(
+    TABS.length,
+    Math.max(0, TABS.findIndex((tab) => tab.id === activeId)),
+    (i) => {
+      const tab = TABS[i];
+      if (tab) selectTab(tab.id);
+    },
+    ({ scrollLeft, scrollWidth }) => {
+      // The background moves exactly as far as the sections: same distance, in pixels.
+      sceneRef.current?.style.setProperty("--scroll", `${scrollLeft}px`);
+      sceneRef.current?.style.setProperty("--scene-width", `${scrollWidth}px`);
+      signRef.current?.style.setProperty("--scroll", `${scrollLeft}px`); // the sign is fixed to the first screen of the wall
+    },
+  );
 
   function toggleView() {
     const next: View = view === "art" ? "list" : "art";
@@ -67,7 +96,6 @@ export default function AppView() {
     }
   }
 
-  const showControls = activeId !== "our-story";
 
   const projectActions = (p: Project) =>
     (p.website || p.code) && (
@@ -87,69 +115,75 @@ export default function AppView() {
 
   return (
     <>
+      <div className="scene" ref={sceneRef} aria-hidden="true">
+        <div className="scene-track" />
+      </div>
       <a href="#main" className="skip-link">Skip to content</a>
       <header className="site-header">
-        <h1 data-testid="title">{state.title}</h1>
-        <p data-testid="tagline">{state.tagline}</p>
-        <div className="header-actions">
-          <BusinessCard contact={state.contact} />
-          <ThemeToggle />
+        <div className="sign" ref={signRef}>
+          {/* TODO(art): replace the paper with the drawn "Cafe Alondra Franco" sign. */}
+          <h1 data-testid="title">{state.title}</h1>
         </div>
       </header>
-      <nav aria-label="Cafe sections">
-        <Tabs tabs={TABS} activeId={activeId} onSelect={selectTab} />
-      </nav>
       <main id="main">
-        {showControls && (
-          <div className="controls">
-            <SweetnessPicker value={level} onChange={setLevel} />
-          </div>
-        )}
-
-        <section role="tabpanel" id="panel-bread-tray" aria-labelledby="tab-bread-tray" hidden={activeId !== "bread-tray"}>
-          <h2>Bread Tray <span className="subtitle">Projects</span></h2>
-          <div className="view-tools">
-            <ViewToggle view={view} onToggle={toggleView} artName="tray" />
-            {view === "art" && (
-              <button type="button" className="btn secondary" onClick={() => setStill((s) => !s)}>
-                {still ? "Resume sway" : "Pause sway"}
-              </button>
+        {/* Focusable so keyboard users can scroll it (arrow keys); a scrollable area with nothing focusable in it, like Our Story, would otherwise be unreachable. */}
+        <div className="strip" ref={slide.ref} onScroll={slide.onScroll} role="group" aria-label="Sections of the cafe, side by side" tabIndex={0}>
+          <section role="tabpanel" className="panel" id="panel-bread-tray" aria-labelledby="tab-bread-tray" inert={activeId !== "bread-tray"}>
+            <h2 className="visually-hidden">Bread Tray: projects</h2>
+            {view === "list" ? (
+              <MenuList items={state.projects} level={level} actions={projectActions} />
+            ) : (
+              <>
+                <BreadTray items={state.projects} onOpen={setOpenProject} still={still} />
+                <ItemDialog
+                  item={openProject}
+                  level={level}
+                  actions={openProject && projectActions(openProject)}
+                  onClose={() => setOpenProject(null)}
+                />
+              </>
             )}
-          </div>
-          {view === "list" ? (
-            <MenuList items={state.projects} level={level} actions={projectActions} />
-          ) : (
-            <>
-              <BreadTray items={state.projects} onOpen={setOpenProject} still={still} />
-              <ItemDialog
-                item={openProject}
-                level={level}
-                actions={openProject && projectActions(openProject)}
-                onClose={() => setOpenProject(null)}
-              />
-            </>
-          )}
-        </section>
+          </section>
 
-        <section role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" hidden={activeId !== "drinks"}>
-          <h2>Drinks <span className="subtitle">Job Experience</span></h2>
-          <div className="view-tools">
-            <ViewToggle view={view} onToggle={toggleView} artName="menu board" />
-          </div>
-          {view === "list" ? (
-            <MenuList items={state.experiences} level={level} eyebrow={(e) => e.company} />
-          ) : (
-            <>
-              <DrinksBoard items={state.experiences} onOpen={setOpenJob} />
-              <ItemDialog item={openJob} level={level} eyebrow={openJob?.company} onClose={() => setOpenJob(null)} />
-            </>
-          )}
-        </section>
+          <section role="tabpanel" className="panel" id="panel-drinks" aria-labelledby="tab-drinks" inert={activeId !== "drinks"}>
+            <h2 className="visually-hidden">Drinks: job experience</h2>
+            {view === "list" ? (
+              <MenuList items={state.experiences} level={level} eyebrow={(e) => e.company} />
+            ) : (
+              <>
+                <DrinksBoard items={state.experiences} onOpen={setOpenJob} />
+                <ItemDialog item={openJob} level={level} eyebrow={openJob?.company} onClose={() => setOpenJob(null)} />
+              </>
+            )}
+          </section>
 
-        <section role="tabpanel" id="panel-our-story" aria-labelledby="tab-our-story" hidden={activeId !== "our-story"}>
-          <OurStory story={state.story} />
-        </section>
+          <section role="tabpanel" className="panel" id="panel-our-story" aria-labelledby="tab-our-story" inert={activeId !== "our-story"}>
+            <OurStory story={state.story} />
+          </section>
+        </div>
       </main>
+
+      {/* TODO(art): replace the plain strip with the drawn counter, the tabs with table-tent cards, Get my card with a stack of cards, and Dark mode with a wall light switch. */}
+      <footer className="counter" ref={counterRef}>
+        <SectionSettings
+          sectionId={activeId}
+          level={level}
+          onLevel={setLevel}
+          view={view}
+          onToggleView={toggleView}
+          still={still}
+          onToggleStill={() => setStill((s) => !s)}
+        />
+        <div className="counter-card">
+          <BusinessCard contact={state.contact} />
+        </div>
+        <nav className="counter-tabs" aria-label="Cafe sections">
+          <Tabs tabs={TABS} activeId={activeId} onSelect={selectTab} />
+        </nav>
+        <div className="counter-theme">
+          <ThemeToggle />
+        </div>
+      </footer>
     </>
   );
 }
