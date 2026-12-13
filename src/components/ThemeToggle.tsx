@@ -26,7 +26,7 @@ export function ThemeToggle() {
   }, [theme]);
 
   return (
-    <button type="button" className="btn secondary" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+    <button type="button" className="btn tag" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
       {theme === "dark" ? "Light mode" : "Dark mode"}
     </button>
   );

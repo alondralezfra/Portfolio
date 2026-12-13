@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLevel, parseTheme, parseView, trayLayout } from "./menu";
+import { isLevel, nearestPanelIndex, parseTheme, parseView, settingsFor, trayLayout } from "./menu";
 
 describe("isLevel", () => {
   it("accepts only known levels", () => {
@@ -72,5 +72,47 @@ describe("parseTheme", () => {
     expect(parseTheme("")).toBe("light");
     expect(parseTheme("DARK")).toBe("light");
     expect(parseTheme("auto")).toBe("light");
+  });
+});
+
+describe("nearestPanelIndex", () => {
+  // Three panels of different widths, centred at 410, 1230 and 2000.
+  const centers = [410, 1230, 2000];
+
+  it("is the panel whose centre is closest to the middle of the view", () => {
+    expect(nearestPanelIndex(centers, 410)).toBe(0);
+    expect(nearestPanelIndex(centers, 1230)).toBe(1);
+    expect(nearestPanelIndex(centers, 2000)).toBe(2);
+  });
+
+  it("picks the nearer panel while the strip is between two", () => {
+    expect(nearestPanelIndex(centers, 800)).toBe(0);
+    expect(nearestPanelIndex(centers, 830)).toBe(1);
+    expect(nearestPanelIndex(centers, 1700)).toBe(2);
+  });
+
+  it("stays inside the panels when overscrolled", () => {
+    expect(nearestPanelIndex(centers, -500)).toBe(0);
+    expect(nearestPanelIndex(centers, 9000)).toBe(2);
+  });
+
+  it("is the first panel when there are none", () => {
+    expect(nearestPanelIndex([], 300)).toBe(0);
+  });
+});
+
+describe("settingsFor", () => {
+  it("gives the Bread Tray the tray view and a sway to pause", () => {
+    expect(settingsFor("bread-tray")).toEqual({ enabled: true, artName: "tray", sway: true });
+  });
+
+  it("gives Drinks the menu board view and nothing to pause", () => {
+    expect(settingsFor("drinks")).toEqual({ enabled: true, artName: "menu board", sway: false });
+  });
+
+  it("shows the settings disabled, laid out like the Bread Tray's, for Our Story and anything unknown", () => {
+    for (const id of ["our-story", "", "nope"]) {
+      expect(settingsFor(id)).toEqual({ enabled: false, artName: "tray", sway: true });
+    }
   });
 });

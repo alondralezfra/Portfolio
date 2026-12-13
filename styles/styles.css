@@ -1,7 +1,7 @@
 /*
   Fonts
 */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700&family=Caveat:wght@500;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&family=Caveat:wght@500;700&family=Pacifico&display=swap");
 
 /*
   Theme tokens. Colors are only used through these variables.
@@ -18,11 +18,17 @@
   --color-on-accent: #ffffff;
   --color-border: #c9a97c;
   --color-focus: #1f4e8c;
+  /* The wall colour of the background art, shown wherever the drawing does not reach. */
+  --color-wall: #efb8cd;
+  --color-band: #ff8bb8;
+  --paper-warmth: saturate(1.9) hue-rotate(-8deg) brightness(1.05);
   /* Near-black pen line used for the outlines around photos, matching the hand-drawn art. Decorative, not text. */
   --color-ink: #14100e;
 
   --radius: 14px;
-  --font-title: "Fraunces", Georgia, serif;
+  /* Fredoka: rounded and friendly for headings, tabs and buttons. Pacifico: the retro cafe-sign script, for the sign only. Caveat: handwriting on the papers. */
+  --font-title: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --font-display: "Pacifico", "Brush Script MT", cursive;
   --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
   --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 }
@@ -45,6 +51,17 @@
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  --counter-height: 9.5rem;
+  scroll-padding-bottom: var(--counter-height); /* keep focused things clear of the counter */
+}
+
+@media (min-width: 52rem) {
+  html {
+    --counter-height: 6rem;
+  }
 }
 
 body {
@@ -103,29 +120,210 @@ a {
 }
 
 /*
-  Header and tab bar
+  Background: a drawn scene fixed behind everything. It is as wide as the strip of sections and moves exactly as far as the
+  strip scrolls (--scroll, in pixels), so every section looks fixed to its own spot on the wall. The drawing sits at the
+  start and, until a long enough scene is drawn, is simply repeated side by side to preview the sliding. A wash of the page colour on top keeps
+  the section in front the focus. Moving the track is a transform, so it never repaints.
+*/
+.scene {
+  --scroll: 0px;
+  --band: 7%;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background-color: var(--color-wall);
+  pointer-events: none;
+}
+
+.scene-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--scene-width, 300%);
+  height: 100%;
+  background:
+    url("../src/assets/art/background.webp") 0 0 / auto 100% repeat-x,
+    linear-gradient(to bottom, transparent calc(var(--band) - 1px), var(--color-ink) calc(var(--band) - 1px), var(--color-ink) calc(var(--band) + 1px), transparent calc(var(--band) + 1px)),
+    linear-gradient(to bottom, var(--color-band) var(--band), transparent var(--band));
+  transform: translateX(calc(var(--scroll) * -1));
+  will-change: transform;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  opacity: 0.55;
+}
+
+[data-theme="dark"] .scene-track {
+  filter: brightness(0.6);
+}
+
+[data-theme="dark"] .scene::after {
+  opacity: 0.6;
+}
+
+/*
+  The cafe's own furniture. Everything here is a stand-in made from existing drawings until the real pieces are drawn
+  (see the TODO(art) notes in the view): the sign, the counter and the tabs, and the tags on it (card stack, light switch).
 */
 .site-header {
-  padding: 2rem 1rem 1rem;
+  padding: 1.25rem 0 0.25rem;
   text-align: center;
 }
 
-.site-header h1 {
-  margin: 0;
-  font-size: clamp(2rem, 6vw, 3rem);
+/* The sign hangs on the wall in the first screen, so it slides away with it (--scroll is set by the strip). */
+.sign {
+  width: min(100% - 2rem, 30rem);
+  margin: 0 auto;
+  padding: 1.25rem 2.5rem 1.5rem;
+  transform: translateX(calc(var(--scroll, 0px) * -1));
+  will-change: transform;
 }
 
-.site-header p {
-  margin: 0.5rem auto 0;
-  max-width: 40rem;
+.sign::after {
+  background-image: url("../src/assets/art/section-header-paper.png");
+}
+
+/* The furniture papers are warmed up a little so the room feels lively and cozy; the drawings themselves are untouched. */
+.sign::after,
+.tab::after,
+.btn.tag::after {
+  filter: var(--paper-warmth);
+}
+
+[data-theme="dark"] .sign::after,
+[data-theme="dark"] .tab::after,
+[data-theme="dark"] .btn.tag::after {
+  filter: var(--paper-warmth) brightness(0.4);
+}
+
+.sign h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6.5vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+/*
+  The counter along the bottom is the one thing that is not part of the wall: the section tabs stand on it with Get my card
+  and Dark mode, so all of them are reachable from every section (and easy to reach on a phone).
+*/
+.counter {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 5;
+  padding: 0.6rem 1rem calc(0.4rem + env(safe-area-inset-bottom));
+  background: var(--color-surface);
+  border-top: 4px solid var(--color-ink);
+  box-shadow: 0 -6px 14px color-mix(in srgb, var(--color-ink) 30%, transparent);
+  display: grid;
+  grid-template-areas:
+    "settings settings"
+    "card theme"
+    "tabs tabs";
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 1rem;
+  align-items: center;
+}
+
+/*
+  The settings for the section in front (sweetness, the view, pausing the sway) share one paper, so it is clear they are a
+  group. TODO(art): the drawn settings sign or chalkboard replaces the wide paper.
+*/
+.counter-settings {
+  grid-area: settings;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  padding: 0.6rem 2.5rem 0.75rem;
+  transition: opacity 0.2s ease;
+}
+
+/* Where the settings do not apply (Our Story) they stay put, so the counter keeps its size, but lighter and not clickable. */
+.counter-settings.is-off {
+  opacity: 0.45;
+}
+
+.counter-settings::after {
+  background-image: url("../src/assets/art/horizontal-paper.png");
+}
+
+.counter-settings-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+}
+
+.counter-card {
+  grid-area: card;
+  justify-self: start;
+}
+
+.counter-theme {
+  grid-area: theme;
+  justify-self: end;
+}
+
+.counter-tabs {
+  grid-area: tabs;
+}
+
+/* Wide enough for the card, the tabs and the light switch on one shelf, with the settings paper above. */
+@media (min-width: 52rem) {
+  .counter {
+    grid-template-areas:
+      "settings settings settings"
+      "card tabs theme";
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+
+/* Wide enough for one shelf: card, tabs, then the settings paper to the right of the tabs, then the light switch. */
+@media (min-width: 72rem) {
+  .counter {
+    grid-template-areas: "card tabs settings theme";
+    grid-template-columns: auto 1fr auto auto;
+    column-gap: 1.5rem;
+  }
+
+  .counter-tabs {
+    justify-self: center;
+  }
+
+  .counter-settings {
+    flex-wrap: nowrap;
+    gap: 0 1.25rem;
+  }
+
+  .counter-settings-buttons {
+    flex-direction: column;
+  }
+
+  /* Sweetness: the label on the left, Light, Medium and Deep in three rows to its right. */
+  .sweetness-options {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .counter-settings .sweetness legend {
+    padding-top: 1.25rem; /* half a row, so the label sits beside the middle option */
+  }
 }
 
 .tab-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0 1rem;
+  gap: 0.5rem 0.75rem;
 }
 
 .tab {
@@ -133,69 +331,129 @@ a {
   flex-direction: column;
   align-items: center;
   min-height: 48px;
-  padding: 0.5rem 1.25rem;
+  padding: 0.35rem 1.5rem 0.45rem;
   font: inherit;
   color: var(--color-text);
-  background: var(--color-surface);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius);
+  background: none;
+  border: 0;
   cursor: pointer;
+  transition: transform 0.2s ease;
 }
 
+.tab::after {
+  background-image: url("../src/assets/art/section-header-paper.png");
+}
+
+/* The tab for the section in front is raised and underlined, so it never depends on colour alone. */
 .tab[aria-selected="true"] {
-  background: var(--color-marigold);
-  border-color: var(--color-marigold);
-  color: var(--color-on-accent);
+  transform: translateY(-0.35rem);
+}
+
+.tab[aria-selected="true"] .tab-label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .tab-label {
   font-family: var(--font-title);
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.15;
 }
 
 .tab-hint {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
 }
 
 /*
   Main content
 */
+/* Room at the bottom so the counter never covers the end of a section. */
 main {
+  padding: 0.5rem 0 calc(var(--counter-height) + 1rem);
+}
+
+/*
+  The three sections sit side by side in a strip. Scroll snapping gives swiping and trackpad scrolling for free; the tabs
+  slide the strip too (see useSlide). Sections that are not showing are inert, so only the visible one is reachable.
+*/
+.strip {
+  --basis-main: max(64%, min(88%, 34rem)); /* Bread Tray and Drinks: leave room for a peek of the neighbours */
+  --basis-story: min(92%, 80rem); /* Our Story: wide enough for the landscape corkboard */
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.strip::-webkit-scrollbar {
+  display: none;
+}
+
+.strip:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Spacers let the first and last section be centred like the others. */
+.strip::before {
+  content: "";
+  flex: 0 0 calc((100% - var(--basis-main)) / 2);
+}
+
+.strip::after {
+  content: "";
+  flex: 0 0 calc((100% - var(--basis-story)) / 2);
+}
+
+.panel {
+  flex: 0 0 var(--basis-main);
+  min-width: 0;
+  padding: 0 1rem 1rem;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#panel-our-story {
+  flex-basis: var(--basis-story);
+}
+
+/* The sections beside the one in front peek in, dimmed and a little smaller; they cannot be used until slid to. */
+.panel[inert] {
+  opacity: 0.55;
+  transform: scale(0.94);
+}
+
+/* The list, tray and board keep a readable width; Our Story gets the whole width for the corkboard. */
+.panel:where(:not(#panel-our-story)) > * {
   max-width: 60rem;
-  margin: 0 auto;
-  padding: 1.5rem 1rem 4rem;
+  margin-inline: auto;
 }
 
-.subtitle {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 400;
-}
-
-.controls {
-  display: grid;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
+/* TODO(art): the sweetness choice becomes one, two or three drawn sugar cubes. Until then it is plain radios on the counter. */
 .sweetness {
-  padding: 0.75rem 1rem;
-  background: var(--color-surface);
-  border: 2px solid var(--color-border);
-  border-radius: var(--radius);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .sweetness legend {
+  float: left;
+  margin-right: 0.75rem;
+  padding: 0;
   font-family: var(--font-title);
-  font-weight: 700;
-  cursor: pointer;
+  font-weight: 600;
+  line-height: 40px;
 }
 
 .sweetness-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin-top: 0.5rem;
+  gap: 0 1rem;
 }
 
 .sweetness-option {
@@ -278,6 +536,34 @@ main {
   cursor: pointer;
 }
 
+/* A button as a slim paper tag with handwriting, for the controls that belong to the cafe rather than to the page. */
+.btn.tag {
+  padding: 0.4rem 1.5rem 0.5rem;
+  font-family: var(--font-title);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  transition: transform 0.15s ease;
+}
+
+.btn.tag::after {
+  background-image: url("../src/assets/art/section-header-paper.png");
+}
+
+/* A smaller tag, for a button that has to fit beside text. */
+.btn.tag.small {
+  padding: 0.25rem 1rem 0.35rem;
+  font-size: 0.9rem;
+}
+
+.btn.tag:hover,
+.btn.tag:focus-visible {
+  transform: rotate(-2deg) scale(1.05);
+}
+
 .btn.secondary {
   color: var(--color-text);
   background: transparent;
@@ -303,6 +589,9 @@ main {
 .story {
   position: relative;
   isolation: isolate;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
   display: grid;
   gap: 2.5rem;
   padding: 2.5rem 1.25rem;
@@ -373,14 +662,24 @@ main {
 */
 .polaroid,
 .paper-wide,
-.paper-label {
+.paper-label,
+.sign,
+.tab,
+.btn.tag,
+.card-face,
+.counter-settings {
   position: relative;
   isolation: isolate;
 }
 
 .polaroid::after,
 .paper-wide::after,
-.paper-label::after {
+.paper-label::after,
+.sign::after,
+.tab::after,
+.btn.tag::after,
+.card-face::after,
+.counter-settings::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -392,7 +691,9 @@ main {
 
 [data-theme="dark"] .polaroid::after,
 [data-theme="dark"] .paper-wide::after,
-[data-theme="dark"] .paper-label::after {
+[data-theme="dark"] .paper-label::after,
+[data-theme="dark"] .card-face::after,
+[data-theme="dark"] .counter-settings::after {
   filter: brightness(0.4);
 }
 
@@ -499,10 +800,6 @@ main {
   Below this width the papers stack in a single column (a landscape board would be unreadably small on a phone).
 */
 @media (min-width: 72rem) {
-  main:has(#panel-our-story:not([hidden])) {
-    max-width: 80rem;
-  }
-
   .story {
     grid-template-columns: repeat(12, 1fr);
     align-items: start;
@@ -587,13 +884,6 @@ main {
 /*
   Business card dialog
 */
-.header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-  margin-top: 1rem;
-}
 
 .dialog {
   padding: 1.25rem;
@@ -603,13 +893,21 @@ main {
   border-radius: var(--radius);
 }
 
+/* The business card is the card itself on the table, so its dialog has no frame of its own. */
+.card-dialog {
+  padding: 0.5rem;
+  overflow: visible; /* the card swings out a little while it turns; never show scrollbars for that */
+  background: none;
+  border: 0;
+}
+
 /* The backdrop cannot use theme tokens reliably, so it is a fixed translucent cocoa. */
 .dialog::backdrop {
   background: rgba(36, 21, 16, 0.65);
 }
 
 .card-dialog {
-  width: min(92vw, 28rem);
+  width: min(92vw, 32rem);
 }
 
 .item-dialog {
@@ -618,11 +916,45 @@ main {
   overflow-y: auto;
 }
 
+/*
+  The card flips for real: each face is a piece of the wide paper and turns on its own around the vertical axis, so the face
+  that was in front turns away while the other turns to the front. Both faces share one spot, so the card is always as big
+  as the taller face and never changes size when flipped. The face turned away is inert (out of the tab order and the
+  accessibility tree) and, once it is edge-on halfway through the flip, invisible. With reduced motion the transitions are
+  off (see the end of this file) and the flip is an instant swap.
+  TODO(art): the paper is a stand-in until the real business card is drawn.
+*/
 .card {
-  padding: 1.25rem;
-  background: var(--color-surface);
-  border: 2px dashed var(--color-border);
-  border-radius: var(--radius);
+  display: grid;
+  perspective: 1400px;
+}
+
+.card-face {
+  grid-area: 1 / 1;
+  padding: 2.25rem 3rem;
+  backface-visibility: hidden;
+  transition: transform 0.6s ease, visibility 0s;
+}
+
+.card-face::after {
+  background-image: url("../src/assets/art/horizontal-paper.png");
+}
+
+.card-face[inert] {
+  visibility: hidden;
+  transition: transform 0.6s ease, visibility 0s linear 0.3s;
+}
+
+.card-back {
+  transform: rotateY(-180deg);
+}
+
+.card[data-flipped="true"] .card-front {
+  transform: rotateY(180deg);
+}
+
+.card[data-flipped="true"] .card-back {
+  transform: rotateY(0deg);
 }
 
 .card h2 {
@@ -633,6 +965,13 @@ main {
   margin: 0;
   font-weight: 700;
   color: var(--color-rosa);
+}
+
+.card-links li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
 }
 
 .card-links {
@@ -660,12 +999,6 @@ main {
   Bread tray: the drawn tray with a drawn bread for each project, placed by percentages so it scales with the tray.
   It is a presentation layer; the plain list holds the same content.
 */
-.view-tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0 0 1rem;
-}
 
 .tray {
   position: relative;

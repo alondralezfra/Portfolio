@@ -17,6 +17,40 @@ export function isLevel(value: string): value is Level {
   return (LEVELS as readonly string[]).includes(value);
 }
 
+/**
+ * Which section is in front in the sliding strip: the one whose centre is closest to the given point (the centre of what
+ * the visitor sees). Panels can differ in width, so it works from their centres. The first when there are none.
+ */
+export function nearestPanelIndex(centers: readonly number[], point: number): number {
+  let best = 0;
+  let bestDistance = Infinity;
+  centers.forEach((center, index) => {
+    const distance = Math.abs(center - point);
+    if (distance < bestDistance) {
+      best = index;
+      bestDistance = distance;
+    }
+  });
+  return best;
+}
+
+/** The settings shown on the counter for a section. They are always shown, so the counter keeps its size; `enabled` says whether they apply. */
+export interface SectionSettings {
+  /** Whether the settings apply to this section (otherwise they are shown dimmed and disabled). */
+  enabled: boolean;
+  /** What the illustrated view is called, for the "View as list" button. */
+  artName: string;
+  /** Whether the section has something that sways (and so a pause button). */
+  sway: boolean;
+}
+
+/** Bread Tray and Drinks use the settings; Our Story and unknown sections show them disabled, laid out like the Bread Tray's. */
+export function settingsFor(sectionId: string): SectionSettings {
+  if (sectionId === "bread-tray") return { enabled: true, artName: "tray", sway: true };
+  if (sectionId === "drinks") return { enabled: true, artName: "menu board", sway: false };
+  return { enabled: false, artName: "tray", sway: true };
+}
+
 /** The colour theme. Light is the default, whatever the visitor's system prefers. */
 export const THEMES = ["light", "dark"] as const;
 export type Theme = (typeof THEMES)[number];

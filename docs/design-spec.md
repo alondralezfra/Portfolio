@@ -1,6 +1,6 @@
 # Design spec: Panadería-café portfolio
 
-*Status: built: data model, plain list view, tabs, sweetness, business card, Our Story corkboard, the illustrated bread tray and the drinks menu board. Not built yet: the section slide.*
+*Status: built: data model, plain list view, tabs, sweetness, business card, Our Story corkboard, the illustrated bread tray, the drinks menu board, and the sliding sections with the drawn background. Still to draw: the rest of the background scene.*
 
 ## Concept
 A single-page portfolio themed as a Mexican bakery-café (panadería). Visitors "order" from the menu. No avatar, no 3D, no walking around. Interaction is clicking, tabbing and choosing.
@@ -12,15 +12,15 @@ A single-page portfolio themed as a Mexican bakery-café (panadería). Visitors 
 | Drinks | Job Experience | Coffee and drinks menu | One drink per role |
 | Our Story | About me | Corkboard | Owner's note, hobbies, the Valley note, photos |
 
-Tabs follow the WAI-ARIA tabs pattern (arrow keys, Home/End, roving tabindex). One page; the active tab is mirrored in the URL hash (`#bread-tray`, `#drinks`, `#our-story`) so sections are linkable. Inactive panels use `hidden`, which removes them from the tab order.
+Tabs follow the WAI-ARIA tabs pattern (arrow keys, Home/End, roving tabindex). One page; the active tab is mirrored in the URL hash (`#bread-tray`, `#drinks`, `#our-story`) so sections are linkable. Sections that are not showing are `inert` (see Section slide), which removes them from the tab order and the accessibility tree.
 
 ## Interactions
 - **Sweetness:** a radio group, so it is keyboard- and screen-reader-friendly. *Light* = one-line summary, *Medium* = full description, *Deep* = technical write-up (`details`). 
 - **View as list:** on the Bread Tray and on Drinks, a button swaps the illustrated view (tray, menu board) for the plain menu and back. The choice is one setting shared by both tabs, illustrated is the default, and it is saved in `localStorage` (`portfolio-view`: `art` or `list`). The plain menu is always fully readable with links to code and website.
 - **Bread tray:** the drawn tray (`tray-empty.png`) with one drawn bread per project (`src/assets/art/breads/<project id>.png`), each a button labelled with the project's short `name` on a small paper. Breads are placed by `trayLayout` in `src/menu.ts` (one row up to three breads, otherwise two staggered rows). Clicking a bread opens a native `<dialog>` with the same `MenuItemCard` the list uses (title, details at the chosen sweetness, ingredients, website and code links); Escape, the Close button or a backdrop click close it and focus returns to the bread. The breads sway gently (CSS, only under `prefers-reduced-motion: no-preference`, paused on hover and focus, and a "Pause sway" button stops it for good). The tray and breads are decorative images (`alt=""`); the labels carry the meaning. A project without a drawing still shows its label. Dimmed with a CSS filter in dark mode. On very narrow screens the breads and labels are small; the plain list is one tap away.
 - **Drinks menu board:** the drawn board (`menu-board-empty.png`, a `border-image` so the frame stays crisp at any height) with one entry per job: the drawn drink (`src/assets/art/drinks/<job id>.png`), the short company `name` in handwriting, the role and the dates. Each entry is a button that opens the same `ItemDialog` as the tray (title, company, details at the chosen sweetness, ingredients), with Escape, Close or backdrop click to close and focus returned to the drink. The drawings are decorative (`alt=""`); the entry text carries the meaning, and hover and focus also underline the name. Dimmed with a CSS filter in dark mode. One centered board, about the size of the tray, on every screen size (it scales down well on phones).
-- **Theme toggle:** a header button next to the business card button switches light and dark (see Palette). Light is the default.
-- **Business card:** a header button opens a native `<dialog>` (focus trapped and restored by the browser, Escape and backdrop click close it) with a flippable cafe company card. Front: name, role, tagline. Back: email (mailto link plus Copy email button with a status message), LinkedIn and GitHub. Flipping is an instant swap, so it is already reduced-motion safe. Phone number and resume are deliberately not on the card. Content in `src/data/contact.json`.
+- **Theme toggle:** a button on the counter (bottom bar), opposite the business card button, switches light and dark (see Palette). Light is the default.
+- **Business card:** a button on the counter (bottom bar) opens a native `<dialog>` (focus trapped and restored by the browser, Escape and backdrop click close it) with a flippable cafe company card. Front: name, role, tagline. Back: email (mailto link plus Copy email button with a status message), LinkedIn and GitHub. Flipping turns the card over in 3D (each face rotates around the vertical axis in 0.6 seconds; the face turned away is inert, and invisible once it is edge-on halfway); with `prefers-reduced-motion` it is an instant swap. Phone number and resume are deliberately not on the card. Content in `src/data/contact.json`.
 
 ## Our Story (corkboard)
 The board is `corkboard-empty.png` drawn as a decorative `::before` layer behind the content, using `border-image` so the outline stays crisp at any height (dimmed with a CSS filter in dark mode). Everything pinned to it is a drawn paper with real HTML on top:
@@ -46,20 +46,35 @@ Pinned items in logical DOM order: owner's note with origin (born in Reynosa, Ta
 | Accent 2 | Rosa mexicano | `#B0185F` | `#FF8FC0` | 6.2:1 |
 | Accent 3 | Talavera | `#1F4E8C` | `#8DB8F2` | 7.8:1 |
 
-Light is the default for everyone, even when the visitor's system prefers dark. A header button ("Dark mode" / "Light mode") switches the theme and the choice is remembered (decision 0002); dark values apply under `[data-theme="dark"]`. Dark contrast is checked by axe in the e2e tests but the ratios have not been measured by hand yet.
+Light is the default for everyone, even when the visitor's system prefers dark. A button on the counter ("Dark mode" / "Light mode") switches the theme and the choice is remembered (decision 0002); dark values apply under `[data-theme="dark"]`. Dark contrast is checked by axe in the e2e tests but the ratios have not been measured by hand yet.
+
+## Fonts
+Fredoka (rounded and friendly) for headings, tabs and buttons; Pacifico (a retro cafe-sign script) for the sign only; Caveat (handwriting) for the text on the papers; Nunito for body text. The paper art of the sign, tabs and tags is warmed up in CSS (`--paper-warmth`) so the room feels lively and cozy; the drawings are untouched.
 
 ## Art
 Real art is hand-drawn digitally by me as transparent PNG (about 2x display size; I optimise before committing). Confirm usage rights in writing for anything not mine, and add alt text for every non-decorative image. Files go in `src/assets/art/` (referenced from the stylesheet so the build hashes them and handles the site base path), lowercase-hyphen names, with a little transparent padding so shadows are not clipped.
 
 **Pieces, drawn separately so text, photos and links stay real HTML on top of the art:**
-- Background in layers, each as wide as the whole scene: `bg-far` (wall, windows, shelves; blurred and lightened in CSS so the active section stays the focus) and `bg-near` (counter, plants, hanging lights).
+- Background: one scene as wide as all three sections (see Background below).
 - Empty furniture: `tray-empty`, `menu-board-empty`, `corkboard-empty`.
 - Items, one file per data id: a bread per project and a drink per job (for example `formism.png`), wired to the data by id.
 - Corkboard parts: tacks, tape and paper drawings (vertical, wide and a slim header paper). The text and photos stay real HTML on top of the paper art.
 
 **Dark mode:** same art, dimmed and warmed in CSS (no separate night art).
 
-**Section slide (planned):** the tabs stay the control. Changing tab slides the scene sideways, with the layers moving at different speeds. Under `prefers-reduced-motion` it is an instant swap. Only the active panel is focusable, the URL hash and tab keyboard behaviour do not change, and the plain list view stays the real content. Swipe and previous/next arrows are a possible later step, not part of the first version.
+**The cafe's furniture (stand-ins until drawn):** the page chrome is part of the room, not a web page on top of it.
+- **Sign:** the title ("Café Alondra Franco") hangs on the wall in the first screen, so it slides away with it (it stays in the page for screen readers). There is no tagline. The text is real; today it sits on the slim paper drawing as a stand-in for the drawn sign.
+- **Counter:** the one thing that is not part of the wall, fixed along the bottom of the screen. On a wide screen it is one shelf: Get my card on the left, the three section tabs, then the **settings paper**, then Dark mode on the right. On a narrower screen the settings paper sits in a row above the tabs, and on a phone the two tags sit in a row between them. Each tag and tab is a paper tag; the tab in front is raised and underlined (never colour alone). Stand-ins for the drawn counter, table-tent cards, a stack of cards and a wall light switch.
+- **Settings paper:** the settings of the section in front share one paper so it is clear they are a group: **Sweetness** (the label on the left with Light, Medium and Deep in three rows to its right on a wide screen, in one row on a narrower one; the one-line explanations are kept for screen readers), **View as list** or the illustrated view, and **Pause sway** (Bread Tray only, and only in the illustrated view). Bread Tray and Drinks use them. On Our Story they do not apply, so they stay exactly where they are (the counter never changes size) but the whole paper is pale and the controls are disabled. Stand-in: the wide paper, with plain radios until the sugar cubes are drawn.
+- **Business card:** sits on the wide paper as a stand-in for the drawn card; its buttons are small paper tags. Both faces share one spot, so the card keeps its size when flipped, and the paper is on each face so it turns with the text.
+- **Sections:** no visible titles; the tabs name them (each section keeps a visually hidden heading for screen readers). They start just under the sign.
+- Every stand-in is marked `TODO(art)` in the code. All controls stay real buttons and radios with real text; the drawings are decoration.
+
+**Tab icon:** the latte drawing, cut out and squared tightly (about 1% margin, so it fills as much of the tiny tab square as possible) as `src/assets/art/latte-icon.png` and linked from `index.html`.
+
+**Section slide:** the three sections sit side by side in a strip (native scroll snapping, decision 0004), each snapping to the middle of the screen with its neighbours peeking in at the sides, dimmed and slightly smaller (the neighbour is about a third visible on a laptop-sized screen). Bread Tray and Drinks are about 64% of the screen wide (a little wider on phones, so the content stays readable); Our Story is about 92% so the corkboard keeps its landscape layout. The tabs slide the strip to a section, and swiping or trackpad scrolling slides it too; the tab, URL hash and section always agree. Under `prefers-reduced-motion` a tab click is an instant swap. Neighbouring sections are `inert`: visible but not usable, and out of the tab order and the accessibility tree, so only the one in front is reachable by keyboard and screen reader. Tab keyboard behaviour does not change (the strip itself is also a labelled tab stop, so its arrow keys scroll it), and the plain list view stays the real content.
+
+**Background:** a drawn scene fixed behind everything, as wide as the strip, that moves exactly as far as the strip scrolls (`--scroll`, in pixels, set on `.scene` from the strip's scroll), so each section looks fixed to its own spot on the wall and sliding feels like moving along the cafe. It is moved with a transform, so it never repaints the image. The sections run the full width of the screen, so they slide off its edge. The drawing (`src/assets/art/background.webp`, a 150 KB copy of the 16000 by 10000 original) is repeated side by side across the track for now, to preview the sliding; the ceiling band (`--color-wall`, `--color-band`) is drawn in CSS underneath. When a long enough scene is drawn, replace the repeat with that one image. A wash of the page colour sits on top so the section in front stays the focus (lighter in light mode, darker in dark mode; the art is also dimmed in dark). Separate far and near layers at different speeds are not built; with the background anchored to the sections they are not needed.
 
 ## Build order
 - [x] Data model, plain list view, tab bar, sweetness, Our Story layout (placeholders)

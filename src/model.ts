@@ -46,7 +46,6 @@ export interface Contact {
 
 export interface AppState {
   title: string;
-  tagline: string;
   experiences: Experience[];
   projects: Project[];
   story: Story;
@@ -56,8 +55,7 @@ export interface AppState {
 /** Holds the site's content. Components get a copy and never edit it. */
 export class Model {
   private state: AppState = {
-    title: "Alondra Franco",
-    tagline: "Software engineer, dancer and musician. Pull up a chair and order a project.",
+    title: "Café Alondra Franco",
     experiences: experiences as Experience[],
     projects: projects as Project[],
     story: story as Story,
