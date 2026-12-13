@@ -14,6 +14,8 @@ export interface Project extends MenuItem {
 
 /** A job (a drink on the menu). */
 export interface Experience extends MenuItem {
+  /** Short company name shown on the menu board. */
+  name: string;
   company: string;
 }
 

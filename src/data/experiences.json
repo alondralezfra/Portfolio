@@ -1,6 +1,7 @@
 [
   {
     "id": "texas-capital",
+    "name": "Texas Capital",
     "title": "Full-Stack Engineer",
     "company": "Texas Capital Bancshares, Inc.",
     "summary": "Full-stack features across Spring Boot microservices and an Angular/Ionic frontend for a commercial banking Customer 360 platform.",
@@ -19,6 +20,7 @@
   },
   {
     "id": "somos",
+    "name": "Somos",
     "title": "Cloud Operations Intern",
     "company": "Somos Inc.",
     "summary": "Migrated 180+ CI/CD pipelines from Codefresh to GitHub Actions across 200+ repositories.",
@@ -34,6 +36,7 @@
   },
   {
     "id": "techwise",
+    "name": "TechWise",
     "title": "Software Engineer Apprentice",
     "company": "TechWise (Sponsored by Google)",
     "summary": "A competitive 18-month apprenticeship blending advanced coursework with hands-on software engineering.",

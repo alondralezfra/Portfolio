@@ -19,3 +19,4 @@
 - Light mode is now the default even when the visitor's system is in dark mode, and a header button switches between light and dark (saved, no flash on load). Dark mode now follows a `data-theme` attribute instead of `prefers-color-scheme` (decision 0002).
 - Trimmed the project list to the seven featured projects.
 - Removed the "Brew your stack" ingredient filter (component, logic, styles and its unit and e2e tests) because it was too much on the page; dishes still list their ingredients (decision 0003). Sweetness stays.
+- Added the drinks menu board: a drawn board with a drawn drink per job (company, role and dates), each opening the same dialog as the bread tray. The View as list choice is now shared by Bread Tray and Drinks (saved value `art` or `list`, replacing `tray`), jobs have a short `name`, and the dialog and the list toggle are shared components.

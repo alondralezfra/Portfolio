@@ -8,7 +8,7 @@ Website: https://alondralezfra.github.io/Portfolio/
 - **Bread Tray** (projects), **Drinks** (job experience) and **Our Story** (about me), as an accessible tab bar.
 - **Sweetness:** switch each dish between a light summary, a full description and a deep technical write-up.
 - Light by default, with a Dark mode / Light mode button that remembers the choice.
-- A drawn bread tray of projects: click a bread for its details and links, with a View as list button for the plain, fully readable menu (the drinks board is still a plain list).
+- A drawn bread tray of projects: click a bread for its details and links, with a View as list button for the plain, fully readable menu. The drinks are a drawn menu board with the same options.
 
 Design and decisions: [docs/design-spec.md](docs/design-spec.md). How changes are made here: [CLAUDE.md](CLAUDE.md).
 
@@ -19,7 +19,7 @@ src/
 ├── view.tsx          page: tabs, controls, panels
 ├── model.ts          typed content (state)
 ├── menu.ts           pure logic: levels, tray layout, view and theme (unit tested)
-├── components/       Tabs, SweetnessPicker, MenuList, MenuItemCard, BreadTray, Dialog, BusinessCard, OurStory
+├── components/       Tabs, SweetnessPicker, MenuList, MenuItemCard, BreadTray, DrinksBoard, ItemDialog, ViewToggle, Dialog, BusinessCard, OurStory
 └── data/             projects.json, experiences.json, story.json
 ```
 
