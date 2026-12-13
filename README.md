@@ -16,11 +16,18 @@ Design and decisions: [docs/design-spec.md](docs/design-spec.md). How changes ar
 ```
 src/
 ├── main.tsx          entry point
-├── view.tsx          page: tabs, controls, panels
+├── view.tsx          the page: sign, sliding sections, bottom counter
+├── useSlide.ts       keeps the sliding strip and the selected section in step
 ├── model.ts          typed content (state)
-├── menu.ts           pure logic: levels, tray layout, view and theme (unit tested)
-├── components/       Tabs, SweetnessPicker, MenuList, MenuItemCard, BreadTray, DrinksBoard, ItemDialog, ViewToggle, Dialog, BusinessCard, OurStory
-└── data/             projects.json, experiences.json, story.json
+├── menu.ts           pure logic: levels, tray layout, sections, view and theme (unit tested)
+├── components/       Tabs, SectionSettings, SweetnessPicker, ViewToggle, MenuList, MenuItemCard, BreadTray,
+│                     DrinksBoard, ItemDialog, Dialog, BusinessCard, ThemeToggle, OurStory
+├── data/             projects.json, experiences.json, story.json, contact.json
+├── assets/art/       the drawings (breads/ and drinks/ are named after their project and job ids)
+└── content.test.ts   checks that data, drawings and photos stay in step
+styles/styles.css     all styling, colours only through the tokens at the top
+public/images/story/  the Our Story photos
+docs/                 design spec, decisions, art checklist, structure review
 ```
 
 ## Commands

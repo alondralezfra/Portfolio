@@ -1,0 +1,99 @@
+/// <reference types="node" />
+// (Only this test file reads the disk, so Node's types are pulled in here and not for the whole app.)
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+import experiences from "./data/experiences.json";
+import projects from "./data/projects.json";
+import story from "./data/story.json";
+
+/**
+ * The content contract. Content lives in JSON, drawings live in folders, and nothing in the build notices when the two
+ * drift apart (a missing drawing only logs a warning and then silently disappears for visitors). These tests make it
+ * loud: add a project without drawing its bread, rename a drawing, or leave a story photo behind, and one of them fails.
+ */
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const path = (relative: string) => root + relative;
+const read = (relative: string) => readFileSync(path(relative), "utf-8");
+const files = (relative: string) => readdirSync(path(relative)).filter((name) => !name.startsWith("."));
+const text = (value: unknown) => typeof value === "string" && value.trim().length > 0;
+const duplicates = (ids: string[]) => ids.filter((id, i) => ids.indexOf(id) !== i);
+
+describe.each([
+  { kind: "project", items: projects, art: "src/assets/art/breads" },
+  { kind: "job", items: experiences, art: "src/assets/art/drinks" },
+])("every $kind", ({ items, art }) => {
+  it("has a unique id", () => {
+    expect(duplicates(items.map((item) => item.id))).toEqual([]);
+  });
+
+  it("has the text and lists the dish needs", () => {
+    for (const item of items) {
+      for (const field of ["id", "title", "name", "summary", "description", "duration"] as const) {
+        expect(text(item[field]), `${item.id}: ${field}`).toBe(true);
+      }
+      expect(item.details.length, `${item.id}: details`).toBeGreaterThan(0);
+      expect(item.details.every(text), `${item.id}: details`).toBe(true);
+      expect(item.tech.length, `${item.id}: tech`).toBeGreaterThan(0);
+    }
+  });
+
+  it("has a drawing named after its id, and every drawing belongs to something", () => {
+    const drawn = files(art).map((name) => name.replace(/\.png$/, ""));
+    const ids = items.map((item) => item.id);
+    expect(ids.filter((id) => !drawn.includes(id)), `no drawing in ${art}/ for`).toEqual([]);
+    expect(drawn.filter((name) => !ids.includes(name)), `a drawing in ${art}/ that nothing uses`).toEqual([]);
+  });
+});
+
+describe("links", () => {
+  it("are secure web addresses", () => {
+    for (const project of projects as { id: string; website?: string; code?: string }[]) {
+      for (const link of [project.website, project.code]) {
+        if (link !== undefined) expect(link.startsWith("https://"), `${project.id}: ${link}`).toBe(true);
+      }
+    }
+  });
+});
+
+describe("Our Story photos", () => {
+  const photos = [
+    { where: "owner", src: story.owner.photo, alt: story.owner.photoAlt },
+    ...story.hobbies.map((h) => ({ where: h.id, src: h.photo, alt: h.photoAlt })),
+    ...story.photos.map((p) => ({ where: p.id, src: p.src, alt: p.alt })),
+  ];
+
+  it("exist in public/ and have alt text", () => {
+    for (const photo of photos) {
+      if (photo.src === null) continue; // a photo still to come shows a placeholder instead
+      expect(existsSync(path(`public/${photo.src}`)), `${photo.where}: public/${photo.src}`).toBe(true);
+      expect(text(photo.alt), `${photo.where}: alt text`).toBe(true);
+    }
+  });
+
+  it("are all used, so no photo is left behind in the folder", () => {
+    const used = photos.map((photo) => photo.src).filter((src): src is string => src !== null);
+    const onDisk = files("public/images/story").map((name) => `images/story/${name}`);
+    expect(onDisk.filter((src) => !used.includes(src))).toEqual([]);
+  });
+});
+
+describe("the drawings the styles, the page and the components refer to", () => {
+  const code = readdirSync(path("src"), { recursive: true, encoding: "utf-8" })
+    .filter((name) => /\.tsx?$/.test(name) && !name.endsWith(".test.ts"))
+    .map((name) => read(`src/${name}`))
+    .join("\n");
+  const sources = read("styles/styles.css") + read("index.html") + code;
+  const referenced = [...sources.matchAll(/assets\/art\/([\w./-]+\.(?:png|webp))/g)].map((m) => m[1]!);
+
+  it("all exist (a missing one only logs a warning in the build, and then vanishes for visitors)", () => {
+    expect(referenced.length).toBeGreaterThan(0);
+    expect(referenced.filter((file) => !existsSync(path(`src/assets/art/${file}`)))).toEqual([]);
+  });
+
+  it("are all used, so replacing a drawing never leaves an old one behind", () => {
+    const top = files("src/assets/art").filter((name) => /\.(png|webp)$/.test(name));
+    expect(top.filter((name) => !referenced.includes(name))).toEqual([]);
+  });
+});

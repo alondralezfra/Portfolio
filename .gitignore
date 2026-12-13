@@ -8,3 +8,6 @@ cypress/downloads
 
 # Compiled code
 dist/
+
+# Backup files left by drawing programs and editors
+*~
