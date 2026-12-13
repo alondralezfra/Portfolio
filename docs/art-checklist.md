@@ -71,7 +71,7 @@ These are real drawings. Any of them can be replaced at any time by dropping in 
 | Drawing | File (in `src/assets/art/`) | Used for | Shown at about |
 |---|---|---|---|
 | Breads (7): Formism, OrionTrading, React Portfolio, M3ssag1n8, OwlDB, Powerpuff, Active | `breads/<project id>.png` | The bread tray, one per project (the file name is the project's id in `projects.json`) | 200 px |
-| Drinks (3): Texas Capital, Somos, TechWise | `drinks/<job id>.png` | The menu board, one per job | 120 px |
+| Drinks (3): Texas Capital, Somos, TechWise (the latte with its handle) | `drinks/<job id>.png` | The menu board, one per job | 120 px |
 | Bread tray | `tray-empty.png` | Behind the breads | 900 px wide |
 | Drinks menu board | `menu-board-empty.png` | Behind the drinks (the frame stretches) | 540 px wide |
 | Corkboard | `corkboard-empty.png` | Behind Our Story (the frame stretches) | 1200 px wide |
@@ -81,7 +81,7 @@ These are real drawings. Any of them can be replaced at any time by dropping in 
 | Tacks (pink, green, blue) | `tack-pink.png`, `tack-green.png`, `tack-blue.png` | Pinning papers | 40 px |
 | Tape | `tape.png` | Taping photo cards | 90 px |
 | Background | `background.webp` | The wall (repeated sideways until a long one exists) | the height of the screen |
-| Latte (browser tab icon) | `latte-icon.png` | The tab icon: the cup only, cropped tight so it fills the tiny square (the handle is left out) | 16 to 32 px |
+| Latte (browser tab icon) | `latte-icon.png` | The tab icon: the cup without its handle, zoomed in on the latte art so it fills the tiny square. Made from the same latte drawing that is the TechWise drink | 16 to 32 px |
 
 The 7 breads and 3 drinks are the only drawings tied to content: **a new project or job needs its own drawing**, named
 after its id, or the content test will fail.
