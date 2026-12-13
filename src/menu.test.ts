@@ -10,15 +10,16 @@ describe("isLevel", () => {
 
 describe("parseView", () => {
   it("accepts the two views", () => {
-    expect(parseView("tray")).toBe("tray");
+    expect(parseView("art")).toBe("art");
     expect(parseView("list")).toBe("list");
   });
 
-  it("falls back to the illustrated tray for anything else", () => {
-    expect(parseView(null)).toBe("tray");
-    expect(parseView(undefined)).toBe("tray");
-    expect(parseView("")).toBe("tray");
-    expect(parseView("grid")).toBe("tray");
+  it("falls back to the illustrated art for anything else, including the old tray value", () => {
+    expect(parseView(null)).toBe("art");
+    expect(parseView(undefined)).toBe("art");
+    expect(parseView("")).toBe("art");
+    expect(parseView("grid")).toBe("art");
+    expect(parseView("tray")).toBe("art");
   });
 });
 

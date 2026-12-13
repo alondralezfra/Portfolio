@@ -759,6 +759,105 @@ main {
   }
 }
 
+/*
+  Drinks menu board: the drawn board is a decorative layer behind real buttons, one per job.
+  The frame is a border-image so it stays crisp at any height.
+*/
+.menu-board {
+  position: relative;
+  isolation: isolate;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 3rem 2.25rem;
+}
+
+.menu-board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2rem solid transparent;
+  border-image: url("../src/assets/art/menu-board-empty.png") 50 fill / 2rem stretch;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .menu-board::before {
+  filter: brightness(0.55);
+}
+
+.menu-board ul {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drink {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.25rem 0.5rem;
+  color: var(--color-text);
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.drink-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.drink-text {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.drink-name {
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.drink-role {
+  font-weight: 700;
+}
+
+.drink-dates {
+  font-size: 0.95rem;
+}
+
+/* Hover and focus are shown with an underline as well as the focus ring, so colour is never the only cue. */
+.drink:hover .drink-name,
+.drink:focus-visible .drink-name {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 30rem) {
+  .menu-board {
+    padding: 2.5rem 1.25rem;
+  }
+
+  .drink {
+    grid-template-columns: 5rem 1fr;
+    gap: 0.75rem;
+  }
+
+  .drink-name {
+    font-size: 1.6rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     animation: none !important;

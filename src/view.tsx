@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { Model } from "./model";
 import { parseView, type Level, type View } from "./menu";
-import type { Project } from "./model";
+import type { Experience, Project } from "./model";
 import { Tabs, type TabDef } from "./components/Tabs";
 import { SweetnessPicker } from "./components/SweetnessPicker";
 import { MenuList } from "./components/MenuList";
-import { MenuItemCard } from "./components/MenuItemCard";
+import { ItemDialog } from "./components/ItemDialog";
+import { ViewToggle } from "./components/ViewToggle";
+import { DrinksBoard } from "./components/DrinksBoard";
 import { BreadTray } from "./components/BreadTray";
-import { Dialog } from "./components/Dialog";
 import { OurStory } from "./components/OurStory";
 import { BusinessCard } from "./components/BusinessCard";
 import { ThemeToggle } from "./components/ThemeToggle";
@@ -20,7 +21,7 @@ function savedView(): View {
   try {
     return parseView(window.localStorage.getItem(VIEW_KEY));
   } catch {
-    return "tray"; // storage can be blocked; the default view still works
+    return "art"; // storage can be blocked; the default view still works
   }
 }
 
@@ -43,6 +44,7 @@ export default function AppView() {
   const [view, setView] = useState<View>(savedView);
   const [still, setStill] = useState(false);
   const [openProject, setOpenProject] = useState<Project | null>(null);
+  const [openJob, setOpenJob] = useState<Experience | null>(null);
 
   useEffect(() => {
     const onHashChange = () => setActiveId(tabFromHash());
@@ -56,7 +58,7 @@ export default function AppView() {
   }
 
   function toggleView() {
-    const next: View = view === "tray" ? "list" : "tray";
+    const next: View = view === "art" ? "list" : "art";
     setView(next);
     try {
       window.localStorage.setItem(VIEW_KEY, next);
@@ -107,10 +109,8 @@ export default function AppView() {
         <section role="tabpanel" id="panel-bread-tray" aria-labelledby="tab-bread-tray" hidden={activeId !== "bread-tray"}>
           <h2>Bread Tray <span className="subtitle">Projects</span></h2>
           <div className="view-tools">
-            <button type="button" className="btn secondary" onClick={toggleView}>
-              {view === "tray" ? "View as list" : "View as tray"}
-            </button>
-            {view === "tray" && (
+            <ViewToggle view={view} onToggle={toggleView} artName="tray" />
+            {view === "art" && (
               <button type="button" className="btn secondary" onClick={() => setStill((s) => !s)}>
                 {still ? "Resume sway" : "Pause sway"}
               </button>
@@ -121,25 +121,29 @@ export default function AppView() {
           ) : (
             <>
               <BreadTray items={state.projects} onOpen={setOpenProject} still={still} />
-              <Dialog open={openProject !== null} onClose={() => setOpenProject(null)} className="item-dialog" labelledBy={openProject ? `title-${openProject.id}` : undefined}>
-                {openProject && (
-                  <>
-                    <MenuItemCard item={openProject} level={level} actions={projectActions(openProject)} />
-                    <div className="card-actions">
-                      <button type="button" className="btn" onClick={() => setOpenProject(null)}>
-                        Close
-                      </button>
-                    </div>
-                  </>
-                )}
-              </Dialog>
+              <ItemDialog
+                item={openProject}
+                level={level}
+                actions={openProject && projectActions(openProject)}
+                onClose={() => setOpenProject(null)}
+              />
             </>
           )}
         </section>
 
         <section role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" hidden={activeId !== "drinks"}>
           <h2>Drinks <span className="subtitle">Job Experience</span></h2>
-          <MenuList items={state.experiences} level={level} eyebrow={(e) => e.company} />
+          <div className="view-tools">
+            <ViewToggle view={view} onToggle={toggleView} artName="menu board" />
+          </div>
+          {view === "list" ? (
+            <MenuList items={state.experiences} level={level} eyebrow={(e) => e.company} />
+          ) : (
+            <>
+              <DrinksBoard items={state.experiences} onOpen={setOpenJob} />
+              <ItemDialog item={openJob} level={level} eyebrow={openJob?.company} onClose={() => setOpenJob(null)} />
+            </>
+          )}
         </section>
 
         <section role="tabpanel" id="panel-our-story" aria-labelledby="tab-our-story" hidden={activeId !== "our-story"}>

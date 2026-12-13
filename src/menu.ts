@@ -26,13 +26,13 @@ export function parseTheme(value: string | null | undefined): Theme {
   return value === "dark" ? "dark" : "light";
 }
 
-/** How the bread tray is shown: the illustrated tray or the plain list. */
-export const VIEWS = ["tray", "list"] as const;
+/** How the Bread Tray and Drinks are shown: the illustrated art (tray, menu board) or the plain list. */
+export const VIEWS = ["art", "list"] as const;
 export type View = (typeof VIEWS)[number];
 
-/** Reads a saved view preference; anything unknown or missing means the illustrated tray. */
+/** Reads a saved view preference; anything unknown or missing means the illustrated art. */
 export function parseView(value: string | null | undefined): View {
-  return (VIEWS as readonly (string | null | undefined)[]).includes(value) ? (value as View) : "tray";
+  return (VIEWS as readonly (string | null | undefined)[]).includes(value) ? (value as View) : "art";
 }
 
 /** A spot on the tray as percentages of its width and height (centre of the bread). */
