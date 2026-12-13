@@ -1,0 +1,36 @@
+/*
+  Where every drawing is used. Each piece of the cafe has its own name here and points at the drawing it uses today, so
+  swapping one for a new drawing is a one-line change in this file and every place that uses it follows.
+  Drawings are files in src/assets/art/. Lines marked TODO(art) are stand-ins that borrow another piece's drawing until
+  the real one is drawn (the full list is docs/art-checklist.md). src/content.test.ts checks that every file exists, that
+  every file is used, and that every name used in the styles is defined here.
+*/
+:root {
+  /* The wall behind everything (repeated sideways until a long enough scene is drawn). */
+  --art-background: url("../src/assets/art/background.webp");
+
+  /* Frames. These stretch to fit their content. */
+  --art-corkboard: url("../src/assets/art/corkboard-empty.png");
+  --art-menu-board: url("../src/assets/art/menu-board-empty.png");
+
+  /* Our Story: papers and pins. */
+  --art-photo-card: url("../src/assets/art/basic-paper.png");
+  --art-note: url("../src/assets/art/horizontal-paper.png");
+  --art-heading: url("../src/assets/art/section-header-paper.png");
+  --art-tape: url("../src/assets/art/tape.png");
+  --art-tack-pink: url("../src/assets/art/tack-pink.png");
+  --art-tack-green: url("../src/assets/art/tack-green.png");
+  --art-tack-blue: url("../src/assets/art/tack-blue.png");
+
+  /* The cafe's own furniture. */
+  /* TODO(art): the drawn "Cafe Alondra Franco" sign. */
+  --art-sign: url("../src/assets/art/section-header-paper.png");
+  /* TODO(art): the table-tent cards for the tabs. */
+  --art-tab: url("../src/assets/art/section-header-paper.png");
+  /* TODO(art): the tags (Get my card becomes a card stack, Dark mode a light switch; the rest may stay paper tags). */
+  --art-tag: url("../src/assets/art/section-header-paper.png");
+  /* TODO(art): the settings sign or chalkboard. */
+  --art-settings: url("../src/assets/art/horizontal-paper.png");
+  /* TODO(art): the business card, front and back. */
+  --art-card-face: url("../src/assets/art/horizontal-paper.png");
+}

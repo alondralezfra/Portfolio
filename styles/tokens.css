@@ -1,0 +1,43 @@
+/*
+  Theme tokens. Colors are only used through these variables.
+  Contrast (text on --color-bg): cocoa 13.7:1, marigold 5.0:1, rosa 6.2:1, talavera 7.8:1.
+*/
+:root {
+  color-scheme: light;
+  --color-bg: #fff6e9;
+  --color-surface: #f3e0c2;
+  --color-text: #3b2218;
+  --color-marigold: #b8470b;
+  --color-rosa: #b0185f;
+  --color-talavera: #1f4e8c;
+  --color-on-accent: #ffffff;
+  --color-border: #c9a97c;
+  --color-focus: #1f4e8c;
+  /* The wall colour of the background art, shown wherever the drawing does not reach. */
+  --color-wall: #efb8cd;
+  --color-band: #ff8bb8;
+  --paper-warmth: saturate(1.9) hue-rotate(-8deg) brightness(1.05);
+  /* Near-black pen line used for the outlines around photos, matching the hand-drawn art. Decorative, not text. */
+  --color-ink: #14100e;
+
+  --radius: 14px;
+  /* Fredoka: rounded and friendly for headings, tabs and buttons. Pacifico: the retro cafe-sign script, for the sign only. Caveat: handwriting on the papers. */
+  --font-title: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --font-display: "Pacifico", "Brush Script MT", cursive;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+/* Dark mode is chosen with the header button (data-theme on <html>), never by the visitor's system setting. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #241510;
+  --color-surface: #3b2a22;
+  --color-text: #fff1dc;
+  --color-marigold: #f2a35c;
+  --color-rosa: #ff8fc0;
+  --color-talavera: #8db8f2;
+  --color-on-accent: #241510;
+  --color-border: #7a5a44;
+  --color-focus: #8db8f2;
+}
