@@ -6,6 +6,9 @@ import { describe, expect, it } from "vitest";
 import experiences from "./data/experiences.json";
 import projects from "./data/projects.json";
 import story from "./data/story.json";
+import { LEVELS, settingsFor } from "./menu";
+import { STORAGE_KEYS } from "./storage";
+import { sectionHeading, ui } from "./ui";
 
 /**
  * The content contract. Content lives in JSON, drawings live in folders, and nothing in the build notices when the two
@@ -95,5 +98,42 @@ describe("the drawings the styles, the page and the components refer to", () => 
   it("are all used, so replacing a drawing never leaves an old one behind", () => {
     const top = files("src/assets/art").filter((name) => /\.(png|webp)$/.test(name));
     expect(top.filter((name) => !referenced.includes(name))).toEqual([]);
+  });
+});
+
+describe("the page text (src/data/ui.json)", () => {
+  const leaves = (value: unknown): string[] =>
+    typeof value === "string" ? [value] : value && typeof value === "object" ? Object.values(value).flatMap(leaves) : [];
+
+  it("has no empty text anywhere", () => {
+    const strings = leaves(ui);
+    expect(strings.length).toBeGreaterThan(40);
+    expect(strings.filter((s) => !text(s))).toEqual([]);
+  });
+
+  it("names every section once, with a heading for screen readers", () => {
+    const ids = ui.tabs.sections.map((section) => section.id);
+    expect(ids).toEqual(["bread-tray", "drinks", "our-story"]);
+    expect(duplicates(ids)).toEqual([]);
+    for (const id of ids) expect(sectionHeading(id).length, id).toBeGreaterThan(0);
+  });
+
+  it("names every sweetness level", () => {
+    for (const level of LEVELS) {
+      expect(text(ui.sweetness.levels[level].name), `${level}: name`).toBe(true);
+      expect(text(ui.sweetness.levels[level].hint), `${level}: hint`).toBe(true);
+    }
+  });
+
+  it("has a button label for the illustrated view of every section", () => {
+    for (const { id } of ui.tabs.sections) {
+      expect(text(ui.settings.viewAsArt[settingsFor(id).art]), id).toBe(true);
+    }
+  });
+});
+
+describe("the script that runs before the app", () => {
+  it("reads the same theme key the app saves it under (it sets the theme before the first paint, to avoid a flash)", () => {
+    expect(read("index.html")).toContain(`localStorage.getItem("${STORAGE_KEYS.theme}")`);
   });
 });

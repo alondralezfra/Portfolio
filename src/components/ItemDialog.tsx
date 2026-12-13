@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { Level, MenuItem } from "../menu";
+import { ui } from "../ui";
 import { Dialog } from "./Dialog";
 import { MenuItemCard } from "./MenuItemCard";
 
@@ -21,7 +22,7 @@ export function ItemDialog({ item, level, eyebrow, actions, onClose }: Props) {
           <MenuItemCard item={item} level={level} eyebrow={eyebrow} actions={actions} />
           <div className="card-actions">
             <button type="button" className="btn" onClick={onClose}>
-              Close
+              {ui.item.close}
             </button>
           </div>
         </>

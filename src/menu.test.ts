@@ -103,16 +103,16 @@ describe("nearestPanelIndex", () => {
 
 describe("settingsFor", () => {
   it("gives the Bread Tray the tray view and a sway to pause", () => {
-    expect(settingsFor("bread-tray")).toEqual({ enabled: true, artName: "tray", sway: true });
+    expect(settingsFor("bread-tray")).toEqual({ enabled: true, art: "tray", sway: true });
   });
 
   it("gives Drinks the menu board view and nothing to pause", () => {
-    expect(settingsFor("drinks")).toEqual({ enabled: true, artName: "menu board", sway: false });
+    expect(settingsFor("drinks")).toEqual({ enabled: true, art: "menuBoard", sway: false });
   });
 
   it("shows the settings disabled, laid out like the Bread Tray's, for Our Story and anything unknown", () => {
     for (const id of ["our-story", "", "nope"]) {
-      expect(settingsFor(id)).toEqual({ enabled: false, artName: "tray", sway: true });
+      expect(settingsFor(id)).toEqual({ enabled: false, art: "tray", sway: true });
     }
   });
 });

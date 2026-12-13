@@ -31,15 +31,15 @@ Update the **Status** column as items are done.
 | A stray `basic-paper.png~` (a drawing program's backup) shows up as untracked in every status. | `*~` is now git-ignored. |
 | The README's structure listing was out of date. | Updated. |
 
-## Proposed next (not done yet)
+## Proposed next (1 to 3 are done; see the Status column)
 
 Ordered by value for the effort. Each would be its own small change.
 
 | # | Proposal | Why | Effort | Status |
 |---|---|---|---|---|
-| 1 | **Move visible UI text into data** (`src/data/ui.json`): tab names and hints, "Hobbies", "Photos", "Find me here", "Cafe company card", button labels, `aria-label`s, "Skip to content". | The rules say components never hardcode copy. About 15 strings still are. It also makes every word editable in one place. | Small to medium | open |
-| 2 | **One module for drawings** (`src/art.ts`): the bread and drink lookups are two copies of the same `import.meta.glob` code. | One place to change when a new kind of item gets a drawing (and the new item card will need the same lookup). | Small | open |
-| 3 | **One hook for saved choices** (`useStoredChoice`): the view and the theme repeat the same read, parse, save and "storage may be blocked" code. | Less duplication; a third saved setting would be trivial. The pre-paint script in `index.html` must keep sharing the theme key (documented). | Small | open |
+| 1 | **Move visible UI text into data** (`src/data/ui.json`): tab names and hints, "Hobbies", "Photos", "Find me here", "Cafe company card", button labels, `aria-label`s, "Skip to content". | The rules say components never hardcode copy. About 15 strings still are. It also makes every word editable in one place. | Small to medium | done (decision 0005) |
+| 2 | **One module for drawings** (`src/art.ts`): the bread and drink lookups are two copies of the same `import.meta.glob` code. | One place to change when a new kind of item gets a drawing (and the new item card will need the same lookup). | Small | done (decision 0005) |
+| 3 | **One hook for saved choices** (`useStoredChoice`): the view and the theme repeat the same read, parse, save and "storage may be blocked" code. | Less duplication; a third saved setting would be trivial. The pre-paint script in `index.html` must keep sharing the theme key (documented). | Small | done (decision 0005) |
 | 4 | **Split `styles.css`** (1200 lines) into files by area (tokens, base, scene, counter, strip, papers, tray, board, story, dialogs), joined by `@import`. | Easier to find things and to replace one drawing's styles. No behaviour change. | Small | open |
 | 5 | **Split `cypress/e2e/app.cy.ts`** (about 45 tests in one file) by feature, with shared helpers (`tab`, `stripAt`, axe logging) in the support folder. | Faster to read and extend; the failing group is obvious. | Medium | open |
 | 6 | **Compress the bread tray drawing** (`tray-empty.png`, 1.4 MB, the biggest file by far, the whole rest of the art is 2.2 MB). WebP with transparency would be a fraction of that. | Faster first load, especially on phones. | Small | open |

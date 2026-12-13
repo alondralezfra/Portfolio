@@ -18,11 +18,14 @@ src/
 ├── main.tsx          entry point
 ├── view.tsx          the page: sign, sliding sections, bottom counter
 ├── useSlide.ts       keeps the sliding strip and the selected section in step
+├── useStoredChoice.ts a choice the browser remembers (the view, the theme); storage.ts is its tested core
 ├── model.ts          typed content (state)
+├── ui.ts             typed page text (every label and heading, from data/ui.json)
+├── art.ts            finds the drawing for a project or job by its id
 ├── menu.ts           pure logic: levels, tray layout, sections, view and theme (unit tested)
 ├── components/       Tabs, SectionSettings, SweetnessPicker, ViewToggle, MenuList, MenuItemCard, BreadTray,
 │                     DrinksBoard, ItemDialog, Dialog, BusinessCard, ThemeToggle, OurStory
-├── data/             projects.json, experiences.json, story.json, contact.json
+├── data/             projects.json, experiences.json, story.json, contact.json, ui.json (page text)
 ├── assets/art/       the drawings (breads/ and drinks/ are named after their project and job ids)
 └── content.test.ts   checks that data, drawings and photos stay in step
 styles/styles.css     all styling, colours only through the tokens at the top
