@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseTheme, parseView } from "./menu";
+import { parseTheme, parseView, parseWelcome } from "./menu";
 import { readChoice, STORAGE_KEYS, writeChoice, type ChoiceStorage } from "./storage";
 
 /** A stand-in for localStorage. */
@@ -42,6 +42,19 @@ describe("readChoice", () => {
   it("gives the default when storage is blocked or missing", () => {
     expect(readChoice(blocked, STORAGE_KEYS.view, parseView)).toBe("art");
     expect(readChoice(undefined, STORAGE_KEYS.theme, parseTheme)).toBe("light");
+  });
+});
+
+describe("the welcome note", () => {
+  it("shows on a first visit, and stays closed once it was saved as seen", () => {
+    const storage = memory();
+    expect(readChoice(storage, STORAGE_KEYS.welcome, parseWelcome)).toBe("show");
+    writeChoice(storage, STORAGE_KEYS.welcome, "seen");
+    expect(readChoice(storage, STORAGE_KEYS.welcome, parseWelcome)).toBe("seen");
+  });
+
+  it("shows when storage is blocked, since nothing can be remembered", () => {
+    expect(readChoice(blocked, STORAGE_KEYS.welcome, parseWelcome)).toBe("show");
   });
 });
 

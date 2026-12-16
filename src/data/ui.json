@@ -42,6 +42,16 @@
     "linkedin": "LinkedIn",
     "github": "GitHub"
   },
+  "welcome": {
+    "label": "Welcome note",
+    "title": "Hey there!",
+    "body": [
+      "Thank you so much for visiting my portfolio.",
+      "I hand drew every piece of this site in about 3 hours, with no drawing experience at all, which is why it looks a little chopped in places... I'm slowly swapping each one for a better hand-drawn piece.",
+      "I hope you enjoy your visit!"
+    ],
+    "close": "Come on in"
+  },
   "item": {
     "ingredients": "Ingredients",
     "close": "Close",

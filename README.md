@@ -9,6 +9,7 @@ Website: https://alondralezfra.github.io/Portfolio/
 - **Sweetness:** switch each dish between a light summary, a full description and a deep technical write-up.
 - Light by default, with a Dark mode / Light mode button that remembers the choice.
 - A drawn bread tray of projects: click a bread for its details and links, with a View as list button for the plain, fully readable menu. The drinks are a drawn menu board with the same options.
+- A friendly welcome note on a drawn paper greets first-time visitors (closed with a button, Escape or a click outside, then remembered).
 
 Design and decisions: [docs/design-spec.md](docs/design-spec.md). How changes are made here: [CLAUDE.md](CLAUDE.md).
 
@@ -24,7 +25,7 @@ src/
 ├── art.ts            finds the drawing for a project or job by its id
 ├── menu.ts           pure logic: levels, tray layout, sections, view and theme (unit tested)
 ├── components/       Tabs, SectionSettings, SweetnessPicker, ViewToggle, MenuList, MenuItemCard, BreadTray,
-│                     DrinksBoard, ItemDialog, Dialog, BusinessCard, ThemeToggle, OurStory
+│                     DrinksBoard, ItemDialog, Dialog, BusinessCard, WelcomeNote, ThemeToggle, OurStory
 ├── data/             projects.json, experiences.json, story.json, contact.json, ui.json (page text)
 ├── assets/art/       the drawings (breads/ and drinks/ are named after their project and job ids)
 └── content.test.ts   checks that data, drawings, photos and the art map stay in step

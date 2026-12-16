@@ -81,6 +81,15 @@ export function parseView(value: string | null | undefined): View {
   return (VIEWS as readonly (string | null | undefined)[]).includes(value) ? (value as View) : "art";
 }
 
+/** Whether the welcome note still has to be shown: it is until the visitor has closed it once. */
+export const WELCOMES = ["show", "seen"] as const;
+export type Welcome = (typeof WELCOMES)[number];
+
+/** Reads the saved welcome state; anything unknown or missing means the visitor has not seen the note yet. */
+export function parseWelcome(value: string | null | undefined): Welcome {
+  return value === "seen" ? "seen" : "show";
+}
+
 /** A spot on the tray as percentages of its width and height (centre of the bread). */
 export interface TrayPoint {
   x: number;
