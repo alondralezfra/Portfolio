@@ -15,3 +15,7 @@ export const tab = (name: string) => cy.contains('[role="tab"]', name);
 /** Opens the site showing the plain lists, which is how most tests read the content. */
 export const visitList = () =>
   cy.visit("/", { onBeforeLoad: (win) => win.localStorage.setItem("portfolio-view", "list") });
+
+/** Opens the site the way a first-time visitor sees it, with the welcome note still to be closed. */
+export const visitFirstTime = () =>
+  cy.visit("/", { onBeforeLoad: (win) => win.localStorage.removeItem("portfolio-welcome") });

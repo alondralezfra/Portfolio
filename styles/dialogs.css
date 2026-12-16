@@ -27,6 +27,26 @@
   width: min(92vw, 32rem);
 }
 
+/* The welcome note is a paper on the table, like the card, so its dialog has no frame of its own. */
+.welcome-dialog {
+  width: min(92vw, 36rem);
+  max-height: 92vh;
+  padding: 0.5rem;
+  background: none;
+  border: 0;
+}
+
+/* A phone is too narrow for the wide paper's roomy margins. */
+@media (max-width: 30rem) {
+  .welcome-note.paper-wide {
+    padding: 1.75rem 1.75rem 1.75rem 2rem;
+  }
+}
+
+.welcome-note h2 {
+  margin: 0 0 0.5rem;
+}
+
 .item-dialog {
   width: min(92vw, 40rem);
   max-height: 90vh;

@@ -5,7 +5,7 @@ export type ChoiceStorage = Pick<Storage, "getItem" | "setItem">;
  * The keys of the choices a visitor's browser remembers. The theme key is also written out in the script in `index.html`
  * (it runs before the app to avoid a flash); `src/content.test.ts` checks the two agree.
  */
-export const STORAGE_KEYS = { view: "portfolio-view", theme: "portfolio-theme" } as const;
+export const STORAGE_KEYS = { view: "portfolio-view", theme: "portfolio-theme", welcome: "portfolio-welcome" } as const;
 
 /** The browser's storage, or nothing when it is blocked (private modes, strict settings): the site works without it. */
 export function browserStorage(): ChoiceStorage | undefined {

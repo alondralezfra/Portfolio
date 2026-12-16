@@ -3,7 +3,7 @@ import { useSlide } from "./useSlide";
 import { useStoredChoice } from "./useStoredChoice";
 import { STORAGE_KEYS } from "./storage";
 import { Model } from "./model";
-import { parseView, type Level } from "./menu";
+import { parseView, parseWelcome, type Level } from "./menu";
 import type { Experience, Project } from "./model";
 import { Tabs } from "./components/Tabs";
 import { sectionHeading, ui } from "./ui";
@@ -13,6 +13,7 @@ import { ItemDialog } from "./components/ItemDialog";
 import { DrinksBoard } from "./components/DrinksBoard";
 import { BreadTray } from "./components/BreadTray";
 import { OurStory } from "./components/OurStory";
+import { WelcomeNote } from "./components/WelcomeNote";
 import { BusinessCard } from "./components/BusinessCard";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { CounterHandle } from "./components/CounterHandle";
@@ -33,6 +34,7 @@ export default function AppView() {
   const [activeId, setActiveId] = useState(tabFromHash);
   const [level, setLevel] = useState<Level>("medium");
   const [view, setView] = useStoredChoice(STORAGE_KEYS.view, parseView);
+  const [welcome, setWelcome] = useStoredChoice(STORAGE_KEYS.welcome, parseWelcome);
   const [openProject, setOpenProject] = useState<Project | null>(null);
   const [openJob, setOpenJob] = useState<Experience | null>(null);
   const [counterHidden, setCounterHidden] = useState(false);
@@ -116,6 +118,7 @@ export default function AppView() {
 
   return (
     <>
+      <WelcomeNote open={welcome === "show"} onClose={() => setWelcome("seen")} />
       <div className="scene" ref={sceneRef} aria-hidden="true">
         <div className="scene-track" />
       </div>

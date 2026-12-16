@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLevel, nearestPanelIndex, parseTheme, parseView, settingsFor, swipeDirection, trayLayout } from "./menu";
+import { isLevel, nearestPanelIndex, parseTheme, parseView, parseWelcome, settingsFor, swipeDirection, trayLayout } from "./menu";
 
 describe("isLevel", () => {
   it("accepts only known levels", () => {
@@ -20,6 +20,23 @@ describe("parseView", () => {
     expect(parseView("")).toBe("art");
     expect(parseView("grid")).toBe("art");
     expect(parseView("tray")).toBe("art");
+  });
+});
+
+describe("parseWelcome", () => {
+  it("shows the note to a visitor who has not closed it yet", () => {
+    expect(parseWelcome(null)).toBe("show");
+    expect(parseWelcome(undefined)).toBe("show");
+    expect(parseWelcome("")).toBe("show");
+  });
+
+  it("stays closed once it has been seen", () => {
+    expect(parseWelcome("seen")).toBe("seen");
+  });
+
+  it("shows the note again for a saved value that is not valid (an old or edited one)", () => {
+    expect(parseWelcome("yes")).toBe("show");
+    expect(parseWelcome("SEEN")).toBe("show");
   });
 });
 

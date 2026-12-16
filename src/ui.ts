@@ -31,6 +31,7 @@ export interface Ui {
     linkedin: string;
     github: string;
   };
+  welcome: { label: string; title: string; body: string[]; close: string };
   item: {
     ingredients: string;
     close: string;
