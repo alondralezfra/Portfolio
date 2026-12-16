@@ -2,7 +2,7 @@
   "name": "portfolio",
   "version": "1.0.0",
   "description": "",
-  "homepage": "https://alondralezfra.github.io/Portfolio/",
+  "homepage": "https://alondrafranco.com/",
   "bugs": {
     "url": "https://github.com/alondralezfra/Portfolio/issues"
   },
@@ -18,7 +18,7 @@
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "start-server-and-test \"vite preview --port 4173 --strictPort\" http://localhost:4173/Portfolio/ \"cypress run\"",
+    "test:e2e": "start-server-and-test \"vite preview --port 4173 --strictPort\" http://localhost:4173/ \"cypress run\"",
     "verify": "node scripts/verify.mjs",
     "verify:quick": "node scripts/verify.mjs --quick"
   },

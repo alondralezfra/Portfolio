@@ -2,7 +2,7 @@
 
 My personal portfolio, themed as a panadería-café, built with **React + TypeScript** and Vite.
 
-Website: https://alondralezfra.github.io/Portfolio/
+Website: https://alondrafranco.com/
 
 ## What it is
 - **Bread Tray** (projects), **Drinks** (job experience) and **Our Story** (about me), side by side: use the accessible tab bar or swipe to slide between them over a drawn background.
@@ -39,7 +39,7 @@ docs/                 design spec, decisions, art checklist, structure review
 ## Commands
 ```sh
 npm install
-npm run dev            # http://localhost:5173/Portfolio/
+npm run dev            # http://localhost:5173/
 npm run verify:quick   # unit tests + type-check + build
 npm run verify         # full gate: also end-to-end + accessibility tests (CI runs this on pull requests)
 ```
