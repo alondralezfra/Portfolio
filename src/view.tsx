@@ -15,6 +15,7 @@ import { BreadTray } from "./components/BreadTray";
 import { OurStory } from "./components/OurStory";
 import { WelcomeNote } from "./components/WelcomeNote";
 import { BusinessCard } from "./components/BusinessCard";
+import { art } from "./art";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { CounterHandle } from "./components/CounterHandle";
 import { SlideEdges } from "./components/SlideEdges";
@@ -125,7 +126,6 @@ export default function AppView() {
       <a href="#main" className="skip-link">{ui.page.skipLink}</a>
       <header className="site-header">
         <div className="sign" ref={signRef}>
-          {/* TODO(art): replace the paper with the drawn "Cafe Alondra Franco" sign. */}
           <h1 data-testid="title">{ui.title}</h1>
         </div>
       </header>
@@ -142,6 +142,7 @@ export default function AppView() {
                 <ItemDialog
                   item={openProject}
                   level={level}
+                  drawing={openProject ? art.bread(openProject.id) : undefined}
                   actions={openProject && projectActions(openProject)}
                   onClose={() => setOpenProject(null)}
                 />
@@ -156,7 +157,7 @@ export default function AppView() {
             ) : (
               <>
                 <DrinksBoard items={state.experiences} onOpen={setOpenJob} />
-                <ItemDialog item={openJob} level={level} eyebrow={openJob?.company} onClose={() => setOpenJob(null)} />
+                <ItemDialog item={openJob} level={level} eyebrow={openJob?.company} drawing={openJob ? art.drink(openJob.id) : undefined} onClose={() => setOpenJob(null)} />
               </>
             )}
           </section>

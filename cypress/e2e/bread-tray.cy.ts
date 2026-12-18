@@ -42,6 +42,27 @@ describe("Bread tray", () => {
     bread("Formism").should("have.focus");
   });
 
+  it("shows the bread's drawing in the oval of the paper, and keeps the paper's proportions", () => {
+    bread("Formism").click();
+    cy.get("dialog.item-dialog[open] .paper-item .item-oval img").should("be.visible").and("have.attr", "alt", "");
+    cy.get("dialog.item-dialog[open] .paper-item").then(($paper) => {
+      const { width, height } = $paper[0]!.getBoundingClientRect();
+      expect(width / height).to.be.closeTo(690 / 894, 0.01);
+    });
+  });
+
+  it("scrolls the oval away with the text when a long write-up is scrolled", () => {
+    cy.viewport(390, 700);
+    bread("OwlDB").click();
+    cy.get("dialog.item-dialog[open] .item-oval").then(($oval) => {
+      const before = $oval[0]!.getBoundingClientRect().top;
+      cy.get("dialog.item-dialog[open] .item-scroll").scrollTo(0, 150);
+      cy.get("dialog.item-dialog[open] .item-oval").should(($after) => {
+        expect($after[0]!.getBoundingClientRect().top).to.be.lessThan(before - 100);
+      });
+    });
+  });
+
   it("closes the dialog with Escape", () => {
     bread("OwlDB").click();
     cy.get("dialog.item-dialog[open]").should("be.visible");

@@ -58,11 +58,11 @@ These borrow a drawing meant for something else. Each one is marked `TODO(art)` 
 
 | Stands in for | Uses today | Replace with (number above) |
 |---|---|---|
-| The sign | `section-header-paper.png` | 3 |
-| The tabs | `section-header-paper.png` | 5 |
-| All the little tags (Get my card, Dark mode, View as list, Copy email, Flip card, Close) | `section-header-paper.png` | 8 and 7 for two of them; the rest stay paper tags (that drawing stays, it is not only a stand-in) |
+| The sign | `sign-wood.png` (drawn; done) | 3 |
+| The tabs | `tag-paper.png` (the drawn button; still a stand-in for the table-tent cards) | 5 |
+| All the little tags (Get my card, Dark mode, View as list, Copy email, Flip card, Close) | `tag-paper.png` (the drawn button) | 8 and 7 for two of them; the rest stay paper tags (that drawing stays, it is not only a stand-in) |
 | The counter | a plain CSS strip | 4 |
-| The settings group | `horizontal-paper.png` | 9 |
+| The settings group | `settings-paper.png` (drawn; done) | 9 |
 | The business card faces | `horizontal-paper.png` | 10 |
 | The sweetness choice | plain radio buttons | 6 |
 

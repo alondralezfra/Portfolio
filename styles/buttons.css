@@ -6,6 +6,7 @@
   min-height: 40px;
   padding: 0.4rem 1rem;
   font: inherit;
+  font-family: var(--font-title); /* a button keeps its own font even on a handwritten paper */
   font-weight: 700;
   text-decoration: none;
   color: var(--color-on-accent);

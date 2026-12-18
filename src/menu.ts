@@ -96,24 +96,88 @@ export interface TrayPoint {
   y: number;
 }
 
-const TRAY_SPACING = 20;
-const TRAY_ROW_WIDTH = 80; // a row never spreads wider than this share of the tray
-const TRAY_ROW_Y = { one: [50], two: [32, 67] } as const;
+const TRAY_RING = { rx: 31, ry: 30 }; // how far from the middle the ring of breads is, as a share of the tray's width and height
+const TRAY_CENTRE_FROM = 6; // from this many breads on, one sits in the middle and the rest go round it
 
 /**
- * Where each bread sits on the tray: one row for up to three breads, otherwise two staggered rows (top row gets the
- * extra bread). Positions depend only on how many breads there are, so a bread never moves when others are filtered out.
+ * Where each bread sits on the tray: spread round the tray's oval like the hours of a clock, the first at the upper left
+ * and going clockwise, so the focus order is the reading order. From six breads one bread sits in the middle (the last).
+ * Positions depend only on how many breads there are, so a bread never moves when others are filtered out.
  */
 export function trayLayout(count: number): TrayPoint[] {
   if (count <= 0) return [];
-  const rowSizes = count <= 3 ? [count] : [Math.ceil(count / 2), Math.floor(count / 2)];
-  const ys = rowSizes.length === 1 ? TRAY_ROW_Y.one : TRAY_ROW_Y.two;
-  const points: TrayPoint[] = [];
-  rowSizes.forEach((size, row) => {
-    const spacing = Math.min(TRAY_SPACING, TRAY_ROW_WIDTH / size);
-    for (let i = 0; i < size; i++) {
-      points.push({ x: Math.round((50 + (i - (size - 1) / 2) * spacing) * 10) / 10, y: ys[row] ?? 50 });
-    }
+  if (count === 1) return [{ x: 50, y: 50 }];
+  const centre = count >= TRAY_CENTRE_FROM;
+  const ring = centre ? count - 1 : count;
+  // An even ring starts half a step before the top, so that no bread sits right on the rim at the top; an odd one starts at the top.
+  const start = ring % 2 === 0 ? -90 - 180 / ring : -90;
+  const round = (value: number) => Math.round(value * 10) / 10;
+  const points = Array.from({ length: ring }, (_, i) => {
+    const angle = ((start + (360 / ring) * i) * Math.PI) / 180;
+    return { x: round(50 + TRAY_RING.rx * Math.cos(angle)), y: round(50 + TRAY_RING.ry * Math.sin(angle)) };
   });
-  return points;
+  return centre ? [...points, { x: 50, y: 50 }] : points;
+}
+
+/** A rectangle in pixels. */
+export interface Box {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+/**
+ * The smallest box holding every visibly drawn pixel (alpha above 20) of RGBA image data, or null for an image with
+ * nothing drawn. Used to find where a bread or drink really is inside its drawing's empty margin.
+ */
+export function drawnBox(data: ArrayLike<number>, width: number, height: number): Box | null {
+  let minX = width;
+  let minY = height;
+  let maxX = -1;
+  let maxY = -1;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if ((data[(y * width + x) * 4 + 3] ?? 0) > 20) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  return maxX < 0 ? null : { x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1 };
+}
+
+/** The shape of the oval on the item paper, in the paper's own pixels (measured on item-oval.png). */
+export const ITEM_OVAL = { width: 202, height: 238 };
+
+/** How much of the oval's width and height the drawing may reach at most, so a little space is left all round. */
+const OVAL_FILL = 0.8;
+
+/** Where to put a drawing so it sits centred in the oval, as percentages of the oval's width and height. */
+export interface OvalFit {
+  left: number;
+  top: number;
+  /** Width of the whole image (empty margin included). */
+  width: number;
+}
+
+/**
+ * Sizes and places an image so that the part that is really drawn (`drawn`, inside an image of `image` pixels) is centred
+ * in the oval and its corners stay inside the ellipse, shrunk to OVAL_FILL, however wide, tall or padded the drawing is.
+ */
+export function fitInOval(drawn: Box, image: { width: number; height: number }, oval = ITEM_OVAL): OvalFit {
+  const a = oval.width / 2;
+  const b = oval.height / 2;
+  // A box centred in an ellipse has its corners inside it while (w/2a)² + (h/2b)² <= 1.
+  const reach = Math.hypot(drawn.width / (2 * a), drawn.height / (2 * b));
+  const scale = OVAL_FILL / reach;
+  const centreX = drawn.x + drawn.width / 2;
+  const centreY = drawn.y + drawn.height / 2;
+  return {
+    left: ((a - centreX * scale) / oval.width) * 100,
+    top: ((b - centreY * scale) / oval.height) * 100,
+    width: ((image.width * scale) / oval.width) * 100,
+  };
 }
