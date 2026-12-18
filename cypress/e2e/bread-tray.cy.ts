@@ -51,6 +51,21 @@ describe("Bread tray", () => {
     });
   });
 
+  it("uses the drawn button for the website and code links in the plain list and in the pop-up", () => {
+    cy.contains("button", "View as list").click();
+    cy.get("#panel-bread-tray .menu-list").within(() => {
+      cy.contains("a", "Visit website").should("have.class", "btn");
+      cy.contains("a", "View code").should("have.class", "btn");
+    });
+    cy.contains("button", "View as tray").click();
+    bread("Formism").click();
+    cy.get("dialog.item-dialog[open]").within(() => {
+      cy.contains("a", "Visit website").should("have.class", "btn");
+      cy.contains("a", "View code").should("have.class", "btn");
+      cy.contains("button", "Close").should("have.class", "btn");
+    });
+  });
+
   it("scrolls the oval away with the text when a long write-up is scrolled", () => {
     cy.viewport(390, 700);
     bread("OwlDB").click();

@@ -7,7 +7,7 @@
 .paper-label,
 .sign,
 .tab,
-.btn.tag,
+.btn,
 .card-face,
 .counter-settings,
 .paper-item {
@@ -20,7 +20,7 @@
 .paper-label::after,
 .sign::after,
 .tab::after,
-.btn.tag::after,
+.btn::after,
 .card-face::after,
 .counter-settings::after,
 .paper-item::after {

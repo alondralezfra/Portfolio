@@ -1,4 +1,5 @@
 import { ui } from "../ui";
+import { Button } from "./Button";
 import { Dialog } from "./Dialog";
 
 interface Props {
@@ -16,9 +17,9 @@ export function WelcomeNote({ open, onClose }: Props) {
           <p key={paragraph}>{paragraph}</p>
         ))}
         <div className="card-actions">
-          <button type="button" className="btn tag" onClick={onClose}>
+          <Button onClick={onClose}>
             {ui.welcome.close}
-          </button>
+          </Button>
         </div>
       </div>
     </Dialog>

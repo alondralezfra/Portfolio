@@ -10,6 +10,7 @@ import { sectionHeading, ui } from "./ui";
 import { SectionSettings } from "./components/SectionSettings";
 import { MenuList } from "./components/MenuList";
 import { ItemDialog } from "./components/ItemDialog";
+import { ProjectLinks } from "./components/ProjectLinks";
 import { DrinksBoard } from "./components/DrinksBoard";
 import { BreadTray } from "./components/BreadTray";
 import { OurStory } from "./components/OurStory";
@@ -93,30 +94,6 @@ export default function AppView() {
     setView(view === "art" ? "list" : "art");
   }
 
-  const projectActions = (p: Project) =>
-    (p.website || p.code) && (
-      <p className="project-actions">
-        {p.website && (
-          <a href={p.website} target="_blank" rel="noopener noreferrer" className="btn">
-            {ui.item.visitWebsite}
-            <span className="visually-hidden">
-              {" "}
-              {ui.item.for} {p.title} {ui.item.opensInNewTab}
-            </span>
-          </a>
-        )}
-        {p.code && (
-          <a href={p.code} target="_blank" rel="noopener noreferrer" className="btn secondary">
-            {ui.item.viewCode}
-            <span className="visually-hidden">
-              {" "}
-              {ui.item.for} {p.title} {ui.item.opensInNewTab}
-            </span>
-          </a>
-        )}
-      </p>
-    );
-
   return (
     <>
       <WelcomeNote open={welcome === "show"} onClose={() => setWelcome("seen")} />
@@ -135,7 +112,7 @@ export default function AppView() {
           <section role="tabpanel" className="panel" id="panel-bread-tray" aria-labelledby="tab-bread-tray" inert={activeId !== "bread-tray"}>
             <h2 className="visually-hidden">{sectionHeading("bread-tray")}</h2>
             {view === "list" ? (
-              <MenuList items={state.projects} level={level} actions={projectActions} />
+              <MenuList items={state.projects} level={level} actions={(project) => <ProjectLinks project={project} />} />
             ) : (
               <>
                 <BreadTray items={state.projects} onOpen={setOpenProject} />
@@ -143,7 +120,7 @@ export default function AppView() {
                   item={openProject}
                   level={level}
                   drawing={openProject ? art.bread(openProject.id) : undefined}
-                  actions={openProject && projectActions(openProject)}
+                  actions={openProject && <ProjectLinks project={openProject} />}
                   onClose={() => setOpenProject(null)}
                 />
               </>

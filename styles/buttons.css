@@ -1,53 +1,40 @@
 /*
   Buttons and links styled as buttons
 */
+/*
+  The cafe's one button (the Button component): the drawn button with its text on it. Every button and button-like link on
+  the site is this, so a change here changes them all.
+*/
 .btn {
   display: inline-block;
   min-height: 40px;
-  padding: 0.4rem 1rem;
-  font: inherit;
-  font-family: var(--font-title); /* a button keeps its own font even on a handwritten paper */
-  font-weight: 700;
-  text-decoration: none;
-  color: var(--color-on-accent);
-  background: var(--color-marigold);
-  border: 2px solid var(--color-marigold);
-  border-radius: var(--radius);
-  cursor: pointer;
-}
-
-/* A button as a slim paper tag with handwriting, for the controls that belong to the cafe rather than to the page. */
-.btn.tag {
   padding: 0.4rem 1.5rem 0.5rem;
-  font-family: var(--font-title);
+  font-family: var(--font-title); /* a button keeps its own font even on a handwritten paper */
   font-size: 1.05rem;
   font-weight: 600;
   line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
   color: var(--color-text);
   background: none;
   border: 0;
+  cursor: pointer;
   transition: transform 0.15s ease;
 }
 
-.btn.tag::after {
+.btn::after {
   background-image: var(--art-tag);
 }
 
-/* A smaller tag, for a button that has to fit beside text. */
-.btn.tag.small {
+/* A smaller button, for one that has to fit beside text. */
+.btn.small {
   padding: 0.25rem 1rem 0.35rem;
   font-size: 0.9rem;
 }
 
-.btn.tag:hover,
-.btn.tag:focus-visible {
+.btn:hover,
+.btn:focus-visible {
   transform: rotate(-2deg) scale(1.05);
-}
-
-.btn.secondary {
-  color: var(--color-text);
-  background: transparent;
-  border-color: var(--color-border);
 }
 
 .btn:disabled {

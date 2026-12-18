@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { Level, MenuItem } from "../menu";
 import { ui } from "../ui";
+import { Button } from "./Button";
 import { Dialog } from "./Dialog";
 import { MenuItemCard } from "./MenuItemCard";
 import { useOvalFit } from "../useOvalFit";
@@ -40,9 +41,7 @@ export function ItemDialog({ item, level, eyebrow, drawing, actions, onClose }: 
               <MenuItemCard item={item} level={level} eyebrow={eyebrow} actions={actions} />
             </div>
             <div className="card-actions">
-              <button type="button" className="btn" onClick={onClose}>
-                {ui.item.close}
-              </button>
+              <Button onClick={onClose}>{ui.item.close}</Button>
             </div>
           </div>
         </div>

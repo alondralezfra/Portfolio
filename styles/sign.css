@@ -30,7 +30,7 @@
 
 [data-theme="dark"] .sign::after,
 [data-theme="dark"] .tab::after,
-[data-theme="dark"] .btn.tag::after {
+[data-theme="dark"] .btn::after {
   filter: brightness(0.4);
 }
 

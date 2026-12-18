@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Contact } from "../model";
 import { ui } from "../ui";
+import { Button } from "./Button";
 import { Dialog } from "./Dialog";
 
 interface Props {
@@ -36,9 +37,9 @@ export function BusinessCard({ contact }: Props) {
 
   return (
     <>
-      <button type="button" className="btn tag" onClick={open}>
+      <Button onClick={open}>
         {ui.card.open}
-      </button>
+      </Button>
       <Dialog open={isOpen} onClose={close} className="card-dialog" label={ui.card.label}>
         <div className="card" data-flipped={flipped}>
           <div inert={flipped} className="card-face card-front">
@@ -52,9 +53,9 @@ export function BusinessCard({ contact }: Props) {
             <ul className="card-links">
               <li>
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>{" "}
-                <button type="button" className="btn tag small" onClick={copyEmail}>
+                <Button small onClick={copyEmail}>
                   {ui.card.copyEmail}
-                </button>
+                </Button>
               </li>
               <li>
                 <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">
@@ -76,13 +77,13 @@ export function BusinessCard({ contact }: Props) {
           </div>
         </div>
         <div className="card-actions">
-          <button type="button" className="btn tag" onClick={() => setFlipped((f) => !f)}>
+          <Button onClick={() => setFlipped((f) => !f)}>
             {ui.card.flip}
             <span className="visually-hidden"> {flipped ? ui.card.flipToFront : ui.card.flipToBack}</span>
-          </button>
-          <button type="button" className="btn tag" onClick={close}>
+          </Button>
+          <Button onClick={close}>
             {ui.card.close}
-          </button>
+          </Button>
         </div>
       </Dialog>
     </>

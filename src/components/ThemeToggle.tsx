@@ -3,6 +3,7 @@ import { parseTheme } from "../menu";
 import { STORAGE_KEYS } from "../storage";
 import { ui } from "../ui";
 import { useStoredChoice } from "../useStoredChoice";
+import { Button } from "./Button";
 
 /** Button that switches between the light and dark theme. Light is the default; the choice is remembered. */
 export function ThemeToggle() {
@@ -14,8 +15,8 @@ export function ThemeToggle() {
   }, [theme]);
 
   return (
-    <button type="button" className="btn tag" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+    <Button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
       {theme === "dark" ? ui.theme.toLight : ui.theme.toDark}
-    </button>
+    </Button>
   );
 }

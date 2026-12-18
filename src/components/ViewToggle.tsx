@@ -1,5 +1,6 @@
 import type { ArtKey, View } from "../menu";
 import { ui } from "../ui";
+import { Button } from "./Button";
 
 interface Props {
   view: View;
@@ -12,8 +13,8 @@ interface Props {
 /** Button that swaps the illustrated view for the plain list and back. */
 export function ViewToggle({ view, onToggle, art, disabled }: Props) {
   return (
-    <button type="button" className="btn tag" onClick={onToggle} disabled={disabled}>
+    <Button onClick={onToggle} disabled={disabled}>
       {view === "art" ? ui.settings.viewAsList : ui.settings.viewAsArt[art]}
-    </button>
+    </Button>
   );
 }
