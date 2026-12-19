@@ -11,3 +11,7 @@ dist/
 
 # Backup files left by drawing programs and editors
 *~
+
+# Local environment files (nothing in this site reads one; never commit secrets)
+.env
+.env.*

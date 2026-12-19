@@ -24,8 +24,10 @@ src/
 ├── ui.ts             typed page text (every label and heading, from data/ui.json)
 ├── art.ts            finds the drawing for a project or job by its id
 ├── menu.ts           pure logic: levels, tray layout, sections, view and theme (unit tested)
-├── components/       Tabs, SectionSettings, SweetnessPicker, ViewToggle, MenuList, MenuItemCard, BreadTray,
-│                     DrinksBoard, ItemDialog, Dialog, BusinessCard, WelcomeNote, ThemeToggle, OurStory
+├── useOvalFit.ts     measures a drawing so the pop-up can centre it in its oval
+├── components/       Button (the one button), ProjectLinks, Tabs, SectionSettings, SweetnessPicker, ViewToggle,
+│                     MenuList, MenuItemCard, BreadTray, DrinksBoard, ItemDialog, Dialog, BusinessCard,
+│                     WelcomeNote, ThemeToggle, OurStory
 ├── data/             projects.json, experiences.json, story.json, contact.json, ui.json (page text)
 ├── assets/art/       the drawings (breads/ and drinks/ are named after their project and job ids)
 └── content.test.ts   checks that data, drawings, photos and the art map stay in step
