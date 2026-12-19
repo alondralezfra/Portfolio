@@ -51,6 +51,11 @@
     ],
     "close": "Come on in"
   },
+  "error": {
+    "title": "Oops, something went wrong",
+    "body": "The page hit a snag and could not be shown. Reloading usually fixes it.",
+    "reload": "Reload the page"
+  },
   "item": {
     "ingredients": "Ingredients",
     "close": "Close",

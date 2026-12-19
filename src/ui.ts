@@ -31,6 +31,7 @@ export interface Ui {
     github: string;
   };
   welcome: { label: string; title: string; body: string[]; close: string };
+  error: { title: string; body: string; reload: string };
   item: {
     ingredients: string;
     close: string;
