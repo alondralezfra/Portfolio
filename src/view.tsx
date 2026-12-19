@@ -9,6 +9,7 @@ import { Tabs } from "./components/Tabs";
 import { sectionHeading, ui } from "./ui";
 import { SectionSettings } from "./components/SectionSettings";
 import { MenuList } from "./components/MenuList";
+import { ErrorBoundary } from "./components/ErrorBoundary";
 import { ItemDialog } from "./components/ItemDialog";
 import { ProjectLinks } from "./components/ProjectLinks";
 import { DrinksBoard } from "./components/DrinksBoard";
@@ -30,8 +31,16 @@ function tabFromHash(): string {
   return TABS.some((tab) => tab.id === id) ? id : "bread-tray";
 }
 
-/** Renders the application view. */
+/** Renders the application view. If the page throws, visitors get a friendly note instead of a blank screen. */
 export default function AppView() {
+  return (
+    <ErrorBoundary>
+      <Page />
+    </ErrorBoundary>
+  );
+}
+
+function Page() {
   const state = useMemo(() => model.getState(), []);
   const [activeId, setActiveId] = useState(tabFromHash);
   const [level, setLevel] = useState<Level>("medium");
