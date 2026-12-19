@@ -10,22 +10,19 @@
   --color-marigold: #b8470b;
   --color-rosa: #b0185f;
   --color-talavera: #1f4e8c;
-  --color-on-accent: #ffffff;
   --color-border: #c9a97c;
   --color-focus: #1f4e8c;
   /* The wall colour of the background art, shown wherever the drawing does not reach. */
   --color-wall: #efb8cd;
   --color-band: #ff8bb8;
-  --paper-warmth: saturate(1.9) hue-rotate(-8deg) brightness(1.05);
   /* Near-black pen line used for the outlines around photos, matching the hand-drawn art. Decorative, not text. */
   --color-ink: #14100e;
 
   --radius: 14px;
-  /* Fredoka: rounded and friendly for headings, tabs and buttons. Pacifico: the retro cafe-sign script, for the sign only. Caveat: handwriting on the papers. */
-  --font-title: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
-  --font-display: "Pacifico", "Brush Script MT", cursive;
-  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
-  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  /* The cafe's three fonts. Fraunces: headings, tabs, buttons and all plain text. Playfair Display: the sign only. Patrick Hand: handwriting on the papers. */
+  --font-title: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-hand: "Patrick Hand", "Segoe Print", "Bradley Hand", cursive;
 }
 
 /* Dark mode is chosen with the header button (data-theme on <html>), never by the visitor's system setting. */
@@ -37,7 +34,6 @@
   --color-marigold: #f2a35c;
   --color-rosa: #ff8fc0;
   --color-talavera: #8db8f2;
-  --color-on-accent: #241510;
   --color-border: #7a5a44;
   --color-focus: #8db8f2;
 }

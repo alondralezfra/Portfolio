@@ -47,8 +47,86 @@
   margin: 0 0 0.5rem;
 }
 
+/*
+  A project or job opens on the drawn paper (item-paper.png). The paper keeps its own proportions, so the oval at the top
+  left stays an oval; the drawing sits in the oval and the text wraps around it, scrolling inside the paper when it is long.
+  The oval (its ring is item-oval.png) is the first thing in the scrolling text, so when the text scrolls the oval and the
+  drawing scroll away with it, as if the paper were very tall. The numbers below are measured on the drawing (690 by 894):
+  the text area is the inner frame, 9% in from the sides and 7% from the top and bottom, and the oval sits 22px right of
+  and 31px below that corner of it.
+*/
 .item-dialog {
-  width: min(92vw, 40rem);
-  max-height: 90vh;
+  width: min(92vw, 40rem, calc(86vh * 690 / 894));
+  padding: 0;
+  overflow: visible;
+  background: none;
+  border: 0;
+}
+
+.paper-item {
+  aspect-ratio: 690 / 894;
+}
+
+.paper-item::after {
+  background-image: var(--art-item);
+}
+
+.item-oval {
+  position: absolute;
+  top: 3.96%; /* of the text area's height */
+  left: 3.87%; /* of its width */
+  width: 35.7%;
+  aspect-ratio: 202 / 238;
+  z-index: 1; /* above the text, which only has an empty gap here */
+}
+
+.item-oval::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--art-item-oval) 0 0 / 100% 100% no-repeat;
+}
+
+[data-theme="dark"] .item-oval::before {
+  filter: brightness(0.4);
+}
+
+/* The drawing is sized and placed by useOvalFit, so it sits centred inside the oval with a little space all round. */
+.item-oval img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+[data-theme="dark"] .item-oval img {
+  filter: brightness(0.75);
+}
+
+.item-body {
+  position: absolute;
+  inset: 7% 9%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.item-scroll {
+  position: relative;
+  font-family: var(--font-hand); /* the text on the paper is handwriting, like the other papers (titles stay Fraunces) */
+  font-size: 1.2rem; /* the oval is placed inside it, so it scrolls with the text */
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  padding-right: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+/* Reserves the oval's space with some room to spare (the oval's centre is the centre of this box) and bends the text around it. */
+.item-oval-gap {
+  float: left;
+  width: 44%;
+  aspect-ratio: 0.81;
+  shape-outside: ellipse(50% 50% at 50% 50%);
+  shape-margin: 1rem;
 }

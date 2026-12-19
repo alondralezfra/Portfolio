@@ -10,11 +10,13 @@ import { sectionHeading, ui } from "./ui";
 import { SectionSettings } from "./components/SectionSettings";
 import { MenuList } from "./components/MenuList";
 import { ItemDialog } from "./components/ItemDialog";
+import { ProjectLinks } from "./components/ProjectLinks";
 import { DrinksBoard } from "./components/DrinksBoard";
 import { BreadTray } from "./components/BreadTray";
 import { OurStory } from "./components/OurStory";
 import { WelcomeNote } from "./components/WelcomeNote";
 import { BusinessCard } from "./components/BusinessCard";
+import { art } from "./art";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { CounterHandle } from "./components/CounterHandle";
 import { SlideEdges } from "./components/SlideEdges";
@@ -92,30 +94,6 @@ export default function AppView() {
     setView(view === "art" ? "list" : "art");
   }
 
-  const projectActions = (p: Project) =>
-    (p.website || p.code) && (
-      <p className="project-actions">
-        {p.website && (
-          <a href={p.website} target="_blank" rel="noopener noreferrer" className="btn">
-            {ui.item.visitWebsite}
-            <span className="visually-hidden">
-              {" "}
-              {ui.item.for} {p.title} {ui.item.opensInNewTab}
-            </span>
-          </a>
-        )}
-        {p.code && (
-          <a href={p.code} target="_blank" rel="noopener noreferrer" className="btn secondary">
-            {ui.item.viewCode}
-            <span className="visually-hidden">
-              {" "}
-              {ui.item.for} {p.title} {ui.item.opensInNewTab}
-            </span>
-          </a>
-        )}
-      </p>
-    );
-
   return (
     <>
       <WelcomeNote open={welcome === "show"} onClose={() => setWelcome("seen")} />
@@ -125,7 +103,6 @@ export default function AppView() {
       <a href="#main" className="skip-link">{ui.page.skipLink}</a>
       <header className="site-header">
         <div className="sign" ref={signRef}>
-          {/* TODO(art): replace the paper with the drawn "Cafe Alondra Franco" sign. */}
           <h1 data-testid="title">{ui.title}</h1>
         </div>
       </header>
@@ -135,14 +112,15 @@ export default function AppView() {
           <section role="tabpanel" className="panel" id="panel-bread-tray" aria-labelledby="tab-bread-tray" inert={activeId !== "bread-tray"}>
             <h2 className="visually-hidden">{sectionHeading("bread-tray")}</h2>
             {view === "list" ? (
-              <MenuList items={state.projects} level={level} actions={projectActions} />
+              <MenuList items={state.projects} level={level} actions={(project) => <ProjectLinks project={project} />} />
             ) : (
               <>
                 <BreadTray items={state.projects} onOpen={setOpenProject} />
                 <ItemDialog
                   item={openProject}
                   level={level}
-                  actions={openProject && projectActions(openProject)}
+                  drawing={openProject ? art.bread(openProject.id) : undefined}
+                  actions={openProject && <ProjectLinks project={openProject} />}
                   onClose={() => setOpenProject(null)}
                 />
               </>
@@ -156,7 +134,7 @@ export default function AppView() {
             ) : (
               <>
                 <DrinksBoard items={state.experiences} onOpen={setOpenJob} />
-                <ItemDialog item={openJob} level={level} eyebrow={openJob?.company} onClose={() => setOpenJob(null)} />
+                <ItemDialog item={openJob} level={level} eyebrow={openJob?.company} drawing={openJob ? art.drink(openJob.id) : undefined} onClose={() => setOpenJob(null)} />
               </>
             )}
           </section>

@@ -36,6 +36,7 @@ describe("Drinks menu board", () => {
         cy.contains("h3", "Cloud Operations Intern");
         cy.contains(".eyebrow", "Somos Inc.");
         cy.get(".tech-list").should("exist");
+        cy.get(".item-oval img").should("be.visible");
         cy.contains("button", "Close").click();
       });
     cy.get("dialog[open]").should("not.exist");

@@ -23,14 +23,17 @@
   --art-tack-blue: url("../src/assets/art/tack-blue.png");
 
   /* The cafe's own furniture. */
-  /* TODO(art): the drawn "Cafe Alondra Franco" sign. */
-  --art-sign: url("../src/assets/art/section-header-paper.png");
-  /* TODO(art): the table-tent cards for the tabs. */
-  --art-tab: url("../src/assets/art/section-header-paper.png");
-  /* TODO(art): the tags (Get my card becomes a card stack, Dark mode a light switch; the rest may stay paper tags). */
-  --art-tag: url("../src/assets/art/section-header-paper.png");
-  /* TODO(art): the settings sign or chalkboard. */
-  --art-settings: url("../src/assets/art/horizontal-paper.png");
+  /* The drawn wooden plank the "Cafe Alondra Franco" title is written on. */
+  --art-sign: url("../src/assets/art/sign-wood.png");
+  /* The drawn button, used for the tabs and the tags of the counter (the bottom bar). */
+  --art-tab: url("../src/assets/art/tag-paper.png");
+  --art-tag: url("../src/assets/art/tag-paper.png");
+  /* The drawn paper for Sweetness and View as list. */
+  --art-settings: url("../src/assets/art/settings-paper.png");
+  /* The paper a project or job opens on: an oval at the top left holds the drawing, the text fills the rest. */
+  --art-item: url("../src/assets/art/item-paper.png");
+  /* The pink ring of the oval is its own drawing, so it can scroll away with the text instead of staying on the paper. */
+  --art-item-oval: url("../src/assets/art/item-oval.png");
   /* TODO(art): the business card, front and back. */
   --art-card-face: url("../src/assets/art/horizontal-paper.png");
 }

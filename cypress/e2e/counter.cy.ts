@@ -121,3 +121,18 @@ describe("The arrows at the sides", () => {
     cy.get(".slide-edge-right").should("have.attr", "tabindex", "-1").and("have.attr", "aria-hidden", "true");
   });
 });
+
+describe("The tabs on the counter", () => {
+  // From 1152px wide the card, tabs, settings and light switch share one shelf; the tabs must not wrap onto a second row.
+  for (const width of [1152, 1280, 1440]) {
+    it(`stay on one row at ${width}px wide`, () => {
+      cy.viewport(width, 800);
+      cy.visit("/");
+      cy.get(".tab").should("have.length", 3).then(($tabs) => {
+        const bottoms = [...$tabs].map((tab) => Math.round(tab.getBoundingClientRect().bottom));
+        // The tab in front is raised a little, so compare with some slack; a second row would be 50px or more lower.
+        expect(Math.max(...bottoms) - Math.min(...bottoms)).to.be.lessThan(12);
+      });
+    });
+  }
+});

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLevel, nearestPanelIndex, parseTheme, parseView, parseWelcome, settingsFor, swipeDirection, trayLayout } from "./menu";
+import { drawnBox, fitInOval, ITEM_OVAL, isLevel, nearestPanelIndex, parseTheme, parseView, parseWelcome, settingsFor, swipeDirection, trayLayout } from "./menu";
 
 describe("isLevel", () => {
   it("accepts only known levels", () => {
@@ -50,27 +50,41 @@ describe("trayLayout", () => {
     expect(trayLayout(1)).toEqual([{ x: 50, y: 50 }]);
   });
 
-  it("puts up to three breads in one row", () => {
-    const points = trayLayout(3);
-    expect(new Set(points.map((p) => p.y)).size).toBe(1);
-    expect(points.map((p) => p.x)).toEqual([30, 50, 70]);
+  it("puts two breads either side of the middle", () => {
+    const [left, right] = trayLayout(2);
+    expect(left!.y).toBe(right!.y);
+    expect(left!.x).toBeLessThan(50);
+    expect(right!.x).toBeGreaterThan(50);
   });
 
-  it("uses two rows from four breads, with the extra bread on top", () => {
+  it("goes round the tray clockwise from the upper left, with the last bread in the middle from six breads", () => {
     const points = trayLayout(7);
     expect(points).toHaveLength(7);
-    expect(points.filter((p) => p.y === 32)).toHaveLength(4);
-    expect(points.filter((p) => p.y === 67)).toHaveLength(3);
+    expect(points[6]).toEqual({ x: 50, y: 50 });
+    const [first, second, third] = points;
+    expect(first!.x).toBeLessThan(50);
+    expect(first!.y).toBeLessThan(50);
+    expect(second!.x).toBeGreaterThan(50);
+    expect(second!.y).toBeLessThan(50);
+    expect(third!.x).toBeGreaterThan(second!.x);
   });
 
-  it("gives every bread its own spot, inside the tray and centred", () => {
+  it("keeps five breads or fewer on the ring, none in the middle", () => {
+    for (let count = 2; count <= 5; count++) {
+      expect(trayLayout(count).some((p) => p.x === 50 && p.y === 50), `${count} breads`).toBe(false);
+    }
+  });
+
+  it("gives every bread its own spot, inside the tray and balanced around the middle", () => {
     for (let count = 1; count <= 12; count++) {
       const points = trayLayout(count);
       expect(points).toHaveLength(count);
       expect(new Set(points.map((p) => `${p.x},${p.y}`)).size).toBe(count);
       for (const p of points) {
-        expect(p.x).toBeGreaterThan(0);
-        expect(p.x).toBeLessThan(100);
+        expect(p.x).toBeGreaterThan(10);
+        expect(p.x).toBeLessThan(90);
+        expect(p.y).toBeGreaterThan(10);
+        expect(p.y).toBeLessThan(90);
       }
       expect(points.reduce((sum, p) => sum + p.x, 0) / count).toBeCloseTo(50, 0);
     }
@@ -155,5 +169,53 @@ describe("swipeDirection", () => {
     expect(swipeDirection(10, 8)).toBe("down");
     expect(swipeDirection(10, 40)).toBeNull();
     expect(swipeDirection(Number.NaN)).toBeNull();
+  });
+});
+
+describe("drawnBox", () => {
+  const image = (width: number, height: number, drawn: [number, number][]) => {
+    const data = new Uint8ClampedArray(width * height * 4);
+    for (const [x, y] of drawn) data[(y * width + x) * 4 + 3] = 255;
+    return data;
+  };
+
+  it("finds the box around what is drawn", () => {
+    expect(drawnBox(image(10, 8, [[2, 1], [6, 5]]), 10, 8)).toEqual({ x: 2, y: 1, width: 5, height: 5 });
+  });
+
+  it("is a single pixel for a single dot", () => {
+    expect(drawnBox(image(4, 4, [[3, 0]]), 4, 4)).toEqual({ x: 3, y: 0, width: 1, height: 1 });
+  });
+
+  it("ignores faint specks and returns null for an empty image", () => {
+    const data = new Uint8ClampedArray(4 * 4 * 4);
+    data[3] = 20;
+    expect(drawnBox(data, 4, 4)).toBeNull();
+  });
+});
+
+describe("fitInOval", () => {
+  /** Where the corners of the drawn part land, as a share of the ellipse's reach (1 = on the edge). */
+  const reachOf = (drawn: { x: number; y: number; width: number; height: number }, image: { width: number; height: number }) => {
+    const fit = fitInOval(drawn, image);
+    const scale = ((fit.width / 100) * ITEM_OVAL.width) / image.width;
+    const w = drawn.width * scale;
+    const h = drawn.height * scale;
+    const left = (fit.left / 100) * ITEM_OVAL.width + drawn.x * scale;
+    const top = (fit.top / 100) * ITEM_OVAL.height + drawn.y * scale;
+    const centre = { x: left + w / 2, y: top + h / 2 };
+    return { reach: Math.hypot(w / ITEM_OVAL.width, h / ITEM_OVAL.height) * 1, centre };
+  };
+
+  it.each([
+    ["a wide padded bread", { x: 30, y: 81, width: 344, height: 244 }, { width: 400, height: 400 }],
+    ["a small centred bread", { x: 103, y: 129, width: 174, height: 159 }, { width: 400, height: 400 }],
+    ["a tall drink with no padding", { x: 0, y: 0, width: 360, height: 500 }, { width: 360, height: 500 }],
+    ["a wide drink with no padding", { x: 0, y: 0, width: 500, height: 433 }, { width: 500, height: 433 }],
+  ])("keeps %s inside the oval with room to spare and centred", (_name, drawn, image) => {
+    const { reach, centre } = reachOf(drawn, image);
+    expect(reach).toBeLessThan(1);
+    expect(centre.x).toBeCloseTo(ITEM_OVAL.width / 2, 5);
+    expect(centre.y).toBeCloseTo(ITEM_OVAL.height / 2, 5);
   });
 });

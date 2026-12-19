@@ -7,9 +7,10 @@
 .paper-label,
 .sign,
 .tab,
-.btn.tag,
+.btn,
 .card-face,
-.counter-settings {
+.counter-settings,
+.paper-item {
   position: relative;
   isolation: isolate;
 }
@@ -19,9 +20,10 @@
 .paper-label::after,
 .sign::after,
 .tab::after,
-.btn.tag::after,
+.btn::after,
 .card-face::after,
-.counter-settings::after {
+.counter-settings::after,
+.paper-item::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -35,7 +37,8 @@
 [data-theme="dark"] .paper-wide::after,
 [data-theme="dark"] .paper-label::after,
 [data-theme="dark"] .card-face::after,
-[data-theme="dark"] .counter-settings::after {
+[data-theme="dark"] .counter-settings::after,
+[data-theme="dark"] .paper-item::after {
   filter: brightness(0.4);
 }
 
@@ -90,13 +93,14 @@
 .polaroid p {
   margin: 0;
   font-family: var(--font-hand);
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   line-height: 1.25;
 }
 
 .polaroid h3 {
   margin-bottom: 0.25rem;
-  font-size: 1.6rem;
+  font-size: 1.4rem;
+  font-weight: 400;
 }
 
 /* Meet the owner: the photo on a vertical paper beside the text on a wide paper. */
@@ -127,8 +131,8 @@
 .paper-wide p {
   margin: 0 0 0.75rem;
   font-family: var(--font-hand);
-  font-size: 1.4rem;
-  font-weight: 500;
+  font-size: 1.25rem;
+  font-weight: 400;
   line-height: 1.3;
 }
 
