@@ -9,6 +9,7 @@
 - Wrapped the tab bar in a labelled `nav` landmark (axe accessibility fix) and made the accessibility test print each violation in the log.
 - Added the cafe company card: a header button opens a flippable dialog with email (with copy button), LinkedIn and GitHub.
 - Synced details with the resume: job title "Full-Stack Engineer", OwlDB dates Aug-Oct 2025, OrionTrading pagination and filtering.
+- Cleanup: removed the tracked `.env` (nothing read it; `.env` files are now git-ignored), deleted the unused console logger, squeezed the sign drawing from 323 KB to 21 KB without a visible change, brought the spec, art checklist and README up to date, and recorded the one-button and three-fonts choices (decision 0007).
 - Added the real Our Story photos (owner, dancing, euphonium, guitar and four loose photos) under `public/images/story/`, resized to at most 1200px.
 - Renamed the Dance 360 project to Formism and linked its live site, https://formism.app/, and its renamed code repository.
 - Our Story is now a drawn corkboard: the board art sits behind the content, notes are pinned with tacks and photos with tape or tacks (decorative CSS layers, dimmed in dark mode). Art lives in `src/assets/art/`.
