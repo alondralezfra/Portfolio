@@ -20,7 +20,7 @@
 
   --radius: 14px;
   /* The cafe's three fonts. Fraunces: headings, tabs, buttons and all plain text. Playfair Display: the sign only. Patrick Hand: handwriting on the papers. */
-  --font-title: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-title: "Fraunces Variable", Georgia, "Times New Roman", serif;
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-hand: "Patrick Hand", "Segoe Print", "Bradley Hand", cursive;
 }

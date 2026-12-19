@@ -1,11 +1,13 @@
 /*
   Fonts
 */
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Patrick+Hand&family=Playfair+Display:wght@600;700&display=swap");
+@import "@fontsource-variable/fraunces/full.css"; /* headings, buttons and plain text (all of the font's axes: weight, softness, optical size) */
+@import "@fontsource/playfair-display/700.css"; /* the sign */
+@import "@fontsource/patrick-hand/400.css"; /* handwriting on the papers */
 
 /*
   The stylesheet is split by area, in this order (the order matters: later rules override earlier ones).
-  The remote font above has to stay first.
+  The font imports above have to stay first.
 */
 @import "./tokens.css";
 @import "./art.css";
