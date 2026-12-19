@@ -20,7 +20,7 @@ Ordered by how much of the site they change. "Stand-in" is what is shown until t
 | # | Drawing | Where it goes | Suggested file(s) and size | Stand-in today |
 |---|---|---|---|---|
 | 2 | **Long background scene** | The wall behind everything; moves exactly as far as the sections do. | `background.webp`, as wide as 3 screens (for example 3 x 16000 x 10000), same height as now. Optional: a far layer (wall, windows) and a near layer (counter, plants) | The current drawing repeated sideways |
-| 4 | **Counter** | The strip fixed along the bottom of the screen that everything else stands on. | `counter.png`, wide and repeatable sideways, about 2400 x 300 | A flat tan strip with a dark top edge |
+| 4 | **Counter** | The strip fixed along the bottom of the screen that everything else stands on. | `counter.png`, wide and repeatable sideways, about 2400 x 300 | The wooden sign's plank, lightened |
 | 11 | **Counter handle** (arrow tab) | The little tab on the counter's top edge that tucks the counter away and brings it back. An arrow that can point down (hide) and up (show). | `counter-handle.png`, about 300 x 160; the arrow can be drawn once and flipped | A tab with an arrow made of CSS |
 | 12 | **Side arrows** | Small arrows at the left and right edges that go to the neighbouring section. | `arrow-right.png` (it is flipped for the left), about 200 x 200 | A round button with an arrow made of CSS |
 

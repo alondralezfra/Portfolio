@@ -9,6 +9,10 @@ describe("The counter handle", () => {
     counter().should("be.visible");
   });
 
+  it("is the wooden plank, washed lighter with the theme's counter colour", () => {
+    counter().should("have.css", "background-image").and("match", /sign-wood/).and("match", /linear-gradient/);
+  });
+
   it("tucks the counter away and brings it back with a click", () => {
     counter().should("have.attr", "data-hidden", "false");
     handle().should("have.attr", "aria-label", "Hide the counter").and("have.attr", "aria-expanded", "true").click();
