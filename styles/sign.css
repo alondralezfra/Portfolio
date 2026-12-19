@@ -1,6 +1,6 @@
 /*
-  The cafe's own furniture. Everything here is a stand-in made from existing drawings until the real pieces are drawn
-  (see the TODO(art) notes in the view): the sign, the counter and the tabs, and the tags on it (card stack, light switch).
+  The cafe's own furniture: the sign, and the dimming of the drawn pieces in dark mode. The counter is a stand-in (a plain
+  strip, see the TODO(art) notes in the view) until it is drawn.
 */
 .site-header {
   padding: 1.25rem 0 0.25rem;
@@ -32,6 +32,12 @@
 [data-theme="dark"] .tab::after,
 [data-theme="dark"] .btn::after {
   filter: brightness(0.4);
+}
+
+/* The small objects on the counter are dimmed less, or they would disappear into the dark counter. */
+[data-theme="dark"] .picture-btn-art,
+[data-theme="dark"] .sugar-cube {
+  filter: brightness(0.7);
 }
 
 .sign h1 {

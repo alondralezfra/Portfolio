@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { LEVELS, isLevel, type Level } from "../menu";
+import { LEVELS, cubesFor, isLevel, type Level } from "../menu";
 import { ui } from "../ui";
 
 interface Props {
@@ -9,7 +9,10 @@ interface Props {
   disabled?: boolean | undefined;
 }
 
-/** "Sweetness": how much detail each dish shows. A radio group, so it works by keyboard and screen reader. */
+/**
+ * "Sweetness": how much detail each dish shows, drawn as one, two or three sugar cubes. Still a radio group (the radio itself
+ * is hidden behind the cubes), so it works by keyboard and screen reader.
+ */
 export function SweetnessPicker({ value, onChange, disabled }: Props) {
   const name = useId(); // each picker is its own radio group; they share one value through the parent
   return (
@@ -22,6 +25,7 @@ export function SweetnessPicker({ value, onChange, disabled }: Props) {
         {LEVELS.map((level) => (
           <label key={level} className="sweetness-option">
             <input
+              className="visually-hidden"
               type="radio"
               name={name}
               value={level}
@@ -30,7 +34,12 @@ export function SweetnessPicker({ value, onChange, disabled }: Props) {
                 if (isLevel(event.target.value)) onChange(event.target.value);
               }}
             />
-            <span>
+            <span className="sugar-cubes" aria-hidden="true">
+              {Array.from({ length: cubesFor(level) }, (_, i) => (
+                <span key={i} className="sugar-cube" />
+              ))}
+            </span>
+            <span className="sweetness-name">
               <strong>{ui.sweetness.levels[level].name}</strong>
               <small className="visually-hidden"> {ui.sweetness.levels[level].hint}</small>
             </span>

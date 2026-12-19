@@ -13,6 +13,16 @@ describe("Theme", () => {
     cy.contains("button", "Dark mode").should("be.visible");
   });
 
+  it("shows the light switch up in light mode and down in dark mode", () => {
+    const switchArt = () => cy.contains("button", /Dark mode|Light mode/).find(".picture-btn-art");
+    cy.visit("/");
+    switchArt().should("have.css", "background-image").and("match", /light-switch-on/);
+    cy.contains("button", "Dark mode").click();
+    switchArt().should("have.css", "background-image").and("match", /light-switch-off/);
+    cy.contains("button", "Light mode").click();
+    switchArt().should("have.css", "background-image").and("match", /light-switch-on/);
+  });
+
   it("switches to dark with the header button, and back", () => {
     cy.visit("/");
     cy.contains("button", "Dark mode").click();

@@ -16,6 +16,10 @@ describe("business card", () => {
     cy.contains("button", "Get my card").should("have.focus");
   });
 
+  it("is the stack of business cards on the counter, named by its caption", () => {
+    cy.contains("button", "Get my card").find(".picture-btn-art").should("have.css", "background-image").and("match", /business-card-stack/);
+  });
+
   it("closes with Escape", () => {
     openCard();
     // A dialog is not typeable itself; the key press goes to a focused control and bubbles up to it.
@@ -38,6 +42,39 @@ describe("business card", () => {
     emulateMedia({ motion: "reduce" });
     cy.get(".card-front").should(($face) => {
       expect(getComputedStyle($face[0]!).transitionDuration).to.not.contain("0.6s");
+    });
+  });
+
+  it("puts the name at the top of the front, in the sign's font", () => {
+    openCard();
+    cy.get(".card-front").then(($face) => {
+      const face = $face[0]!.getBoundingClientRect();
+      cy.get(".card-front h2").should(($name) => {
+        const name = $name[0]!.getBoundingClientRect();
+        expect(name.bottom, "the name is in the top third").to.be.lessThan(face.top + face.height / 3);
+        expect(name.left + name.width / 2, "centred").to.be.closeTo(face.left + face.width / 2, 2);
+        expect(getComputedStyle($name[0]!).fontFamily).to.contain("Playfair Display");
+        expect(getComputedStyle($name[0]!).fontWeight).to.eq("700");
+      });
+    });
+  });
+
+  it("keeps everything on the back to the right of the shaded half circle, right-aligned", () => {
+    openCard();
+    cy.contains("dialog button", "Flip card").click();
+    cy.contains("dialog a", "LinkedIn").should("be.visible");
+    cy.get(".card-back").should(($face) => {
+      const face = $face[0]!.getBoundingClientRect();
+      const text = $face[0]!.querySelectorAll("h2, a, button, [role=status]");
+      expect(text.length).to.be.greaterThan(4);
+      for (const el of text) {
+        const box = el.getBoundingClientRect();
+        if (box.width === 0) continue; // the status line is empty until something is copied
+        // The half circle is widest (about 22% of the card) at the top and bottom corners; nothing may reach into it.
+        expect(box.left, `${el.textContent} starts right of the half circle`).to.be.greaterThan(face.left + face.width * 0.25);
+        expect(box.right, `${el.textContent} stays on the card`).to.be.at.most(face.right);
+      }
+      expect(getComputedStyle($face[0]!).textAlign).to.eq("right");
     });
   });
 

@@ -4,7 +4,8 @@
   as the taller face and never changes size when flipped. The face turned away is inert (out of the tab order and the
   accessibility tree) and, once it is edge-on halfway through the flip, invisible. With reduced motion the transitions are
   off (see the end of this file) and the flip is an instant swap.
-  TODO(art): the paper is a stand-in until the real business card is drawn.
+  The faces are the drawn business card: the front has the latte in a circle, the back a shaded half circle on its left that
+  no text may touch (its text is right-aligned, with the left of the card left empty). The text is light, on the brown card.
 */
 .card {
   display: grid;
@@ -13,13 +14,25 @@
 
 .card-face {
   grid-area: 1 / 1;
-  padding: 2.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 3 / 2; /* the drawing's shape; a face with more text than fits simply grows */
+  color: var(--color-bg); /* the drawn card is brown, so the text on it is light */
   backface-visibility: hidden;
   transition: transform 0.6s ease, visibility 0s;
 }
 
-.card-face::after {
-  background-image: var(--art-card-face);
+/* In dark mode the drawing is dimmed much darker, and the text colour is already light. */
+[data-theme="dark"] .card-face {
+  color: var(--color-text);
+}
+
+.card-front::after {
+  background-image: var(--art-card-front);
+}
+
+.card-back::after {
+  background-image: var(--art-card-back);
 }
 
 .card-face[inert] {
@@ -39,26 +52,72 @@
   transform: rotateY(0deg);
 }
 
-.card h2 {
-  margin: 0.25rem 0;
+/* Front: the name at the top, in the sign's font, above the latte; the role and tagline under it. */
+.card-front {
+  align-items: center;
+  padding: 3% 22% 5%;
+  text-align: center;
+}
+
+.card-front h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 5.6vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: color-mix(in srgb, var(--color-bg) 88%, transparent); /* faded a little, like the paint on the sign */
+}
+
+[data-theme="dark"] .card-front h2 {
+  color: color-mix(in srgb, var(--color-text) 88%, transparent);
+}
+
+.card-front-details {
+  margin-top: auto; /* under the latte, at the bottom of the card */
+}
+
+.card-front p {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(0.95rem, 3.3vw, 1.2rem);
+  line-height: 1.2;
 }
 
 .card-role {
-  margin: 0;
-  font-weight: 700;
-  color: var(--color-rosa);
+  font-size: clamp(1.05rem, 3.8vw, 1.35rem);
+}
+
+/* Back: everything sits to the right of the shaded half circle (its widest part is about a quarter of the card). */
+.card-back {
+  align-items: flex-end;
+  justify-content: center;
+  padding: 5% 7% 5% 27%;
+  text-align: right;
+}
+
+.card-back h2 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.15rem, 4.6vw, 1.6rem);
+}
+
+.card-back a {
+  color: inherit; /* the usual link blue would not read on the brown card; the underline says it is a link */
+  font-family: var(--font-hand);
+  font-size: clamp(1rem, 3.6vw, 1.3rem);
+  overflow-wrap: anywhere;
 }
 
 .card-links li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 0.25rem 0.75rem;
 }
 
 .card-links {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.5rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -66,7 +125,8 @@
 
 .card-status {
   min-height: 1.5rem;
-  margin: 0.5rem 0 0;
+  margin: 0.25rem 0 0;
+  font-family: var(--font-hand);
 }
 
 .card-actions {

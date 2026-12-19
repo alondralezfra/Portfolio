@@ -1,10 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { drawnBox, fitInOval, ITEM_OVAL, isLevel, nearestPanelIndex, parseTheme, parseView, parseWelcome, settingsFor, swipeDirection, trayLayout } from "./menu";
+import { cubesFor, drawnBox, fitInOval, ITEM_OVAL, isLevel, LEVELS, nearestPanelIndex, parseTheme, parseView, parseWelcome, settingsFor, swipeDirection, trayLayout } from "./menu";
 
 describe("isLevel", () => {
   it("accepts only known levels", () => {
     expect(isLevel("deep")).toBe(true);
     expect(isLevel("extra")).toBe(false);
+  });
+});
+
+describe("cubesFor", () => {
+  it("is one cube for light, two for medium and three for deep", () => {
+    expect(LEVELS.map(cubesFor)).toEqual([1, 2, 3]);
   });
 });
 

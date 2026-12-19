@@ -149,7 +149,7 @@
   }
 
   .counter .tab {
-    padding-inline: 1rem;
+    padding-inline: 1.5rem 1rem;
   }
 
   .counter .counter-settings {
@@ -171,6 +171,17 @@
     gap: 0;
   }
 
+  /* One option per row here: the cubes on the left (in a column of the same width, so the names line up), the name after them. */
+  .counter-settings .sweetness-option {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .counter-settings .sugar-cubes {
+    justify-content: flex-start;
+    width: 4.1rem;
+  }
+
   /* The label and its explanation sit one above the other, centred beside the three rows. */
   .counter-settings .sweetness legend {
     padding-top: 1.4rem;
@@ -189,14 +200,20 @@
   gap: 0.5rem 0.75rem;
 }
 
+/*
+  Each tab is a table-tent card standing on the counter. Its drawing is wider than the text, with the folded-back side on the
+  left, so the text sits a little right of the middle. The text is dark on the tan card (the cocoa text colour is just under
+  AA on it); in dark mode the card is dimmed and the text is light.
+*/
 .tab {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-height: 48px;
-  padding: 0.35rem 1.5rem 0.45rem;
+  justify-content: center;
+  min-height: 4rem;
+  padding: 0.5rem 1.25rem 0.6rem 1.75rem;
   font: inherit;
-  color: var(--color-text);
+  color: var(--color-ink);
   background: none;
   border: 0;
   cursor: pointer;
@@ -205,6 +222,10 @@
 
 .tab::after {
   background-image: var(--art-tab);
+}
+
+[data-theme="dark"] .tab {
+  color: var(--color-text);
 }
 
 /* The tab for the section in front is raised and underlined, so it never depends on colour alone. */
@@ -226,4 +247,79 @@
 
 .tab-hint {
   font-size: 0.8125rem;
+}
+
+/* A phone has room for three tent cards in a row only if they are a little smaller. */
+@media (max-width: 36rem) {
+  .tab-bar {
+    gap: 0.5rem 0.25rem;
+  }
+
+  .tab {
+    min-height: 3.5rem;
+    padding-inline: 1.1rem 0.4rem;
+  }
+
+  .tab-label {
+    font-size: 1rem;
+  }
+
+  .tab-hint {
+    font-size: 0.75rem;
+  }
+}
+
+/*
+  The little objects on the counter that are buttons (the stack of cards, the light switch): the drawing with its caption
+  under it. The drawing is decorative (aria-hidden); the caption names the button.
+*/
+.picture-btn {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  min-height: 40px;
+  padding: 0.1rem 0.5rem;
+  font-family: var(--font-title);
+  color: var(--color-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.picture-btn:hover,
+.picture-btn:focus-visible {
+  transform: rotate(-2deg) scale(1.05);
+}
+
+.picture-btn-art {
+  width: 2.75rem;
+  height: 2.5rem;
+  background: center / contain no-repeat;
+}
+
+.picture-btn-art[data-picture="card-stack"] {
+  width: 3.6rem;
+  height: 3.3rem;
+  background-image: var(--art-card-stack);
+}
+
+.picture-btn-art[data-picture="switch-on"],
+.picture-btn-art[data-picture="switch-off"] {
+  width: 3.2rem;
+  height: 3.6rem;
+}
+
+.picture-btn-art[data-picture="switch-on"] {
+  background-image: var(--art-switch-on);
+}
+
+.picture-btn-art[data-picture="switch-off"] {
+  background-image: var(--art-switch-off);
+}
+
+.picture-btn-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.1;
 }
