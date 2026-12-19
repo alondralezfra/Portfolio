@@ -20,6 +20,7 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-title);
+  font-variation-settings: "SOFT" 100; /* Fraunces at its softest, rounded like a bakery label; other fonts ignore it */
   font-size: 1.0625rem;
   line-height: 1.6;
 }
