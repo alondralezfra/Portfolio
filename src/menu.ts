@@ -17,6 +17,11 @@ export function isLevel(value: string): value is Level {
   return (LEVELS as readonly string[]).includes(value);
 }
 
+/** How many sugar cubes a sweetness level is drawn with: one for the lightest, one more for each level after it. */
+export function cubesFor(level: Level): number {
+  return LEVELS.indexOf(level) + 1;
+}
+
 /**
  * Which section is in front in the sliding strip: the one whose centre is closest to the given point (the centre of what
  * the visitor sees). Panels can differ in width, so it works from their centres. The first when there are none.

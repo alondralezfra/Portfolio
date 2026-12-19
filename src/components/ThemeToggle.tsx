@@ -3,9 +3,12 @@ import { parseTheme } from "../menu";
 import { STORAGE_KEYS } from "../storage";
 import { ui } from "../ui";
 import { useStoredChoice } from "../useStoredChoice";
-import { Button } from "./Button";
+import { PictureButton } from "./PictureButton";
 
-/** Button that switches between the light and dark theme. Light is the default; the choice is remembered. */
+/**
+ * The wall light switch: up (on) while the cafe is in light mode, down (off) in dark mode. Light is the default; the choice is
+ * remembered. Its caption says what pressing it does.
+ */
 export function ThemeToggle() {
   const [theme, setTheme] = useStoredChoice(STORAGE_KEYS.theme, parseTheme);
 
@@ -15,8 +18,8 @@ export function ThemeToggle() {
   }, [theme]);
 
   return (
-    <Button onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
+    <PictureButton picture={theme === "dark" ? "switch-off" : "switch-on"} onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>
       {theme === "dark" ? ui.theme.toLight : ui.theme.toDark}
-    </Button>
+    </PictureButton>
   );
 }

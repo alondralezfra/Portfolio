@@ -19,7 +19,6 @@ export interface Ui {
   card: {
     open: string;
     label: string;
-    eyebrow: string;
     backTitle: string;
     copyEmail: string;
     copied: string;

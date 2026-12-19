@@ -27,7 +27,7 @@ src/
 ├── useOvalFit.ts     measures a drawing so the pop-up can centre it in its oval
 ├── components/       Button (the one button), ProjectLinks, Tabs, SectionSettings, SweetnessPicker, ViewToggle,
 │                     MenuList, MenuItemCard, BreadTray, DrinksBoard, ItemDialog, Dialog, BusinessCard,
-│                     WelcomeNote, ThemeToggle, OurStory
+│                     WelcomeNote, ThemeToggle, PictureButton (the card stack and light switch), OurStory
 ├── data/             projects.json, experiences.json, story.json, contact.json, ui.json (page text)
 ├── assets/art/       the drawings (breads/ and drinks/ are named after their project and job ids)
 └── content.test.ts   checks that data, drawings, photos and the art map stay in step

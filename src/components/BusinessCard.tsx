@@ -3,6 +3,7 @@ import type { Contact } from "../model";
 import { ui } from "../ui";
 import { Button } from "./Button";
 import { Dialog } from "./Dialog";
+import { PictureButton } from "./PictureButton";
 
 interface Props {
   contact: Contact;
@@ -10,7 +11,7 @@ interface Props {
 
 type CopyStatus = "idle" | "copied" | "failed";
 
-/** Header button that opens the cafe company card in a modal dialog. */
+/** The stack of cards on the counter; pressing it takes one and opens it in a modal dialog. */
 export function BusinessCard({ contact }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [flipped, setFlipped] = useState(false);
@@ -37,25 +38,26 @@ export function BusinessCard({ contact }: Props) {
 
   return (
     <>
-      <Button onClick={open}>
+      <PictureButton picture="card-stack" onClick={open}>
         {ui.card.open}
-      </Button>
+      </PictureButton>
       <Dialog open={isOpen} onClose={close} className="card-dialog" label={ui.card.label}>
         <div className="card" data-flipped={flipped}>
           <div inert={flipped} className="card-face card-front">
-            <p className="eyebrow">{ui.card.eyebrow}</p>
             <h2 id="card-title">{contact.name}</h2>
-            <p className="card-role">{contact.role}</p>
-            <p>{contact.tagline}</p>
+            <div className="card-front-details">
+              <p className="card-role">{contact.role}</p>
+              <p>{contact.tagline}</p>
+            </div>
           </div>
           <div inert={!flipped} className="card-face card-back">
             <h2 className="card-back-title">{ui.card.backTitle}</h2>
             <ul className="card-links">
               <li>
-                <a href={`mailto:${contact.email}`}>{contact.email}</a>{" "}
                 <Button small onClick={copyEmail}>
                   {ui.card.copyEmail}
                 </Button>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
               </li>
               <li>
                 <a href={contact.linkedin} target="_blank" rel="noopener noreferrer">

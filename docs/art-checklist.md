@@ -15,17 +15,12 @@ Update this file as drawings arrive (tick the box, move it from "stand-in" to "d
 
 ## 1. Still to draw
 
-Ordered by how much of the site they change. "Stand-in" is what is shown until the drawing exists. The numbers are kept so older notes still make sense: 1 (item card), 3 (sign) and 9 (settings paper) are drawn and now in section 3.
+Ordered by how much of the site they change. "Stand-in" is what is shown until the drawing exists. The numbers are kept so older notes still make sense: 1 (item card), 3 (sign), 5 (table-tent cards), 6 (sugar cube), 7 (light switch), 8 (card stack), 9 (settings paper) and 10 (business card) are drawn and now in section 3.
 
 | # | Drawing | Where it goes | Suggested file(s) and size | Stand-in today |
 |---|---|---|---|---|
 | 2 | **Long background scene** | The wall behind everything; moves exactly as far as the sections do. | `background.webp`, as wide as 3 screens (for example 3 x 16000 x 10000), same height as now. Optional: a far layer (wall, windows) and a near layer (counter, plants) | The current drawing repeated sideways |
 | 4 | **Counter** | The strip fixed along the bottom of the screen that everything else stands on. | `counter.png`, wide and repeatable sideways, about 2400 x 300 | A flat tan strip with a dark top edge |
-| 5 | **Table-tent cards** for the 3 tabs | Bread Tray, Drinks, Our Story standing on the counter. The one in front is raised. | `tab-card.png` (one blank card, about 600 x 300; the label is typed on it). Optional: `tab-card-selected.png` | The slim paper |
-| 6 | **Sugar cube** | Sweetness: 1 cube for Light, 2 for Medium, 3 for Deep. One drawing, used 1 to 3 times. | `sugar-cube.png`, about 200 x 200. Optional: a sugar bowl or jar | Plain radio buttons |
-| 7 | **Wall light switch** | Dark mode. Switch up for light, down for dark. | `light-switch-on.png` and `light-switch-off.png`, about 300 x 400 | A paper tag saying Dark mode / Light mode |
-| 8 | **Card stack** | Get my card: a little stack of business cards on the counter. | `card-stack.png`, about 500 x 300 | A paper tag saying Get my card |
-| 10 | **The business card itself** | The card that flips: one drawing for the front, one for the back. | `business-card-front.png` and `business-card-back.png`, same size, about 1400 x 800, stretchable | The wide paper, twice |
 | 11 | **Counter handle** (arrow tab) | The little tab on the counter's top edge that tucks the counter away and brings it back. An arrow that can point down (hide) and up (show). | `counter-handle.png`, about 300 x 160; the arrow can be drawn once and flipped | A tab with an arrow made of CSS |
 | 12 | **Side arrows** | Small arrows at the left and right edges that go to the neighbouring section. | `arrow-right.png` (it is flipped for the left), about 200 x 200 | A round button with an arrow made of CSS |
 
@@ -40,12 +35,8 @@ These borrow a drawing meant for something else. Each one is marked `TODO(art)` 
 | Stands in for | Uses today | Replace with (number above) |
 |---|---|---|
 | The sign | `sign-wood.png` (drawn; done) | 3 |
-| The tabs | `tag-paper.png` (the drawn button; still a stand-in for the table-tent cards) | 5 |
-| All the little tags (Get my card, Dark mode, View as list, Copy email, Flip card, Close) | `tag-paper.png` (the drawn button) | 8 and 7 for two of them; the rest stay paper tags (that drawing stays, it is not only a stand-in) |
 | The counter | a plain CSS strip | 4 |
 | The settings group | `settings-paper.png` (drawn; done) | 9 |
-| The business card faces | `horizontal-paper.png` | 10 |
-| The sweetness choice | plain radio buttons | 6 |
 
 ## 3. Already in the site
 
@@ -59,9 +50,14 @@ These are real drawings. Any of them can be replaced at any time by dropping in 
 | Drinks menu board | `menu-board-empty.png` | Behind the drinks (the frame stretches) | 540 px wide |
 | Corkboard | `corkboard-empty.png` | Behind Our Story (the frame stretches) | 1200 px wide |
 | Vertical paper | `basic-paper.png` | Behind each hobby and photo card | 250 px wide |
-| Wide paper | `horizontal-paper.png` | Owner text, Valley note (and the stand-ins above) | any width |
+| Wide paper | `horizontal-paper.png` | Owner text, Valley note and the welcome note | any width |
 | Slim paper | `section-header-paper.png` | Section headings on the corkboard and the labels under the breads | any width |
-| Button | `tag-paper.png` | Every button and every tab (the one `Button` component, and the tabs) | about 150 px wide |
+| Button | `tag-paper.png` | Every button (the one `Button` component) | about 150 px wide |
+| Table-tent cards | `table-tent-cards.png` | The three tabs; the label is typed on the card's front face (the folded side is on the left) | about 160 px wide |
+| Sugar cube | `sugar-cube.png` | Sweetness: one cube for Light, two for Medium, three for Deep | 21 px |
+| Light switch | `light-switch-on.png`, `light-switch-off.png` | Dark mode: up (on) while the site is light, down (off) while it is dark | about 44 px wide |
+| Card stack | `business-card-stack.png` | Get my card, on the counter | about 44 px wide |
+| Business card | `business-card-front.png`, `business-card-back.png` | The card that flips. Front: the latte, with the name typed at the top. Back: the shaded half circle on the left stays empty, the contact details are typed to its right | about 490 px wide |
 | Settings paper | `settings-paper.png` | The paper behind Sweetness and View as list | any width |
 | Item paper | `item-paper.png` and `item-oval.png` | The project and job pop-up. The pink ring of the oval is its own drawing, so it scrolls away with the text; the bread or drink drawing is fitted into it automatically | 690 x 894, kept at its proportions |
 | Sign | `sign-wood.png` | The wooden plank behind "Café Alondra Franco" | about 540 px wide |
@@ -78,9 +74,8 @@ the file name, or tell me the new name and alt text.
 
 ## 4. Order I suggest
 
-1. **Counter and table-tent cards** (4, 5): they make the page feel like the room, and replace the most visible stand-ins.
+1. **Counter** (4): it makes the page feel like the room, and replaces the most visible stand-in.
 2. **Long background** (2): the biggest drawing, and the one that makes sliding feel real.
-3. **Sugar cubes, light switch, card stack** (6, 7, 8): small objects that finish the counter.
-4. **The business card** (10).
+3. **Counter handle and side arrows** (11, 12): the last two stand-ins made of CSS.
 
 Each drawing is a small, separate change on my side, so they can arrive in any order.

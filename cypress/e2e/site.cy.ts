@@ -46,6 +46,25 @@ describe("Portfolio cafe", () => {
     });
   });
 
+  it("draws the sweetness as one, two and three sugar cubes, and shows which one is chosen", () => {
+    cy.get(".counter-settings .sweetness-option").then(($options) => {
+      expect([...$options].map((option) => option.querySelectorAll(".sugar-cube").length)).to.deep.equal([1, 2, 3]);
+    });
+    cy.get(".sugar-cube").first().should("have.css", "background-image").and("match", /sugar-cube/);
+    cy.contains("label", "Deep").click();
+    // The chosen level is underlined (not only paler or brighter) and its radio is the checked one.
+    cy.contains("label", "Deep").find(".sweetness-name").should("have.css", "text-decoration-line", "underline");
+    cy.contains("label", "Light").find(".sweetness-name").should("have.css", "text-decoration-line", "none");
+    cy.contains("label", "Deep").find("input").should("be.checked");
+  });
+
+  it("stands the tabs on the counter as table-tent cards", () => {
+    cy.get(".tab").first().then(($tab) => {
+      const win = $tab[0]!.ownerDocument.defaultView!;
+      expect(win.getComputedStyle($tab[0]!, "::after").backgroundImage).to.match(/table-tent-cards/);
+    });
+  });
+
   it("links to code and websites safely", () => {
     cy.contains("#panel-bread-tray a", "View code")
       .should("have.attr", "href")
