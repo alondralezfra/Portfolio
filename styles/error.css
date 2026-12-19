@@ -1,0 +1,18 @@
+/*
+  What visitors see if the page cannot be shown (the ErrorBoundary component): one paper in the middle of the screen.
+*/
+.error-page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.error-page .paper-wide {
+  max-width: 30rem;
+  text-align: center;
+}
+
+.error-page h1 {
+  margin: 0 0 0.75rem;
+}
