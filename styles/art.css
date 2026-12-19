@@ -25,6 +25,8 @@
   /* The cafe's own furniture. */
   /* The drawn wooden plank the "Cafe Alondra Franco" title is written on. */
   --art-sign: url("../src/assets/art/sign-wood.png");
+  /* TODO(art): the counter along the bottom borrows the plank until a counter is drawn (art-checklist number 4). */
+  --art-counter: url("../src/assets/art/sign-wood.png");
   /* The table-tent card the three tabs are written on. */
   --art-tab: url("../src/assets/art/table-tent-cards.png");
   /* The drawn button, used for every button and the tags of the counter (the bottom bar). */

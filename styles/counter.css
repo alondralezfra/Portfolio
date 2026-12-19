@@ -1,6 +1,7 @@
 /*
   The counter along the bottom is the one thing that is not part of the wall: the section tabs stand on it with Get my card
-  and Dark mode, so all of them are reachable from every section (and easy to reach on a phone).
+  and Dark mode, so all of them are reachable from every section (and easy to reach on a phone). TODO(art): it is the wooden
+  sign's plank, lightened, until a counter is drawn.
 */
 .counter {
   position: fixed;
@@ -9,7 +10,10 @@
   left: 0;
   z-index: 5;
   padding: 0.6rem 1rem calc(0.4rem + env(safe-area-inset-bottom));
-  background: var(--color-surface);
+  /* The wood is washed with the counter's old colour (a token, so it follows the theme) to lighten it, and darken it at night. */
+  background:
+    linear-gradient(color-mix(in srgb, var(--color-surface) 60%, transparent), color-mix(in srgb, var(--color-surface) 60%, transparent)),
+    var(--art-counter) center / 100% 100% no-repeat;
   border-top: 4px solid var(--color-ink);
   box-shadow: 0 -6px 14px color-mix(in srgb, var(--color-ink) 30%, transparent);
   display: grid;
