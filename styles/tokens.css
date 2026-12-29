@@ -13,8 +13,7 @@
   --color-border: #c9a97c;
   --color-focus: #1f4e8c;
   /* The wall colour of the background art, shown wherever the drawing does not reach. */
-  --color-wall: #efb8cd;
-  --color-band: #ff8bb8;
+  --color-wall: #f2cfe2;
   /* Near-black pen line used for the outlines around photos, matching the hand-drawn art. Decorative, not text. */
   --color-ink: #14100e;
 
