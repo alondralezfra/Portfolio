@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Project and job write-ups rewritten from my latest resume and LinkedIn drafts: claims corrected to what I did myself (Somos, Formism), internal details of my current job left out, and new job titles for Texas Capital and TechWise.
 - An open tray, menu or corkboard now fits above the bottom bar and floats to a bigger size when the bar is tucked away.
 - Everything clickable grows a little on hover or keyboard focus, including the drawings on the wall.
 - The site now opens in a drawn cafe room instead of three sliding sections: the pastry tray on the counter, the drinks menu on the espresso machine and the corkboard by the mirror are the real drawings, which float slowly off the wall to the middle of the screen and back (decision 0009). They shake every few seconds, with a Stop shaking button. Sections are no longer linked in the URL.

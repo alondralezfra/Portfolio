@@ -40,7 +40,7 @@ Pinned items in logical DOM order: owner's note with origin (born in Reynosa, Ta
 ## Content model
 Page text (every label, button, heading and spoken-only phrase, plus the site title) is in `src/data/ui.json`, typed in `src/ui.ts`; components never hardcode a word (decision 0005). Content and page text are checked by `src/content.test.ts` (no empty text, every project and job has a drawing, story photos exist and have alt text).
 
-`src/data/projects.json`, `experiences.json`, `story.json`. Every project and job: `id`, `title` (projects and jobs also have a short `name` for the tray and the menu board), `summary`, `description`, `details[]`, `duration`, `tech[]`, plus `website`/`code` (projects) or `company` (jobs). Deep write-ups are drafted from the existing descriptions and my notes, for me to edit; they contain no figures that weren't already in the descriptions.
+`src/data/projects.json`, `experiences.json`, `story.json`. Every project and job: `id`, `title` (projects and jobs also have a short `name` for the tray and the menu board), `summary`, `description`, `details[]`, `duration`, `tech[]`, plus `website`/`code` (projects) or `company` (jobs). Write-ups come from my resume, LinkedIn drafts and project notes. They claim only what I did myself, and the current job's leaves out vendor names, internal failures and internal counts, as the LinkedIn version does.
 
 ## Palette
 | Role | Name | Light | Dark | Contrast on background (light) |
