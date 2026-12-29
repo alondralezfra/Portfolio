@@ -22,23 +22,6 @@ export function cubesFor(level: Level): number {
   return LEVELS.indexOf(level) + 1;
 }
 
-/**
- * Which section is in front in the sliding strip: the one whose centre is closest to the given point (the centre of what
- * the visitor sees). Panels can differ in width, so it works from their centres. The first when there are none.
- */
-export function nearestPanelIndex(centers: readonly number[], point: number): number {
-  let best = 0;
-  let bestDistance = Infinity;
-  centers.forEach((center, index) => {
-    const distance = Math.abs(center - point);
-    if (distance < bestDistance) {
-      best = index;
-      bestDistance = distance;
-    }
-  });
-  return best;
-}
-
 /** Which illustrated view a section has (the page text names it, see `ui.settings.viewAsArt`). */
 export type ArtKey = "tray" | "menuBoard";
 
@@ -84,15 +67,6 @@ export type View = (typeof VIEWS)[number];
 /** Reads a saved view preference; anything unknown or missing means the illustrated art. */
 export function parseView(value: string | null | undefined): View {
   return (VIEWS as readonly (string | null | undefined)[]).includes(value) ? (value as View) : "art";
-}
-
-/** Whether the welcome note still has to be shown: it is until the visitor has closed it once. */
-export const WELCOMES = ["show", "seen"] as const;
-export type Welcome = (typeof WELCOMES)[number];
-
-/** Reads the saved welcome state; anything unknown or missing means the visitor has not seen the note yet. */
-export function parseWelcome(value: string | null | undefined): Welcome {
-  return value === "seen" ? "seen" : "show";
 }
 
 /** A spot on the tray as percentages of its width and height (centre of the bread). */

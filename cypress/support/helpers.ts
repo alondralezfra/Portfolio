@@ -9,13 +9,20 @@ export function logViolations(violations: Result[]) {
   }
 }
 
-/** One of the section tabs on the counter, by its name. */
-export const tab = (name: string) => cy.contains('[role="tab"]', name);
+/** One of the section cards on the counter, by its name. */
+export const tab = (name: string) => cy.contains(".counter .tab", name);
 
-/** Opens the site showing the plain lists, which is how most tests read the content. */
+const SECTION_NAMES = { "bread-tray": "Bread Tray", drinks: "Drinks", "our-story": "Our Story" } as const;
+
+/** Visits the site and opens a section with its card on the counter. */
+export function visitSection(id: keyof typeof SECTION_NAMES, options: Partial<Cypress.VisitOptions> = {}) {
+  cy.visit("/", options);
+  tab(SECTION_NAMES[id]).click();
+}
+
+/** Opens the site showing the plain lists (the bread tray's open), which is how most tests read the content. */
 export const visitList = () =>
-  cy.visit("/", { onBeforeLoad: (win) => win.localStorage.setItem("portfolio-view", "list") });
+  visitSection("bread-tray", { onBeforeLoad: (win) => win.localStorage.setItem("portfolio-view", "list") });
 
-/** Opens the site the way a first-time visitor sees it, with the welcome note still to be closed. */
-export const visitFirstTime = () =>
-  cy.visit("/", { onBeforeLoad: (win) => win.localStorage.removeItem("portfolio-welcome") });
+/** Opens the site with the welcome note still to be closed. */
+export const visitFirstTime = () => cy.visit("/", { keepWelcome: true } as Partial<Cypress.VisitOptions>);

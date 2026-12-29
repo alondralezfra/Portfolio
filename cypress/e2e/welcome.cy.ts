@@ -6,8 +6,9 @@ describe("welcome note", () => {
     cy.get("dialog[open]")
       .should("be.visible")
       .and("contain.text", "Hey there!")
-      .and("contain.text", "hand drew every piece")
-      .and("contain.text", "better hand-drawn piece");
+      .and("contain.text", "like a pastry")
+      .and("contain.text", "click on the drink menu")
+      .and("contain.text", "my business card");
     cy.get("dialog[open]").should("have.attr", "aria-labelledby", "welcome-title");
     cy.get("#welcome-title").should("have.text", "Hey there!");
   });
@@ -19,20 +20,19 @@ describe("welcome note", () => {
     });
   });
 
-  it("closes with its button, stays closed after a reload, and the site is usable", () => {
+  it("closes with the X in its corner, leaving the visitor in the room", () => {
     visitFirstTime();
-    cy.contains("dialog button", "Come on in").click();
+    cy.get('dialog button[aria-label="Close"]').click();
     cy.get("dialog[open]").should("not.exist");
-    cy.reload();
-    cy.get("main").should("be.visible");
-    cy.get("dialog[open]").should("not.exist");
+    cy.get(".object").should("have.length", 3).and("be.visible");
+    cy.get('.station[data-state="open"]').should("not.exist");
     cy.contains("button", "Get my card").should("be.visible").click();
     cy.get("dialog[open]").should("contain.text", "Alondra Franco");
   });
 
   it("closes with Escape", () => {
     visitFirstTime();
-    cy.contains("dialog button", "Come on in").focus().type("{esc}");
+    cy.get('dialog button[aria-label="Close"]').focus().type("{esc}");
     cy.get("dialog[open]").should("not.exist");
   });
 
@@ -42,15 +42,17 @@ describe("welcome note", () => {
     cy.get("dialog[open]").should("not.exist");
   });
 
-  it("does not show to a visitor who has already seen it", () => {
-    cy.visit("/");
-    cy.get("main").should("be.visible");
-    cy.get("dialog[open]").should("not.exist");
-  });
-
-  it("comes back if the saved value is not valid", () => {
-    cy.visit("/", { onBeforeLoad: (win) => win.localStorage.setItem("portfolio-welcome", "maybe") });
+  it("greets again on the next visit, in the room with nothing open, even from a link to a section", () => {
+    visitFirstTime();
+    cy.get('dialog button[aria-label="Close"]').click();
+    cy.contains(".counter .tab", "Drinks").click();
+    cy.reload();
     cy.get("dialog[open]").should("contain.text", "Hey there!");
+    cy.get('.station[data-state="open"]').should("not.exist");
+
+    cy.visit("/#drinks", { keepWelcome: true } as Partial<Cypress.VisitOptions>);
+    cy.get("dialog[open]").should("contain.text", "Hey there!");
+    cy.get('.station[data-state="open"]').should("not.exist");
   });
 
   it("fits a phone without sideways scrolling", () => {
@@ -61,7 +63,7 @@ describe("welcome note", () => {
       expect(box.left).to.be.at.least(0);
       expect(box.right).to.be.at.most(390);
     });
-    cy.contains("dialog button", "Come on in").should("be.visible");
+    cy.get('dialog button[aria-label="Close"]').should("be.visible");
   });
 
   it("has no detectable accessibility violations while open", () => {

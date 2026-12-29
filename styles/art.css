@@ -6,7 +6,7 @@
   every file is used, and that every name used in the styles is defined here.
 */
 :root {
-  /* The wall behind everything (three drawn panels joined left to right). */
+  /* The wall behind everything (drawn panels joined left to right). */
   --art-background: url("../src/assets/art/background.webp");
 
   /* Frames. These stretch to fit their content. */

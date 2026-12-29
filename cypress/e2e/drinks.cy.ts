@@ -1,10 +1,10 @@
-import { logViolations, tab } from "../support/helpers";
+import { logViolations, tab, visitSection } from "../support/helpers";
 
 describe("Drinks menu board", () => {
   const drink = (name: string) => cy.contains("#panel-drinks .drink", name);
 
   beforeEach(() => {
-    cy.visit("/#drinks");
+    visitSection("drinks");
   });
 
   it("shows the illustrated menu board first, with an entry for every job", () => {
@@ -16,14 +16,14 @@ describe("Drinks menu board", () => {
 
   it("shares the View as list choice with the Bread Tray and remembers it", () => {
     cy.contains(".counter button", "View as list").click();
-    cy.get("#panel-drinks .menu-list").should("be.visible");
+    cy.get("#panel-drinks .menu-list .menu-item").first().should("be.visible");
     cy.get("#panel-drinks .menu-board").should("not.exist");
 
     tab("Bread Tray").click();
-    cy.get("#panel-bread-tray .menu-list").should("be.visible");
+    cy.get("#panel-bread-tray .menu-list .menu-item").first().should("be.visible");
 
-    cy.visit("/#drinks");
-    cy.get("#panel-drinks .menu-list").should("be.visible");
+    visitSection("drinks");
+    cy.get("#panel-drinks .menu-list .menu-item").first().should("be.visible");
     cy.contains(".counter button", "View as menu board").click();
     cy.get("#panel-drinks .menu-board").should("be.visible");
   });

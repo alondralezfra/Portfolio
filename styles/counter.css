@@ -198,6 +198,9 @@
 }
 
 .tab-bar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -233,11 +236,11 @@
 }
 
 /* The tab for the section in front is raised and underlined, so it never depends on colour alone. */
-.tab[aria-selected="true"] {
+.tab[aria-expanded="true"] {
   transform: translateY(-0.35rem);
 }
 
-.tab[aria-selected="true"] .tab-label {
+.tab[aria-expanded="true"] .tab-label {
   text-decoration: underline;
   text-underline-offset: 4px;
 }

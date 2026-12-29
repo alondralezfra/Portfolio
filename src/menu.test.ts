@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cubesFor, drawnBox, fitInOval, ITEM_OVAL, isLevel, LEVELS, nearestPanelIndex, parseTheme, parseView, parseWelcome, settingsFor, swipeDirection, trayLayout } from "./menu";
+import { cubesFor, drawnBox, fitInOval, ITEM_OVAL, isLevel, LEVELS, parseTheme, parseView, settingsFor, swipeDirection, trayLayout } from "./menu";
 
 describe("isLevel", () => {
   it("accepts only known levels", () => {
@@ -26,23 +26,6 @@ describe("parseView", () => {
     expect(parseView("")).toBe("art");
     expect(parseView("grid")).toBe("art");
     expect(parseView("tray")).toBe("art");
-  });
-});
-
-describe("parseWelcome", () => {
-  it("shows the note to a visitor who has not closed it yet", () => {
-    expect(parseWelcome(null)).toBe("show");
-    expect(parseWelcome(undefined)).toBe("show");
-    expect(parseWelcome("")).toBe("show");
-  });
-
-  it("stays closed once it has been seen", () => {
-    expect(parseWelcome("seen")).toBe("seen");
-  });
-
-  it("shows the note again for a saved value that is not valid (an old or edited one)", () => {
-    expect(parseWelcome("yes")).toBe("show");
-    expect(parseWelcome("SEEN")).toBe("show");
   });
 });
 
@@ -109,32 +92,6 @@ describe("parseTheme", () => {
     expect(parseTheme("")).toBe("light");
     expect(parseTheme("DARK")).toBe("light");
     expect(parseTheme("auto")).toBe("light");
-  });
-});
-
-describe("nearestPanelIndex", () => {
-  // Three panels of different widths, centred at 410, 1230 and 2000.
-  const centers = [410, 1230, 2000];
-
-  it("is the panel whose centre is closest to the middle of the view", () => {
-    expect(nearestPanelIndex(centers, 410)).toBe(0);
-    expect(nearestPanelIndex(centers, 1230)).toBe(1);
-    expect(nearestPanelIndex(centers, 2000)).toBe(2);
-  });
-
-  it("picks the nearer panel while the strip is between two", () => {
-    expect(nearestPanelIndex(centers, 800)).toBe(0);
-    expect(nearestPanelIndex(centers, 830)).toBe(1);
-    expect(nearestPanelIndex(centers, 1700)).toBe(2);
-  });
-
-  it("stays inside the panels when overscrolled", () => {
-    expect(nearestPanelIndex(centers, -500)).toBe(0);
-    expect(nearestPanelIndex(centers, 9000)).toBe(2);
-  });
-
-  it("is the first panel when there are none", () => {
-    expect(nearestPanelIndex([], 300)).toBe(0);
   });
 });
 

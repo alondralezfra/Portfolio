@@ -1,14 +1,14 @@
-import { logViolations } from "../support/helpers";
+import { logViolations, visitSection } from "../support/helpers";
 import { emulateMedia } from "../support/media";
 
 describe("Bread tray", () => {
   const bread = (name: string) => cy.contains("#panel-bread-tray .bread", name);
 
   beforeEach(() => {
-    cy.visit("/");
+    visitSection("bread-tray");
   });
 
-  it("shows the illustrated tray first, with a bread button for every project", () => {
+  it("shows the illustrated tray, with a bread button for every project", () => {
     cy.get("#panel-bread-tray .tray").should("be.visible");
     cy.get("#panel-bread-tray .menu-list").should("not.exist");
     cy.get("#panel-bread-tray .bread:visible").its("length").should("be.greaterThan", 1);
@@ -17,11 +17,11 @@ describe("Bread tray", () => {
 
   it("switches to the plain list and back, and remembers the choice", () => {
     cy.contains("button", "View as list").click();
-    cy.get("#panel-bread-tray .menu-list").should("be.visible");
+    cy.get("#panel-bread-tray .menu-list .menu-item").first().should("be.visible");
     cy.get("#panel-bread-tray .tray").should("not.exist");
 
-    cy.reload();
-    cy.get("#panel-bread-tray .menu-list").should("be.visible");
+    visitSection("bread-tray"); // a new visit
+    cy.get("#panel-bread-tray .menu-list .menu-item").first().should("be.visible");
 
     cy.contains("button", "View as tray").click();
     cy.get("#panel-bread-tray .tray").should("be.visible");
@@ -87,7 +87,7 @@ describe("Bread tray", () => {
 
   it("ripples for a few seconds and then holds still (motion that never stops would need a pause button)", () => {
     emulateMedia({ motion: "no-preference" });
-    cy.visit("/");
+    visitSection("bread-tray");
     cy.get(".bread-art").should("have.length.greaterThan", 1);
     cy.get(".bread-art").each(($art) => {
       const style = getComputedStyle($art[0]!);

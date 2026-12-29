@@ -37,7 +37,7 @@ describe("Theme", () => {
   it("remembers the choice on the next visit", () => {
     cy.visit("/");
     cy.contains("button", "Dark mode").click();
-    cy.reload();
+    cy.visit("/");
     cy.get("html").should("have.attr", "data-theme", "dark");
     cy.get("body").should("have.css", "background-color", DARK_BG);
     cy.contains("button", "Light mode").should("be.visible");

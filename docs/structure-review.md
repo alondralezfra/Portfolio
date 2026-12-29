@@ -13,7 +13,7 @@ Update the **Status** column as items are done.
   empty and out-of-range cases. Every exported function there has tests.
 - **Strict TypeScript** (`strict`, no unused locals or parameters, no unchecked indexed access): clean.
 - **Reuse is real.** One `Dialog` (business card and item popups), one `MenuItemCard` (list and popup), one
-  `ViewToggle`, one `paper-label` / paper art mechanism, one `useSlide` for sliding.
+  `ViewToggle`, one `paper-label` / paper art mechanism, one `useSlide` for sliding (since replaced by the room, decision 0009).
 - **Colours only through tokens** (one documented exception: the dialog backdrop, which cannot read tokens in every browser).
   No dead CSS classes.
 - **Accessibility is built in and tested:** axe runs on every section and on open dialogs, in light and dark; hidden

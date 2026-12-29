@@ -5,6 +5,7 @@ describe("When the page breaks", () => {
   const visitBroken = () => {
     cy.on("uncaught:exception", () => false); // React reports the error it caught; the test is about what visitors see
     cy.visit("/", {
+      ...({ keepWelcome: true } as object),
       onBeforeLoad: (win) => {
         win.ResizeObserver = class {
           constructor() {

@@ -2,10 +2,9 @@
   "title": "Café Alondra Franco",
   "page": {
     "skipLink": "Skip to content",
-    "strip": "Sections of the cafe, side by side"
+    "room": "Inside the cafe"
   },
   "tabs": {
-    "listLabel": "Sections of the cafe",
     "navLabel": "Cafe sections",
     "sections": [
       { "id": "bread-tray", "label": "Bread Tray", "hint": "Projects", "heading": "Bread Tray: projects" },
@@ -45,11 +44,10 @@
     "label": "Welcome note",
     "title": "Hey there!",
     "body": [
-      "Thank you so much for visiting my portfolio.",
-      "I hand drew every piece of this site in about 3 hours, with no drawing experience at all, which is why it looks a little chopped in places... I'm slowly swapping each one for a better hand-drawn piece.",
-      "I hope you enjoy your visit!"
-    ],
-    "close": "Come on in"
+      "Welcome to my café (portfolio)! If you'd like a pastry (see my projects), click on the pastry tray, and if you'd like a drink (see my job experiences), click on the drink menu.",
+      "Otherwise, check out my corkboard with my story on the right, or my business card!",
+      "Thank you for visiting."
+    ]
   },
   "error": {
     "title": "Oops, something went wrong",
@@ -65,7 +63,7 @@
     "opensInNewTab": "(opens in a new tab)"
   },
   "counter": { "hide": "Hide the counter", "show": "Show the counter" },
-  "slide": { "goTo": "Go to" },
+  "motion": { "stop": "Stop shaking", "shake": "Shake again" },
   "tray": { "listLabel": "Projects on the tray" },
   "board": { "listLabel": "Jobs on the menu" },
   "story": { "hobbies": "Hobbies", "photos": "Photos" }

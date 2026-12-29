@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- An open tray, menu or corkboard now fits above the bottom bar and floats to a bigger size when the bar is tucked away.
+- Everything clickable grows a little on hover or keyboard focus, including the drawings on the wall.
+- The site now opens in a drawn cafe room instead of three sliding sections: the pastry tray on the counter, the drinks menu on the espresso machine and the corkboard by the mirror are the real drawings, which float slowly off the wall to the middle of the screen and back (decision 0009). They shake every few seconds, with a Stop shaking button. Sections are no longer linked in the URL.
+- The welcome note greets every visit, says what to click and closes with an X in its corner.
+- The counter cards open and close sections (they are no longer tabs, so no arrow keys between them). The side arrows and swiping between sections are gone, and with them their tests.
 - The café sign is smaller and hangs just above the four windows drawn on the wall.
 - The background keeps its own colours and is slightly blurred, instead of being washed out behind the sections.
 - New hand-drawn background: three panels joined left to right (door, counter and table so far; the other two are plain wall and floor). It no longer repeats, and the CSS ceiling band is gone.

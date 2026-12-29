@@ -47,6 +47,12 @@
   margin: 0 0 0.5rem;
 }
 
+.welcome-note > .close-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
+
 /*
   A project or job opens on the drawn paper (item-paper.png). The paper keeps its own proportions, so the oval at the top
   left stays an oval; the drawing sits in the oval and the text wraps around it, scrolling inside the paper when it is long.

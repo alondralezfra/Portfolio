@@ -2,31 +2,19 @@
   The cafe's own furniture: the sign, and the dimming of the drawn pieces in dark mode. The counter is a stand-in (a plain
   strip, see the TODO(art) notes in the view) until it is drawn.
 */
-.site-header {
-  height: max(3.75rem, 100vh / 2400 * 216); /* keeps the sign's room, since the sign itself is out of the flow */
-  text-align: center;
-}
-
 /*
-  The sign hangs just above the four windows drawn on the wall. Like the wall it is fixed, so scrolling down the page does
-  not move it, and the sections (later in the page) pass in front of it. It slides away with the windows (--scroll and --scene-width are
-  set by the strip). --wall-px is the size on screen of one pixel of the 11520 x 2400 drawing, scaled as in scene.css; the
-  windows are centred at x 1908 and start at y 216 in it, so a new drawing that moves them changes these numbers. The sign
-  is sized with the wall so that it fits in the space above them. Where that spot is off the screen (phones) the sign stops
-  at the edge.
+  The sign hangs just above the four windows drawn on the wall (centred at x 1908, starting at y 216 of the drawing; see
+  room.css for --wall-px) and is sized with the wall so it fits in the space above them.
 */
-.site-header .sign {
-  position: fixed;
-  top: 0;
-  left: 0;
-  --wall-px: max(var(--scene-width, 300vw) / 11520, 100vh / 2400);
-  font-size: clamp(1.1rem, var(--wall-px) * 90, 6.5vw);
+.sign {
+  isolation: isolate; /* keeps the plank behind the letters */
+  position: absolute;
+  top: max(0px, var(--wall-px) * 216 - 2.05em); /* 2.05em is the sign's height, so it ends where the windows start */
+  left: calc(var(--wall-px) * 1908 - 5.5em);
   width: 11em; /* the title is about 9em */
-  margin-top: max(0px, var(--wall-px) * 216 - 2.05em); /* 2.05em is the sign's height, so it ends where the windows start */
-  margin-left: clamp(0.5rem, var(--wall-px) * 1908 - 5.5em, 100% - 11.5em);
   padding: 0.4em 0;
-  transform: translateX(calc(var(--scroll, 0px) * -1));
-  will-change: transform;
+  font-size: clamp(1.1rem, var(--wall-px) * 90, 6.5vw);
+  text-align: center;
 }
 
 .sign::after {
