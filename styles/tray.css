@@ -42,12 +42,6 @@
   border: 0;
   border-radius: var(--radius);
   cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-.bread:hover,
-.bread:focus-visible {
-  transform: scale(1.07);
 }
 
 /* The drawings have empty margins, so they are drawn larger than their button; the extra is only visual. */

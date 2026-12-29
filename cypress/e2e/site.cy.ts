@@ -1,4 +1,4 @@
-import { tab, visitList } from "../support/helpers";
+import { tab, visitList, visitSection } from "../support/helpers";
 
 // The plain list is still a first-class view; these tests exercise it directly. The tray and the drinks board have their own files.
 describe("Portfolio cafe", () => {
@@ -6,35 +6,21 @@ describe("Portfolio cafe", () => {
     visitList();
   });
 
-  it("shows the title and starts on the bread tray", () => {
+  it("shows the title, with the chosen section open over the room", () => {
     cy.get('[data-testid="title"]').should("contain.text", "Alondra");
-    tab("Bread Tray").should("have.attr", "aria-selected", "true");
-    cy.get("#panel-bread-tray").should("be.visible");
-    // The neighbouring sections peek in at the side, so they are not hidden; they are inert instead.
-    cy.get("#panel-drinks").should("have.attr", "inert");
+    tab("Bread Tray").should("have.attr", "aria-expanded", "true");
+    cy.get("#panel-bread-tray").should("have.attr", "data-state", "open");
+    cy.get("#panel-drinks").should("have.attr", "data-state", "closed").and("have.attr", "inert");
   });
 
-  it("switches sections with the tabs and updates the URL hash", () => {
+  it("opens sections with the cards on the counter", () => {
     tab("Drinks").click();
-    cy.get("#panel-drinks").should("be.visible");
-    cy.get("#panel-bread-tray").should("have.attr", "inert");
-    cy.location("hash").should("eq", "#drinks");
+    cy.get("#panel-drinks").should("have.attr", "data-state", "open");
+    cy.get("#panel-bread-tray").should("have.attr", "data-state", "closed");
 
     tab("Our Story").click();
-    cy.get("#panel-our-story").should("be.visible");
+    cy.get("#panel-our-story").should("have.attr", "data-state", "open");
     cy.get(".counter-settings").should("have.class", "is-off"); // still there, but dimmed
-  });
-
-  it("opens the section named in the URL hash", () => {
-    cy.visit("/#our-story");
-    tab("Our Story").should("have.attr", "aria-selected", "true");
-  });
-
-  it("moves between tabs with the arrow keys", () => {
-    tab("Bread Tray").focus().type("{rightarrow}");
-    tab("Drinks").should("have.attr", "aria-selected", "true").and("have.focus");
-    tab("Drinks").type("{leftarrow}");
-    tab("Bread Tray").should("have.attr", "aria-selected", "true");
   });
 
   it("changes the level of detail with the sweetness picker", () => {
@@ -79,12 +65,12 @@ describe("Portfolio cafe", () => {
   });
 
   it("shows the Our Story photos with alt text", () => {
-    cy.visit("/#our-story");
+    visitSection("our-story");
     cy.get("#panel-our-story .photo img").should("have.length.at.least", 7);
     // Photos are lazy-loaded, so scroll each into view and wait until it has really loaded.
     cy.get("#panel-our-story .photo img").each(($img) => {
       expect($img.attr("alt")).to.not.be.empty;
-      // The browser's own scrolling (Cypress's scrollIntoView does not scroll the page past the sliding strip).
+      // The browser's own scrolling, which scrolls the open section.
       cy.wrap($img).then(($el) => {
         $el[0]!.scrollIntoView({ block: "center" });
       });
@@ -95,11 +81,11 @@ describe("Portfolio cafe", () => {
   });
 
   it("crops the photos as the data says: the dancing photo is magnified around its bottom, so the feet show", () => {
-    cy.visit("/#our-story");
+    visitSection("our-story");
     cy.get('#panel-our-story .photo img[alt*="teammates"]').should(($img) => {
       const style = getComputedStyle($img[0]!);
       expect(style.transform, "zoomed in").to.equal("matrix(1.2, 0, 0, 1.2, 0, 0)");
-      expect(parseFloat(style.transformOrigin.split(" ")[1]!), "around the bottom edge").to.be.closeTo($img[0]!.getBoundingClientRect().height / 1.2, 1);
+      expect(parseFloat(style.transformOrigin.split(" ")[1]!), "around the bottom edge").to.be.closeTo(($img[0] as HTMLElement).offsetHeight, 1);
     });
     // A photo with no crop in the data keeps the default framing.
     cy.get('#panel-our-story .photo img[alt*="mirror selfie"]').should(($img) => {
@@ -109,7 +95,7 @@ describe("Portfolio cafe", () => {
 
   it("keeps the Our Story corkboard inside a 390px phone screen", () => {
     cy.viewport(390, 800);
-    cy.visit("/#our-story");
+    visitSection("our-story");
     cy.get("#panel-our-story").should("be.visible");
     cy.document().then((doc) => {
       expect(doc.documentElement.scrollWidth).to.be.at.most(390);

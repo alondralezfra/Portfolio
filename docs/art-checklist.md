@@ -19,10 +19,9 @@ Ordered by how much of the site they change. "Stand-in" is what is shown until t
 
 | # | Drawing | Where it goes | Suggested file(s) and size | Stand-in today |
 |---|---|---|---|---|
-| 2 | **Background panels 2 and 3** | The wall behind the later sections. | `bckgroun-2.png` and `bckgroun-3.png`, each 3840 x 2400. See "Drawing the background in panels" below. Optional: a far layer (wall, windows) and a near layer (counter, plants) | Plain wall and floor |
+| 2 | **A fuller room** | The wall behind everything; the tray, menu and corkboard stand on it. | 5760 x 2400. See "Drawing the room" below | The first panel, and half of a plain second one |
 | 4 | **Counter** | The strip fixed along the bottom of the screen that everything else stands on. | `counter.png`, wide and repeatable sideways, about 2400 x 300 | The wooden sign's plank, lightened |
 | 11 | **Counter handle** (arrow tab) | The little tab on the counter's top edge that tucks the counter away and brings it back. An arrow that can point down (hide) and up (show). | `counter-handle.png`, about 300 x 160; the arrow can be drawn once and flipped | A tab with an arrow made of CSS |
-| 12 | **Side arrows** | Small arrows at the left and right edges that go to the neighbouring section. | `arrow-right.png` (it is flipped for the left), about 200 x 200 | A round button with an arrow made of CSS |
 
 Optional, later (nice to have, not needed for the plan above): a small menu card or notebook for "View as list"; a
 frames for the Our Story photos; an "unavailable" look for the settings on Our Story (today they are
@@ -63,7 +62,7 @@ These are real drawings. Any of them can be replaced at any time by dropping in 
 | Sign | `sign-wood.png` | The wooden plank behind "Café Alondra Franco" | about 540 px wide |
 | Tacks (pink, green, blue) | `tack-pink.png`, `tack-green.png`, `tack-blue.png` | Pinning papers | 40 px |
 | Tape | `tape.png` | Taping photo cards | 90 px |
-| Background | `background.webp` | The wall: three panels joined left to right | 11520 x 2400 |
+| Background | `background.webp` | The wall of the cafe room | 5760 x 2400 |
 | Latte (browser tab icon) | `latte-icon.png` | The tab icon: the whole cup without its handle, filling the tiny square. Made from the same latte drawing that is the TechWise drink | 16 to 32 px |
 
 The 7 breads and 3 drinks are the only drawings tied to content: **a new project or job needs its own drawing**, named
@@ -72,19 +71,18 @@ after its id, or the content test will fail.
 Photos (not drawings) are in `public/images/story/` (8 files, resized to 1200 px). Replace them the same way, keeping
 the file name, or tell me the new name and alt text.
 
-## Drawing the background in panels
+## Drawing the room
 
-A 3 x 16000 x 10000 file is far larger than visitors ever see and too heavy to draw in Krita. A section is about one screen wide (up to about 1920 CSS px), so a panel of 3840 x 2400 is sharp at 2x. The scene is scaled to the height of the screen, so the height decides how sharp it looks.
+The room is one image, 5760 x 2400. Today it is `background-1.png` (3840 wide) with the left half of `bckgroun-2.png` beside it; send me whichever changed and I join them, or send one 5760 x 2400 drawing. Keep your own copies: only the joined image is in the repository.
 
-1. Make a small master sketch of the whole wall (for example 3000 x 600) to plan what crosses each border.
-2. Draw each panel in its own 3840 x 2400 file, in 8-bit RGB, merging finished layers as you go.
-3. Draw anything that crosses a border at the same height and colour in both neighbouring files.
-4. Send me the panel that changed (`background-1.png`, `bckgroun-2.png` or `bckgroun-3.png`); I join all three, left to right, into `background.webp`. Keep your own copies of all three: only the joined image is in the repository.
+- The tray stands on the counter around x 1320, the menu is pinned on the espresso machine around x 2215 and the corkboard hangs around x 4800 (up to x 5300). If you move the furniture, tell me and I move them.
+- The sign hangs above the windows, so keep the strip above them clear.
+- Draw anything that should be clickable as its own transparent PNG, not as part of the wall.
 
 ## 4. Order I suggest
 
 1. **Counter** (4): it makes the page feel like the room, and replaces the most visible stand-in.
-2. **Long background** (2): the biggest drawing, and the one that makes sliding feel real.
-3. **Counter handle and side arrows** (11, 12): the last two stand-ins made of CSS.
+2. **A fuller room** (2): the biggest drawing, and the one that makes it feel like a cafe.
+3. **Counter handle** (11): the last stand-in made of CSS.
 
 Each drawing is a small, separate change on my side, so they can arrive in any order.

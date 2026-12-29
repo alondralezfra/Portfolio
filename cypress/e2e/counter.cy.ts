@@ -1,4 +1,4 @@
-import { logViolations, tab } from "../support/helpers";
+import { logViolations } from "../support/helpers";
 
 describe("The counter handle", () => {
   const counter = () => cy.get(".counter");
@@ -73,56 +73,6 @@ describe("The counter handle", () => {
     counter().should("have.attr", "data-hidden", "true");
     cy.injectAxe();
     cy.checkA11y(undefined, undefined, logViolations);
-  });
-});
-
-describe("The arrows at the sides", () => {
-  beforeEach(() => {
-    cy.visit("/");
-  });
-
-  it("are only there where there is a section to go to", () => {
-    cy.get(".slide-edge-left").should("not.exist"); // nothing before the first section
-    cy.get(".slide-edge-right").should("be.visible").and("have.attr", "title", "Go to Drinks");
-
-    tab("Our Story").click();
-    cy.get(".slide-edge-right").should("not.exist"); // nothing after the last
-    cy.get(".slide-edge-left").should("be.visible").and("have.attr", "title", "Go to Drinks");
-  });
-
-  it("go to the next and the previous section when clicked", () => {
-    cy.get(".slide-edge-right").click();
-    tab("Drinks").should("have.attr", "aria-selected", "true");
-    cy.location("hash").should("eq", "#drinks");
-    cy.get(".slide-edge-left").should("be.visible");
-    cy.get(".slide-edge-right").should("be.visible");
-
-    cy.get(".slide-edge-right").click();
-    tab("Our Story").should("have.attr", "aria-selected", "true");
-
-    cy.get(".slide-edge-left").click();
-    tab("Drinks").should("have.attr", "aria-selected", "true");
-    cy.get(".slide-edge-left").click();
-    tab("Bread Tray").should("have.attr", "aria-selected", "true");
-  });
-
-  it("sit over the part of the neighbouring section that peeks in", () => {
-    cy.get(".strip").then(($strip) => {
-      cy.get("#panel-bread-tray").then(($front) => {
-        const view = $strip[0]!.getBoundingClientRect();
-        const peek = (view.width - $front[0]!.getBoundingClientRect().width) / 2;
-        expect(peek, "there is a neighbour to see").to.be.greaterThan(50);
-        cy.get(".slide-edge-right").should(($edge) => {
-          const rect = $edge[0]!.getBoundingClientRect();
-          expect(rect.width).to.be.at.least(peek - 2);
-          expect(rect.right).to.be.closeTo(view.right, 2);
-        });
-      });
-    });
-  });
-
-  it("are a shortcut for the tabs, so they stay out of the tab order and away from screen readers", () => {
-    cy.get(".slide-edge-right").should("have.attr", "tabindex", "-1").and("have.attr", "aria-hidden", "true");
   });
 });
 

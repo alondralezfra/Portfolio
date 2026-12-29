@@ -3,6 +3,7 @@
   The frame is a border-image so it stays crisp at any height.
 */
 .menu-board {
+  background-color: var(--color-surface); /* behind the drawing, so the text never sits straight on the room */
   position: relative;
   isolation: isolate;
   max-width: 34rem;

@@ -25,26 +25,30 @@ describe("Fonts", () => {
   const onlyTheThree = () => cy.window().then((win) => expect(otherFonts(win)).to.deep.equal([]));
 
   beforeEach(() => {
-    cy.visit("/", { onBeforeLoad: (win) => win.localStorage.setItem("portfolio-welcome", "seen") });
+    cy.visit("/");
   });
 
-  it("uses only the three on the tray, the counter and the sign", () => {
+  it("uses only the three in the room, on the counter and on the tray", () => {
+    onlyTheThree();
+    cy.contains(".counter .tab", "Bread Tray").click();
     onlyTheThree();
   });
 
   it("uses only the three in the project pop-up and on the drinks board", () => {
+    cy.contains(".counter .tab", "Bread Tray").click();
     cy.contains("#panel-bread-tray .bread", "Formism").click();
     onlyTheThree();
     cy.contains("dialog.item-dialog button", "Close").click();
-    cy.contains("button", "Drinks").click();
+    cy.contains(".counter .tab", "Drinks").click();
     cy.contains("#panel-drinks .drink", "Somos").click();
     onlyTheThree();
   });
 
   it("uses only the three in the plain list, Our Story and the business card", () => {
+    cy.contains(".counter .tab", "Bread Tray").click();
     cy.contains("button", "View as list").click();
     onlyTheThree();
-    cy.contains("button", "Our Story").click();
+    cy.contains(".counter .tab", "Our Story").click();
     onlyTheThree();
     cy.contains("button", "Get my card").click();
     onlyTheThree();

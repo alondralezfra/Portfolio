@@ -1,0 +1,54 @@
+/*
+  Everything that can be clicked grows a little under the pointer or keyboard focus, so it is clear that it can be. It uses
+  `scale`, which adds to whatever else moves the element. Pointer growth is only for devices that can hover, so nothing
+  stays enlarged after a tap.
+*/
+button:not(:disabled),
+a[href],
+.sweetness-option,
+.station-lift {
+  transition:
+    scale 0.15s ease,
+    transform 0.2s ease;
+}
+
+/* A link in a line of text can only grow once it is a box of its own. */
+a[href] {
+  display: inline-block;
+}
+
+button:not(:disabled):focus-visible,
+a[href]:focus-visible,
+.sweetness:not(:disabled) .sweetness-option:has(input:focus-visible) {
+  scale: 1.08;
+}
+
+@media (hover: hover) {
+  button:not(:disabled):hover,
+  a[href]:hover,
+  .sweetness:not(:disabled) .sweetness-option:hover {
+    scale: 1.08;
+  }
+
+  /* A whole line of the menu board is wide, so it grows less. */
+  .drink:not(:disabled):hover {
+    scale: 1.04;
+  }
+
+  /* The buttons on the wall only mark the spots, so the drawing standing there grows with them. */
+  .room:has(#object-bread-tray:hover) ~ #panel-bread-tray[data-state="closed"] .station-lift,
+  .room:has(#object-drinks:hover) ~ #panel-drinks[data-state="closed"] .station-lift,
+  .room:has(#object-our-story:hover) ~ #panel-our-story[data-state="closed"] .station-lift {
+    scale: 1.08;
+  }
+}
+
+.drink:focus-visible {
+  scale: 1.04;
+}
+
+.room:has(#object-bread-tray:focus-visible) ~ #panel-bread-tray[data-state="closed"] .station-lift,
+.room:has(#object-drinks:focus-visible) ~ #panel-drinks[data-state="closed"] .station-lift,
+.room:has(#object-our-story:focus-visible) ~ #panel-our-story[data-state="closed"] .station-lift {
+  scale: 1.08;
+}

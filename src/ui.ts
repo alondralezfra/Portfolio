@@ -4,9 +4,8 @@ import type { Level } from "./menu";
 /** Every word the page shows that is not content (labels, buttons, headings, spoken-only text), in one typed place. */
 export interface Ui {
   title: string;
-  page: { skipLink: string; strip: string };
+  page: { skipLink: string; room: string };
   tabs: {
-    listLabel: string;
     navLabel: string;
     sections: { id: string; label: string; hint: string; heading: string }[];
   };
@@ -30,7 +29,7 @@ export interface Ui {
     linkedin: string;
     github: string;
   };
-  welcome: { label: string; title: string; body: string[]; close: string };
+  welcome: { label: string; title: string; body: string[] };
   error: { title: string; body: string; reload: string };
   item: {
     ingredients: string;
@@ -41,7 +40,7 @@ export interface Ui {
     opensInNewTab: string;
   };
   counter: { hide: string; show: string };
-  slide: { goTo: string };
+  motion: { stop: string; shake: string };
   tray: { listLabel: string };
   board: { listLabel: string };
   story: { hobbies: string; photos: string };
@@ -50,7 +49,7 @@ export interface Ui {
 /** The page's text. Components read it from here and never hardcode a word. */
 export const ui = data as Ui;
 
-/** The visually hidden heading of a section (its visible name is on the tab). */
+/** The visually hidden heading of a section (its visible name is on the card on the counter and on its object). */
 export function sectionHeading(id: string): string {
   const section = ui.tabs.sections.find((s) => s.id === id);
   return section?.heading ?? section?.label ?? id;

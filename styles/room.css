@@ -1,0 +1,242 @@
+/*
+  The room: the drawn wall (5760 x 2400) fixed behind the counter, with the sign and the three objects placed on it.
+  --wall-px is the size on screen of one pixel of the drawing, so anything placed with it stays put on the wall at any
+  screen size. On a wide screen the drawing is sized to fit above the counter with all three objects in view (they end at
+  x 5300); on a tall screen it fills the height and the room is swiped sideways. A new drawing that moves the counter, the
+  espresso machine, the windows or the mirror changes the numbers here.
+*/
+.room {
+  position: fixed;
+  inset: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: var(--color-floor); /* shows where the drawing stops short of the bottom */
+}
+
+.wall {
+  --wall-px: max(100vw / 5760, min((100vh - var(--counter-height)) / 2400, 100vw / 5400));
+  position: relative;
+  width: calc(var(--wall-px) * 5760);
+  height: calc(var(--wall-px) * 2400);
+}
+
+@media (orientation: portrait) {
+  .wall {
+    --wall-px: max(100vw / 5760, (100vh - var(--counter-height)) / 2400);
+  }
+}
+
+.wall-art {
+  position: absolute;
+  inset: 0;
+  background: var(--art-background) 0 0 / 100% 100% no-repeat;
+}
+
+/* With a section open the room behind it is slightly blurred, in its own colours. */
+.wall {
+  transition: filter 1.6s ease;
+}
+
+.room[data-open="true"] .wall {
+  filter: blur(1.5px);
+}
+
+.object {
+  position: absolute;
+  left: calc(var(--wall-px) * var(--x));
+  top: calc(var(--wall-px) * var(--bottom));
+  width: calc(var(--wall-px) * var(--width));
+  height: calc(var(--wall-px) * var(--height));
+  padding: 0;
+  color: var(--color-text);
+  font: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  translate: -50% -100%; /* --x is its middle and --bottom is where it stands */
+}
+
+/* The tray lies on the counter between the register and the coffee beans. */
+.object-bread-tray {
+  --x: 1325;
+  --bottom: 1050;
+  --width: 520;
+  --height: 400;
+}
+
+/* The menu is pinned on the espresso machine. */
+.object-drinks {
+  --x: 2215;
+  --bottom: 1025;
+  --width: 380;
+  --height: 370;
+}
+
+/* The corkboard hangs to the right of the mirror. */
+.object-our-story {
+  --x: 4800;
+  --bottom: 910;
+  --width: 1000;
+  --height: 720;
+}
+
+.object .object-label {
+  position: absolute; /* .paper-label would otherwise put it in the flow */
+  top: 100%;
+  left: 50%;
+  padding: 0.1em 0.8em 0.2em;
+  font-size: clamp(0.85rem, var(--wall-px) * 70, 1.6rem);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+[data-theme="dark"] .wall-art {
+  filter: brightness(0.55);
+}
+
+/* Each section on the wall gives a little shake every few seconds, one after the other, to show that it can be clicked. */
+@keyframes shake {
+  0%,
+  16%,
+  100% {
+    rotate: 0deg;
+  }
+
+  3%,
+  11% {
+    rotate: -4deg;
+  }
+
+  7%,
+  14% {
+    rotate: 4deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .room[data-open="false"]:not(.is-still) ~ .station .station-lift {
+    animation: shake 4s ease-in-out 1s infinite;
+  }
+
+  .room ~ #panel-drinks .station-lift {
+    animation-delay: 1.4s;
+  }
+
+  .room ~ #panel-our-story .station-lift {
+    animation-delay: 1.8s;
+  }
+}
+
+/* The button that holds the objects still; there is nothing to stop for a visitor who already asked for reduced motion. */
+.still-toggle {
+  position: fixed;
+  right: 0.5rem;
+  bottom: calc(var(--counter-height) + 0.5rem); /* above the counter, clear of the sign */
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .still-toggle {
+    display: none;
+  }
+}
+
+/*
+  A section: one drawing, either on the wall (shrunk and moved over its object by useFloat) or open in the middle of the
+  screen above the counter, scrolling on its own when it is taller than that. On the wall it takes no clicks; the object
+  button under it does.
+*/
+.station {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: var(--counter-height);
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 3.75rem 1rem 1.5rem;
+}
+
+.station[data-state="closed"] {
+  overflow: visible;
+  pointer-events: none;
+}
+
+.station[data-state="open"] {
+  z-index: 3;
+  overflow: hidden auto;
+  scrollbar-gutter: stable both-edges; /* room for a scrollbar is always kept, on both sides, so one appearing moves nothing */
+}
+
+.station[data-flying] {
+  z-index: 3; /* on its way back it stays in front until it has landed */
+}
+
+.station-content {
+  flex: none;
+  width: 100%;
+  max-width: 34rem; /* the drinks menu */
+  margin: 0 auto;
+  transform-origin: 50% 0;
+  transition: filter 1.6s ease;
+}
+
+#panel-bread-tray .station-content {
+  max-width: 56rem;
+}
+
+#panel-our-story .station-content {
+  max-width: 80rem;
+}
+
+.station .station-content:has(.menu-list) {
+  max-width: 60rem;
+}
+
+.station[data-state="closed"] .story {
+  max-height: var(--wall-height, none);
+  overflow: hidden;
+}
+
+/* While another section is open, the ones still on the wall are part of the blurred background. */
+.station[data-behind="true"] .station-content {
+  filter: blur(1.5px);
+}
+
+.close-btn {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Kept in the corner of the screen while the section scrolls under it. */
+.station > .close-btn {
+  position: fixed;
+  top: 0.75rem;
+  right: 1rem;
+  z-index: 1;
+}
+
+.close-btn::before,
+.close-btn::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1.5px);
+  left: 25%;
+  width: 50%;
+  height: 3px;
+  background: currentColor;
+  rotate: 45deg;
+}
+
+.close-btn::after {
+  rotate: -45deg;
+}
