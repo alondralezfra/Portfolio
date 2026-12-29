@@ -3,16 +3,18 @@
     "id": "formism",
     "name": "Formism",
     "title": "Formism – Workspace for Dance Directors",
-    "summary": "A web workspace that links a dance's formations, cast, parts, music and resources in one place.",
-    "description": "Built a web workspace for dance directors that links formations, cast, parts, music, and resources in one place. Implemented a canvas-based formation editor with timing in counts, a roster and part-assignment grid linked to dot colors, and an audio Song tab with waveform, tempo-map estimation, metronome playback, and tap-to-snap. Backed by versioned local persistence, a playback engine, and a full verification gate of unit, coverage, accessibility, and browser tests.",
+    "summary": "A live choreography planning app that connects a dance's formations, cast, music and notes.",
+    "description": "I directed dances on my college dance team, and the tool we used handled formations but little else, so I built Formism to connect formations, cast, parts, music and notes. It is live and used by dancers from local studios. Claude Code writes most of the code; I own the product, the design decisions, the testing and the rules the AI works under.",
     "details": [
-      "Why: I directed dances on a college dance team, and formations lived in one app while part assignments, tutorial videos and schedules were scattered across spreadsheets, group chats and Drive folders. Formism connects them, so clicking a dancer shows their parts, formations and videos together.",
-      "Design decision: counts, not seconds, are the source of truth. Formations are stored as a set and a count (for example Set 3, Count 5), and a tempo map (BPM plus where Set 1 Count 1 lands) converts counts to audio time only at playback. Positions over time come from a single playback function rather than being animated inside components.",
-      "Engineering: formations are drawn on a canvas, the song tab estimates tempo and first beat and supports a metronome, tap-to-snap, draggable markers and speaker-delay calibration. Saved data is versioned with migrations, and every change goes through a gate of lint, unit tests with coverage, a production build, accessibility checks and browser tests.",
-      "Status: the formation editor, roster and parts grid, song and timeline, resources and notes, and overview problem checks are done. Responsive and mobile refinements are still in progress."
+      "What it does: drag dancers into formations on a stage, time each one in dance counts against a waveform with tempo estimation and a metronome, group the cast into color-coded parts, and export printable formation sheets. It works offline and on phones.",
+      "Design decision: counts, not seconds, are the source of truth, because dancers think in counts. One pure playback function drives the editor, the audio and the scrubber, so it can be tested without a browser.",
+      "Performance: I moved the playhead outside React and move dancers directly on the canvas, so 40 dancers hold 60fps on a slowed-down CPU.",
+      "Guardrails for AI-written code: about 1,550 unit and component tests, 240 end-to-end tests, architecture rules that fail the build, and a hook that sends failing work back to the agent. It may not weaken tests, push to main or merge.",
+      "Shipping: GitHub Actions runs every check before a Cloudflare deploy, pull requests get preview URLs, and a smoke test checks the live site after each deploy and every 3 hours.",
+      "What's next: accounts and cloud sync, so dancers can see their parts."
     ],
     "duration": "Nov 2026 - Present",
-    "tech": ["React", "TypeScript", "Konva", "Zustand", "Tailwind CSS", "Vitest", "Playwright"],
+    "tech": ["React", "TypeScript", "Konva", "Zustand", "Tailwind CSS", "Vitest", "Playwright", "GitHub Actions", "Cloudflare"],
     "website": "https://formism.app/",
     "code": "https://github.com/alondralezfra/formism"
   },
@@ -20,13 +22,13 @@
     "id": "orion-trading",
     "name": "OrionTrading",
     "title": "OrionTrading.pro Stock Trading Platform",
-    "summary": "A simulated stock trading platform built by a 30-developer team; I built the ledger interface.",
-    "description": "Collaborated on a 30-developer project to build a simulated stock trading platform. Implemented the ledger interface for account activity and financial summaries, created a mock backend to enable parallel frontend development, defined REST API contracts with the infrastructure team, and added pagination and filtering in React for scalable transaction history retrieval.",
+    "summary": "A simulated trading platform built by about 30 students; I worked on the ledger.",
+    "description": "A simulated stock trading platform built by about 30 students. On the ledger team, I defined the REST API contract, built a mock backend so frontend and backend could work in parallel, and then connected the live endpoints.",
     "details": [
-      "Scale: a 30-developer team split into frontend, backend and infrastructure groups, so most of the work was agreeing on interfaces between them.",
-      "My part: I implemented the ledger interface, which shows account activity and financial summaries, with pagination and filtering in React so large transaction histories load at a manageable size.",
-      "Unblocking parallel work: I created a mock backend so frontend development could continue before the real services existed, then swapped to the real API once it was ready.",
-      "Contracts and data: I worked with the infrastructure team to define the REST API contracts and to map transaction, order and account schemas onto a Google Cloud Bigtable-backed backend."
+      "Contract first: I documented the endpoints, request parameters, response formats and field types the ledger needed, so the backend team could generate its schemas from them.",
+      "Parallel work: my mock backend served account summaries and paginated transaction history before the real services existed.",
+      "Integration: I swapped in the real endpoints, checked the data flow end to end, and fixed mismatches such as the date format the backend expected.",
+      "Access: I put the ledger routes behind protected guards and passed the account context into API requests."
     ],
     "duration": "Jan 2026 - May 2026",
     "tech": ["React", "TypeScript", "Python", "FastAPI", "Google Cloud Bigtable", "REST APIs"],
@@ -54,31 +56,31 @@
     "id": "m3ssag1n8",
     "name": "M3ssag1n8",
     "title": "M3ssag1n8 – Real-Time Messaging App with Custom MVC Architecture",
-    "summary": "A real-time messaging app on a custom MVC architecture of Web Components and strict TypeScript.",
-    "description": "Designed a custom MVC architecture using Web Components and strictly typed TypeScript to enable modularity, testability, and low coupling. Implemented real-time messaging with SSE, safe teardown of subscriptions, and concurrency control with AbortController. Added full post-editing functionality via PUT overwrite while preserving data integrity. Enforced JSON Schema validation at API boundaries to prevent malformed data from entering the system.",
+    "summary": "A real-time messaging app built with Web Components and strict TypeScript.",
+    "description": "A Slack-style messaging app built on a custom MVC architecture of Web Components and strictly typed TypeScript, with live updates, threaded replies, Markdown and reactions. It stores its data in OwlDB and had to work alongside other clients using the same schemas.",
     "details": [
-      "Architecture: a custom MVC built from Web Components and strictly typed TypeScript, chosen for modularity, testability and low coupling.",
-      "Real time: messages arrive over server-sent events (SSE). Subscriptions are torn down safely, and AbortController handles concurrency so stale requests cannot overwrite newer state.",
-      "Editing: posts can be edited through a PUT overwrite that preserves data integrity.",
-      "Validation: JSON Schema validation at the API boundaries keeps malformed data out of the system."
+      "Architecture: separate model, view and controller layers, reusable Web Components with Shadow DOM, custom events between them and injected dependencies, so pieces can be tested alone.",
+      "Real time: posts arrive over server-sent events, with safe teardown of subscriptions and AbortController for request timeouts and rapid user actions.",
+      "Editing: my extension lets a message be edited while keeping its reactions, replies and timestamps.",
+      "Type safety: every API response is validated against a JSON Schema, and the TypeScript types are generated from the same schemas."
     ],
     "duration": "Oct 2025 - Dec 2025",
-    "tech": ["TypeScript", "HTML/CSS", "Cypress"]
+    "tech": ["TypeScript", "HTML/CSS", "Web Components", "Server-Sent Events", "JSON Schema", "Cypress"]
   },
   {
     "id": "owldb",
     "name": "OwlDB",
     "title": "OwlDB – Custom NoSQL Document Database and RESTful Service",
-    "summary": "A NoSQL document database in Go with hierarchical JSON, auth and real-time subscriptions.",
-    "description": "Developed a production-grade NoSQL database in Go supporting hierarchical JSON storage, authentication, and real-time subscriptions. Implemented a concurrent skip list index with O(log n) operations, achieving 1000+ ops/sec. Built atomic JSON patching and transaction semantics to guarantee all-or-nothing updates. Designed modular architecture emphasizing extensibility, schema validation, and fault tolerance.",
+    "summary": "A NoSQL document database with a REST API, built in Go by a team of three.",
+    "description": "A NoSQL document database with a REST API, built in Go by a team of three. I wrote the concurrent skip list behind it, token authentication, all-or-nothing JSON patching and the REST router.",
     "details": [
-      "Scope: a document database and RESTful service in Go with hierarchical JSON storage, authentication and real-time subscriptions.",
-      "Performance: a concurrent skip list index gives O(log n) operations and sustained 1000+ operations per second.",
-      "Correctness: atomic JSON patching and transaction semantics guarantee all-or-nothing updates.",
-      "Design: a modular architecture built for extensibility, with schema validation and fault tolerance."
+      "Concurrency: the skip list locks individual nodes and re-checks them after locking, which fixed a race between inserts and deletes.",
+      "Consistent reads: queries use an operation counter and retry if something changed, so they never block writers.",
+      "Correctness: a JSON patch is applied completely or not at all.",
+      "Design: the router depends on interfaces, so each package can be tested alone. That came from redesigning our first, monolithic router."
     ],
     "duration": "Aug 2025 - Oct 2025",
-    "tech": ["Go"]
+    "tech": ["Go", "REST APIs", "Server-Sent Events", "JSON Schema"]
   },
   {
     "id": "powerpuff",
@@ -87,12 +89,13 @@
     "summary": "A full-stack platform where women share app, product and travel recommendations.",
     "description": "Developed a full-stack platform for women to share app, product, and travel recommendations. Built recommendation submission workflows and admin approval features. Deployed using MongoDB Atlas and Render with secure environment configuration. Optimized article rendering by caching React state updates, improving load speed by ~40%.",
     "details": [
-      "Product: members submit recommendations, and an admin approval step controls what is published.",
-      "Stack: React, Node.js, Express.js and MongoDB, deployed on MongoDB Atlas and Render with secure environment configuration.",
-      "Performance: caching React state updates in article rendering improved load speed by about 40%."
+      "Product: members submit app, product and other recommendations through a detailed form, and an admin approval step controls what is published.",
+      "Deployment: I led it, on MongoDB Atlas and Render, with secure environment configuration.",
+      "Performance: updating articles in React instead of fetching them again made article loading about 40% faster.",
+      "Styling: I configured Tailwind and Google Fonts and set the main branding."
     ],
     "duration": "Jul 2025 - Aug 2025",
-    "tech": ["React", "MongoDB", "Node.js", "Express.js", "JavaScript"],
+    "tech": ["React", "MongoDB", "Node.js", "Express.js", "JavaScript", "Tailwind CSS"],
     "code": "https://github.com/haianhng31/Powerpuff-girls"
   },
   {
@@ -100,11 +103,11 @@
     "name": "Active",
     "title": "Active – Social Fitness App",
     "summary": "A social fitness app in React Native; I built reusable components, navigation and the Goals screen.",
-    "description": "Designed reusable TypeScript UI components and improved navigation efficiency by 10% using Expo Router. Built a bottom-tab navigation system and implemented responsive layouts with Flexbox. Led the design of the Goals screen ensuring consistency across device sizes.",
+    "description": "A social fitness app in React Native. I designed reusable TypeScript components, built the bottom-tab navigation with Expo Router and led the design of the Goals screen.",
     "details": [
-      "Components: reusable TypeScript UI components shared across screens.",
-      "Navigation: a bottom-tab system built with Expo Router, which improved navigation efficiency by 10%.",
-      "Layout: responsive Flexbox layouts, and I led the design of the Goals screen so it stays consistent across device sizes."
+      "Components: reusable TypeScript UI components, which with a better navigation design improved app load speed by 10%.",
+      "Navigation: a bottom-tab system built with Expo Router.",
+      "Layout: responsive Flexbox layouts; I led the design of the Goals screen so it stays consistent across device sizes."
     ],
     "duration": "Jul 2024 - Aug 2024",
     "tech": ["React Native", "Expo Go", "JavaScript", "TypeScript"],
