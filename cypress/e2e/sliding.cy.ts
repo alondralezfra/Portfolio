@@ -99,6 +99,31 @@ describe("Sliding sections", () => {
     }
   });
 
+  it("hangs the sign just above the windows drawn on the wall", () => {
+    cy.viewport(1440, 900);
+    cy.visit("/");
+    cy.get(".sign").should(($sign) => {
+      const sign = $sign[0]!.getBoundingClientRect();
+      const wall = Cypress.$(".scene-track")[0]!.getBoundingClientRect();
+      const wallPx = Math.max(wall.width / 11520, wall.height / 2400);
+      expect((sign.left + sign.right) / 2).to.be.closeTo(wall.left + 1908 * wallPx, 3);
+      expect(sign.bottom, "rests on the windows without covering them").to.be.closeTo(wall.top + 216 * wallPx, 3);
+      expect(sign.top).to.be.at.least(0);
+    });
+    cy.get(".sign").then(($sign) => {
+      const before = $sign[0]!.getBoundingClientRect().top;
+      cy.scrollTo("bottom", { ensureScrollable: false });
+      cy.get(".sign").should(($after) => expect($after[0]!.getBoundingClientRect().top, "stays on the wall").to.equal(before));
+    });
+  });
+
+  it("blurs the wall, without repeating the drawing or washing it out", () => {
+    cy.visit("/");
+    cy.get(".scene-track").should("have.css", "background-repeat", "no-repeat").and("have.css", "background-size", "cover");
+    cy.get(".scene-track").should("have.css", "filter").and("match", /blur/);
+    cy.get(".scene").should(($scene) => expect(getComputedStyle($scene[0]!, "::after").content).to.equal("none"));
+  });
+
   it("shows the settings of the section in front on the counter", () => {
     cy.visit("/");
     cy.get(".counter-settings").within(() => {

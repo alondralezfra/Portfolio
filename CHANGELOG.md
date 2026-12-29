@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- The café sign is smaller and hangs just above the four windows drawn on the wall.
+- The background keeps its own colours and is slightly blurred, instead of being washed out behind the sections.
+- New hand-drawn background: three panels joined left to right (door, counter and table so far; the other two are plain wall and floor). It no longer repeats, and the CSS ceiling band is gone.
 - Our Story: the culture note's heading now reads "A note on the Rio Grande Valley".
 - The site now lives at https://alondrafranco.com/ (custom domain on GitHub Pages): the Vite base path is `/` instead of `/Portfolio/`, `public/CNAME` names the domain, and the Cypress and README URLs follow. The old github.io address redirects to it.
 - Remade the site as a panadería-café: tab bar (Bread Tray, Drinks, Our Story), "Brew your stack" ingredient filter, sweetness (level of detail) picker, plain readable menu lists, and an Our Story corkboard with placeholder photos.

@@ -94,7 +94,9 @@ function Page() {
       // The background moves exactly as far as the sections: same distance, in pixels.
       sceneRef.current?.style.setProperty("--scroll", `${scrollLeft}px`);
       sceneRef.current?.style.setProperty("--scene-width", `${scrollWidth}px`);
-      signRef.current?.style.setProperty("--scroll", `${scrollLeft}px`); // the sign is fixed to the first screen of the wall
+      // The sign is fixed to a spot on the wall, so it needs the same two numbers.
+      signRef.current?.style.setProperty("--scroll", `${scrollLeft}px`);
+      signRef.current?.style.setProperty("--scene-width", `${scrollWidth}px`);
       edgesRef.current?.style.setProperty("--peek", `${peek}px`); // the clickable edges sit over the neighbours that peek in
     },
   );
