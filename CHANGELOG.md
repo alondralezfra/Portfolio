@@ -9,6 +9,7 @@
 - The counter cards open and close sections (they are no longer tabs, so no arrow keys between them). The side arrows and swiping between sections are gone, and with them their tests.
 - The café sign is smaller and hangs just above the four windows drawn on the wall.
 - The background keeps its own colours and is slightly blurred, instead of being washed out behind the sections.
+- The wall has a plant beside the counter and a stool by the table, from my updated drawings.
 - New hand-drawn background: three panels joined left to right (door, counter and table so far; the other two are plain wall and floor). It no longer repeats, and the CSS ceiling band is gone.
 - Our Story: the culture note's heading now reads "A note on the Rio Grande Valley".
 - The site now lives at https://alondrafranco.com/ (custom domain on GitHub Pages): the Vite base path is `/` instead of `/Portfolio/`, `public/CNAME` names the domain, and the Cypress and README URLs follow. The old github.io address redirects to it.
